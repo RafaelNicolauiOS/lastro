@@ -1,0 +1,25 @@
+# Testes do SDK e do app iOS no simulador (macOS). Manual, porque runners macOS são mais caros.
+name: Mobile iOS (simulador)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: brew install xcodegen mitmproxy
+      - run: poc/preparar_tls.sh
+      - run: ./gradlew --console=plain :sdk:iosSimulatorArm64Test
+      - run: poc/poc_ios.sh

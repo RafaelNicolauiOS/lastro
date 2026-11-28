@@ -1,0 +1,2 @@
+LASTRO_POC armazenamento=secure_enclave exportou=false detalhe=SecKeyCopyExternalRepresentation recusou: The operation couldn’t be completed. (OSStatus error -4 - export not implemented for key <SecKeyRef:('com.apple.setoken') 0x1071c9040>)
+LASTRO_POC pinning_recusou=true motivo=Exception in http request: Error Domain=NSURLErrorDomain Code=-999 "cancelled" UserInfo={NSErrorFailingURLStringKey=https://localhost:9443/v1/desafios, NSErrorFailingURLKey=https://localhost:9443/v1/desafios, _NSURLErrorRelatedURLSessionTaskErrorKey=(

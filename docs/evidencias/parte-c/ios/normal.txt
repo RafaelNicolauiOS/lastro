@@ -1,0 +1,2 @@
+LASTRO_POC armazenamento=secure_enclave exportou=false detalhe=SecKeyCopyExternalRepresentation recusou: The operation couldn’t be completed. (OSStatus error -4 - export not implemented for key <SecKeyRef:('com.apple.setoken') 0x10c9d04c0>)
+LASTRO_POC trace_id=b53b07ecf12f4fe88650fcc1fe1dd105 e2e=E000000001795884741000001

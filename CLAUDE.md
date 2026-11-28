@@ -6,7 +6,7 @@
 
 ## Estado atual (2026-11-28)
 
-- Fases **0 a 4 concluídas** (Parte B). Fase 5 (Prowler) não iniciada. Fase 6 (Parte C) aguardando aprovação da POC B.
+- Fases **0 a 4 concluídas** (Parte B). POC B aprovada pelo mantenedor em 2026-11-28. Fase 6 (Parte C) entregue em `mobile/`: 4 de 6 critérios ok; App Attest e StrongBox/TEE dependem de aparelho físico. Fase 5 (Prowler) não iniciada.
 - Desvios da estrutura da seção 4, por empacotamento Python: os coletores estão em `src/lastro/collectors/` e os
   templates em `src/lastro/reports/templates/`. O controle extra `INTEG-MOB-01` já consome o manifesto do SDK.
 - Numeração normativa conferida no texto oficial: ver `docs/pendencias.md` e `docs/normas/`.
@@ -192,12 +192,12 @@ POC da Parte B aprovada quando:
 - [x] o relatório de lacunas em Markdown é gerado
 
 POC da Parte C aprovada quando:
-- [ ] alterar o valor via mitmproxy faz o backend rejeitar (assinatura não bate)
-- [ ] o mitmproxy com certificado próprio faz o app recusar a conexão (pinning)
-- [ ] um `trace-id` é rastreável do app até o log do mock SPI
-- [ ] a chave fica no Secure Enclave/StrongBox e a tentativa de export falha
-- [ ] App Attest validado em **iPhone físico** (não funciona no simulador)
-- [ ] o manifesto do SDK é lido pelo núcleo B e marca os controles correspondentes
+- [x] alterar o valor via mitmproxy faz o backend rejeitar (assinatura não bate)
+- [x] o mitmproxy com certificado próprio faz o app recusar a conexão (pinning)
+- [x] um `trace-id` é rastreável do app até o log do mock SPI
+- [~] a chave fica no Secure Enclave/StrongBox e a tentativa de export falha (iOS ok; Android falta aparelho físico)
+- [ ] App Attest validado em **iPhone físico** (não funciona no simulador): verificador pronto, falta o aparelho
+- [x] o manifesto do SDK é lido pelo núcleo B e marca os controles correspondentes
 
 ## 9. Roadmap
 

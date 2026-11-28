@@ -1,0 +1,3 @@
+LASTRO_POC trace_id=35931ae77ddc4ab3ac0846fb2c3cdf10 e2e=E000000001795884640000001
+LASTRO_POC armazenamento=software exportou=false detalhe=AndroidKeyStore: PrivateKey.getEncoded() retornou null (material não sai do software)
+LASTRO_POC falha_fechada=true (chave em software recusada pela configuração de produção)

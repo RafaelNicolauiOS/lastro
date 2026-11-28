@@ -1,0 +1,1 @@
+2026-11-28T16:50:40.859587Z mock-spi trace_id=35931ae77ddc4ab3ac0846fb2c3cdf10 e2e=E000000001795884640000001 chave_destino=pix@destino.banco-lab.example valor_centavos=4200 hash=93340a16fbeb89cd assinatura_instituicao=valida status=ACSC

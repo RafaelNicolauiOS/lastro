@@ -1,0 +1,33 @@
+{
+    "formato": "lastro-mobile-manifest/1",
+    "app": "banco-lab-android",
+    "plataforma": "android",
+    "versao_app": "0.1.0",
+    "versao_sdk": "0.1.0",
+    "gerado_em": "2026-11-28T16:47:37.896651Z",
+    "assinatura_transacao": {
+        "habilitada": true,
+        "algoritmo": "ES256",
+        "armazenamento_chave": "tee",
+        "exportavel": false
+    },
+    "pinning": {
+        "habilitado": true,
+        "pins": [
+            "sha256/HSFvsqfMKHw4jAtkXp6maO7TfRtjqiMJmVfdjgeTFes=",
+            "sha256/LLLed2hsI5zY4FNokkt0DCaL8NINgW2YuXZi6knyw9M="
+        ],
+        "dominios": [
+            "api.banco-lab.example",
+            "10.0.2.2"
+        ]
+    },
+    "trace_id": {
+        "habilitado": true,
+        "cabecalho": "X-Trace-Id"
+    },
+    "atestacao": {
+        "habilitada": true,
+        "provedor": "play_integrity"
+    }
+}

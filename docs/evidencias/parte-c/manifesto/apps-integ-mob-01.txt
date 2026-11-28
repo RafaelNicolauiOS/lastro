@@ -1,0 +1,1 @@
+INTEG-MOB-01 conforme | evidência: mobile_manifest:mobile/build/poc-manifesto/apps/mobile

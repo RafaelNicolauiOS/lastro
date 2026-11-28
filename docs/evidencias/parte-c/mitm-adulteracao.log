@@ -1,0 +1,19 @@
+[13:50:24.076] Loading script poc/alterar_valor.py
+[13:50:24.081] reverse proxy to https://localhost:8443 listening at *:9444.
+[13:50:26.988][127.0.0.1:56428] client connect
+[13:50:26.990][127.0.0.1:56428] server connect localhost:8443 ([::1]:8443)
+127.0.0.1:56428: POST https://localhost:8443/v1/desafios
+              << 200 OK 58b
+[13:50:27.124][127.0.0.1:56428] client disconnect
+[13:50:27.124][127.0.0.1:56428] server disconnect localhost:8443 ([::1]:8443)
+[13:50:27.147][127.0.0.1:56430] client connect
+[13:50:27.148][127.0.0.1:56430] server connect localhost:8443 ([::1]:8443)
+127.0.0.1:56430: POST https://localhost:8443/v1/dispositivos
+              << 201 Created 105b
+[13:50:27.169][127.0.0.1:56430] client disconnect
+[13:50:27.169][127.0.0.1:56430] server disconnect localhost:8443 ([::1]:8443)
+[13:50:27.180][127.0.0.1:56432] client connect
+[13:50:27.181][127.0.0.1:56432] server connect localhost:8443 ([::1]:8443)
+[13:50:27.196] [ATAQUE] valor_centavos alterado em trânsito: 1000 -> 100000
+127.0.0.1:56432: POST https://localhost:8443/v1/pix/transferencias
+              << 401 Unauthorized 165b

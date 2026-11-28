@@ -43,11 +43,21 @@ Resultado:
 | REDE-01 | Crítico = `criticidade=critica` **ou** ambiente Pix/STR | § 11, I destaca o ambiente de produção e os processos críticos |
 | INTEG-MOB-01 | Exige 2 pins (principal + reserva) | Boa prática para não derrubar o app na troca de certificado |
 
+## Parte C (fase 6): decisões e pendências
+
+| Tema | Decisão ou pendência |
+|---|---|
+| `INTEG-MOB-01` aceita `tee` | O TEE do Android é hardware isolado; StrongBox é preferido, mas nem todo aparelho tem. Chave em software continua reprovada |
+| App Attest | **Pendente:** validar em iPhone físico com time de desenvolvedor e a capacidade App Attest. O verificador do backend está implementado conforme a documentação da Apple e testado com cadeia sintética |
+| Play Integrity | Implementado no app, mas a verificação do token exige um projeto Google Cloud e a API do Google. No laboratório o backend registra o aparelho como `nao_verificada` |
+| Android em hardware | **Pendente:** rodar `mobile/poc/poc_android.sh` em aparelho físico. O emulador não tem TEE nem StrongBox: a exportação é bloqueada pelo AndroidKeyStore, mas a chave é `software` |
+| Simulador iOS | No Xcode 27 deste Mac (Apple Silicon) o simulador criou a chave com o token do Secure Enclave e recusou a exportação. Mesmo assim, vale repetir no iPhone físico |
+| Builds de laboratório | Só builds de debug em emulador ou simulador aceitam chave em software (`runtimeConfig`). O manifesto vem sempre da configuração de produção |
+| Integridade antes da assinatura (art. 3º-A, I, e) | O backend revalida valor, chave de destino, hash do corpo assinado e trace-id antes de o HSM simulado assinar a mensagem SPI |
+| Chave da instituição x terceiros (art. 3º-A, I, f) | No mock, a chave fica dentro da classe `Hsm`, sem acesso pelo montador da mensagem. Em produção, isso é HSM ou KMS com política sem principals de terceiros (controle planejado `CHAVE-TERC-01`) |
+
 ## Fora do escopo desta entrega
 
-- **Parte C (fase 6): SDK KMP, app Banco Lab e backend Ktor.** O briefing manda começar só depois de a POC da
-  Parte B ser aprovada, e um dos critérios (App Attest) exige iPhone físico. O lado do núcleo já está pronto:
-  schema do manifesto (`schema/mobile-manifest.schema.json`), coletor `mobile_manifest` e controle `INTEG-MOB-01`.
 - **Fase 5** (mapeamento ao Prowler): opcional, não iniciada.
 - Coletores Okta/Entra: citados no catálogo como fontes futuras; só o Keycloak está implementado.
 - A coleta Keycloak **online** foi testada contra uma API simulada; não foi testada contra um Keycloak real

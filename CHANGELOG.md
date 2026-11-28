@@ -2,6 +2,17 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico.
 
+## [0.2.0] - 2026-11-28
+
+### Adicionado
+- **Fase 6 (Parte C):** SDK Kotlin Multiplatform (`mobile/sdk`) com assinatura da transação no aparelho, certificate pinning com pin reserva, trace-id fim a fim, atestação e manifesto de segurança.
+- Backend mock em Ktor com verificação de assinatura, proteção contra replay, verificador de App Attest, revalidação de integridade antes da assinatura da mensagem SPI, HSM simulado e mock SPI.
+- Apps Banco Lab para iOS (SwiftUI, Secure Enclave, App Attest) e Android (Compose, AndroidKeyStore, Play Integrity).
+- Roteiros da POC com mitmproxy (`mobile/poc/`) e evidências em `docs/evidencias/parte-c/`.
+
+### Alterado
+- `INTEG-MOB-01` passa a aceitar chave em TEE (hardware isolado do Android), além de Secure Enclave e StrongBox.
+
 ## [0.1.0] - 2026-11-28
 
 ### Adicionado

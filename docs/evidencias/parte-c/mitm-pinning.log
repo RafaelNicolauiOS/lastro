@@ -1,0 +1,6 @@
+[13:50:20.146] reverse proxy to https://localhost:8443 listening at *:9443.
+[13:50:23.242][127.0.0.1:56425] client connect
+[13:50:23.244][127.0.0.1:56425] server connect localhost:8443 ([::1]:8443)
+[13:50:23.319][127.0.0.1:56425] Client TLS handshake failed. The client may not trust the proxy's certificate for localhost (OpenSSL ZeroReturnError())
+[13:50:23.320][127.0.0.1:56425] client disconnect
+[13:50:23.320][127.0.0.1:56425] server disconnect localhost:8443 ([::1]:8443)

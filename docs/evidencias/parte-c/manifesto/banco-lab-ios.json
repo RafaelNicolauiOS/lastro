@@ -1,0 +1,33 @@
+{
+    "formato": "lastro-mobile-manifest/1",
+    "app": "banco-lab-ios",
+    "plataforma": "ios",
+    "versao_app": "1.0",
+    "versao_sdk": "0.1.0",
+    "gerado_em": "2026-11-28T16:53:43Z",
+    "assinatura_transacao": {
+        "habilitada": true,
+        "algoritmo": "ES256",
+        "armazenamento_chave": "secure_enclave",
+        "exportavel": false
+    },
+    "pinning": {
+        "habilitado": true,
+        "pins": [
+            "sha256/HSFvsqfMKHw4jAtkXp6maO7TfRtjqiMJmVfdjgeTFes=",
+            "sha256/LLLed2hsI5zY4FNokkt0DCaL8NINgW2YuXZi6knyw9M="
+        ],
+        "dominios": [
+            "api.banco-lab.example",
+            "localhost"
+        ]
+    },
+    "trace_id": {
+        "habilitado": true,
+        "cabecalho": "X-Trace-Id"
+    },
+    "atestacao": {
+        "habilitada": true,
+        "provedor": "app_attest"
+    }
+}

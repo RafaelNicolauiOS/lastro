@@ -1,0 +1,1 @@
+{"resultado":"conexao_recusada","etapa":"registro","detalhe":"CertificateException: certificate pinning: nenhum pin confere (recebido sha256/axh9QEtO/0r2An3Kj25DMviLN9BiGWgqWNm5nh1JuMA=)"}

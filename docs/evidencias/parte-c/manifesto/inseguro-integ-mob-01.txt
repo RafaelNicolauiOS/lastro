@@ -1,0 +1,4 @@
+INTEG-MOB-01 nao_conforme | evidência: mobile_manifest:mobile/build/poc-manifesto/inseguro/mobile
+  - app:banco-lab-android-inseguro App banco-lab-android-inseguro guarda a chave de assinatura em 'software', fora de hardware seguro
+  - app:banco-lab-android-inseguro App banco-lab-android-inseguro não usa atestação de dispositivo (App Attest/Play Integrity)
+  - app:banco-lab-android-inseguro App banco-lab-android-inseguro sem certificate pinning com pin reserva (mínimo 2 pins)

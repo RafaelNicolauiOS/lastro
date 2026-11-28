@@ -144,6 +144,32 @@ scripts/gerar_evidencias.sh
 O gabarito também tem **armadilhas de falso positivo** (admin desativado sem MFA, cliente interno sem MFA,
 site público não crítico, log de debug com retenção curta etc.), que não podem gerar alerta.
 
+## Parte C: SDK mobile e Banco Lab
+
+O SDK Kotlin Multiplatform em [`mobile/`](mobile/README.md) assina cada transação no aparelho, com chave não
+exportável no Secure Enclave ou no AndroidKeyStore. Ele também faz certificate pinning, propaga um trace-id do
+toque até o mock SPI, usa App Attest e Play Integrity, e gera o **manifesto de segurança** que o núcleo lê no
+controle `INTEG-MOB-01`. O backend mock em Ktor revalida a integridade antes de assinar a mensagem SPI
+(art. 3º-A, I, *e*).
+
+<p align="center">
+  <img src="docs/evidencias/parte-c/telas/ios-pix-aceito.png" width="260" alt="Banco Lab iOS: chave no Secure Enclave, exportação bloqueada, Pix aceito com trace-id">
+  &nbsp;&nbsp;
+  <img src="docs/evidencias/parte-c/telas/android-pix-aceito.png" width="260" alt="Banco Lab Android: AndroidKeyStore, exportação bloqueada, Pix aceito com trace-id">
+</p>
+
+| Critério da POC C | Resultado | Evidência |
+|---|---|---|
+| Alterar o valor via mitmproxy faz o backend rejeitar | ✅ `401 assinatura_invalida`, nada chega ao SPI | [`03-adulteracao.json`](docs/evidencias/parte-c/03-adulteracao.json), [`mitm-adulteracao.log`](docs/evidencias/parte-c/mitm-adulteracao.log) |
+| mitmproxy com certificado próprio faz o app recusar | ✅ JVM, Android e iOS | [`02-pinning.json`](docs/evidencias/parte-c/02-pinning.json), [`android/mitm.txt`](docs/evidencias/parte-c/android/mitm.txt), [`ios/mitm.txt`](docs/evidencias/parte-c/ios/mitm.txt) |
+| trace-id rastreável do app até o log do mock SPI | ✅ | [`mock-spi.log`](docs/evidencias/parte-c/mock-spi.log), [`ios/normal.txt`](docs/evidencias/parte-c/ios/normal.txt) |
+| Chave no Secure Enclave/StrongBox e export falha | ✅ iOS · ⏳ Android físico | [`ios/normal.txt`](docs/evidencias/parte-c/ios/normal.txt), [`android/normal.txt`](docs/evidencias/parte-c/android/normal.txt) |
+| App Attest validado em iPhone físico | ⏳ precisa do aparelho | verificador pronto e testado com cadeia sintética |
+| Manifesto do SDK lido pelo núcleo e marcando controles | ✅ conforme e contraprova reprovada | [`manifesto/`](docs/evidencias/parte-c/manifesto/) |
+
+Testes da Parte C: 13 do SDK na JVM e 11 no simulador iOS, 21 do backend (App Attest, API e pinning em TLS
+real), 2 unitários e 4 instrumentados no Android, e 4 XCTest no iOS.
+
 ## Estrutura
 
 ```
@@ -154,6 +180,7 @@ src/lastro/      CLI, coletores, motor (OPA), relatórios
 lab/             banco-conforme, banco-falho (+ gabarito), mutations/, ca/, docker-compose.yml
 tests/           pytest: unidade, POC e mutação
 docs/            normas oficiais, pendências e evidências
+mobile/          Parte C: SDK KMP, backend Ktor, Banco Lab iOS e Android, roteiros da POC
 action.yml       GitHub Action
 ```
 
@@ -167,7 +194,7 @@ action.yml       GitHub Action
 | 3 | GitHub Action + SARIF | ✅ |
 | 4 | Relatório HTML + checklist manual + rascunho do relatório anual | ✅ |
 | 5 | Mapeamento contribuído ao Prowler (opcional) | ⏳ |
-| 6 | Parte C: SDK KMP (Secure Enclave/StrongBox, pinning, trace-id, App Attest/Play Integrity), app Banco Lab e backend Ktor | ⏳ aguarda aprovação da POC B; o núcleo já lê o manifesto do SDK |
+| 6 | Parte C: SDK KMP, app Banco Lab (iOS e Android) e backend Ktor | ✅ 4 de 6 critérios; 2 dependem de aparelho físico ([mobile/](mobile/README.md)) |
 
 ## Contribuindo
 
@@ -191,6 +218,10 @@ whether institutions regulated by the Central Bank of Brazil comply with the cyb
 - **OPA/Rego policies** (one per control, all unit-tested) make every compliance decision deterministically. No LLM decides compliance.
 - **Outputs:** Markdown/HTML gap report, JSON, **SARIF for GitHub Code Scanning**, and a draft of the annual report sections.
 - **Proof of concept:** a fictitious "lab bank" in two versions. The compliant one yields zero findings. The faulty one yields exactly the 16 planted errors, no more and no less. Nine mutation scripts each break one control, and CI checks that only that control fails.
+
+Part C (`mobile/`) adds a Kotlin Multiplatform SDK. It signs each transaction with a non-exportable key in the
+Secure Enclave or AndroidKeyStore, pins certificates, propagates a trace-id, and uses App Attest or Play Integrity.
+It also emits the security manifest that the core reads. The proof of concept uses mitmproxy against a Ktor backend.
 
 Quick start: `pip install -e ".[dev]" && brew install opa && lastro lab scan banco-falho -f all -o out/`.
 The documentation is in Portuguese because the target users and the regulations are Brazilian. This tool is

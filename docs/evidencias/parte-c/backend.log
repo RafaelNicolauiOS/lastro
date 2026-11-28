@@ -1,0 +1,7 @@
+13:50:17.532 INFO  i.k.s.Application Autoreload is disabled because the development mode is off.
+13:50:17.634 INFO  i.k.s.Application Application started in 0.25 seconds.
+13:50:17.975 INFO  i.k.s.Application Responding at https://0.0.0.0:8443
+13:50:19.013 INFO  lastro.backend dispositivo registrado id=disp-ec32fd8e5e4aba72b862cb27 plataforma=jvm chave=software atestacao=nao_verificada
+13:50:19.053 INFO  lastro.backend trace_id=f5f979dd8b754a2bb2ffc4390c1c9349 dispositivo=disp-ec32fd8e5e4aba72b862cb27 assinatura válida, valor_centavos=1000
+13:50:27.164 INFO  lastro.backend dispositivo registrado id=disp-c6d222cb3657af2dc7947524 plataforma=jvm chave=software atestacao=nao_verificada
+13:50:27.199 WARN  lastro.backend trace_id=5dbd207b3f9149668d46467e637efcd2 dispositivo=disp-c6d222cb3657af2dc7947524 ASSINATURA NÃO CONFERE: corpo alterado depois de assinado no aparelho

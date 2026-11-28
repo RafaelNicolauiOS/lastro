@@ -1,0 +1,7 @@
+# Certificados que lab/ca/gerar_ca.py gera para este banco. Dias relativos à data_referencia.
+ac: { cn: "AC Raiz Banco Lab FICTICIA" }
+lcr: { emitida_dias: -1, proxima_dias: 30 }
+certificados:
+  - { arquivo: spi-assinatura.pem, cn: spi.banco-lab.example, inicio_dias: -90, validade_dias: 365 }
+  - { arquivo: api-interna.pem, cn: api.interna.banco-lab.example, inicio_dias: -200, validade_dias: 397 }
+  - { arquivo: str-mensageria.pem, cn: str.banco-lab.example, inicio_dias: -10, validade_dias: 365 }

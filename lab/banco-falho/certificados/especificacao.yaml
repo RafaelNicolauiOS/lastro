@@ -1,0 +1,8 @@
+# Certificados com ERROS PLANTADOS. Dias relativos à data_referencia.
+ac: { cn: "AC Raiz Banco Lab FICTICIA" }
+lcr: { emitida_dias: -1, proxima_dias: 30 }
+certificados:
+  - { arquivo: spi-assinatura.pem, cn: spi.banco-lab.example, inicio_dias: -90, validade_dias: 365, revogado: true }
+  - { arquivo: api-interna.pem, cn: api.interna.banco-lab.example, inicio_dias: -400, validade_dias: 397 }
+  - { arquivo: str-mensageria.pem, cn: str.banco-lab.example, inicio_dias: -10, validade_dias: 365 }
+  - { arquivo: legado.pem, cn: legado.banco-lab.example, inicio_dias: -30, validade_dias: 365 }

@@ -1,0 +1,5 @@
+# Inventário de responsáveis pelos certificados em uso (FICTÍCIO).
+certificados:
+  - { arquivo: spi-assinatura.pem, dono: equipe-spi, uso: spi }
+  - { arquivo: api-interna.pem, dono: equipe-plataforma, uso: mtls }
+  - { arquivo: str-mensageria.pem, dono: equipe-str, uso: str }

@@ -1,0 +1,390 @@
+{
+  "realm": "banco-falho",
+  "displayName": "Banco Lab (FICTÍCIO)",
+  "enabled": true,
+  "browserFlow": "browser",
+  "roles": {
+    "realm": [
+      {
+        "name": "default-roles-banco",
+        "description": "Papéis padrão",
+        "composite": false,
+        "clientRole": false,
+        "attributes": {}
+      },
+      {
+        "name": "pix-admin",
+        "description": "Administração do ambiente Pix (SPI/DICT)",
+        "composite": false,
+        "clientRole": false,
+        "attributes": {
+          "ambiente": [
+            "pix"
+          ],
+          "administrativo": [
+            "true"
+          ]
+        }
+      },
+      {
+        "name": "str-admin",
+        "description": "Administração do ambiente STR",
+        "composite": false,
+        "clientRole": false,
+        "attributes": {
+          "ambiente": [
+            "str"
+          ],
+          "administrativo": [
+            "true"
+          ]
+        }
+      },
+      {
+        "name": "pix-operador",
+        "description": "Operação Pix sem acesso administrativo",
+        "composite": false,
+        "clientRole": false,
+        "attributes": {
+          "ambiente": [
+            "pix"
+          ]
+        }
+      },
+      {
+        "name": "erp-usuario",
+        "description": "Usuário do ERP corporativo",
+        "composite": false,
+        "clientRole": false,
+        "attributes": {}
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "admins-pix",
+      "path": "/admins-pix",
+      "realmRoles": [
+        "pix-admin"
+      ],
+      "subGroups": []
+    },
+    {
+      "name": "admins-str",
+      "path": "/admins-str",
+      "realmRoles": [
+        "str-admin"
+      ],
+      "subGroups": []
+    },
+    {
+      "name": "operacao",
+      "path": "/operacao",
+      "realmRoles": [
+        "pix-operador"
+      ],
+      "subGroups": []
+    }
+  ],
+  "users": [
+    {
+      "username": "ana.pix",
+      "enabled": true,
+      "email": "ana.pix@banco-lab.example",
+      "emailVerified": true,
+      "firstName": "Ana",
+      "lastName": "Lab",
+      "realmRoles": [
+        "default-roles-banco",
+        "pix-admin"
+      ],
+      "groups": [],
+      "credentials": [
+        {
+          "type": "otp",
+          "userLabel": "app-autenticador",
+          "secretData": "{\"value\":\"LABFICTICIONAOUSAR\"}",
+          "credentialData": "{\"subType\":\"totp\",\"digits\":6,\"counter\":0,\"period\":30,\"algorithm\":\"HmacSHA1\"}"
+        }
+      ],
+      "requiredActions": []
+    },
+    {
+      "username": "bruno.str",
+      "enabled": true,
+      "email": "bruno.str@banco-lab.example",
+      "emailVerified": true,
+      "firstName": "Bruno",
+      "lastName": "Lab",
+      "realmRoles": [
+        "default-roles-banco"
+      ],
+      "groups": [
+        "/admins-str"
+      ],
+      "credentials": [
+        {
+          "type": "webauthn",
+          "userLabel": "chave-fisica-lab",
+          "secretData": "{}",
+          "credentialData": "{\"aaguid\":\"00000000-0000-0000-0000-000000000000\",\"credentialId\":\"LAB-FICTICIO\"}"
+        }
+      ],
+      "requiredActions": []
+    },
+    {
+      "username": "carla.plantao",
+      "enabled": true,
+      "email": "carla.plantao@banco-lab.example",
+      "emailVerified": true,
+      "firstName": "Carla",
+      "lastName": "Lab",
+      "realmRoles": [
+        "default-roles-banco"
+      ],
+      "groups": [
+        "/admins-pix",
+        "/admins-str"
+      ],
+      "credentials": [
+        {
+          "type": "otp",
+          "userLabel": "app-autenticador",
+          "secretData": "{\"value\":\"LABFICTICIONAOUSAR\"}",
+          "credentialData": "{\"subType\":\"totp\",\"digits\":6,\"counter\":0,\"period\":30,\"algorithm\":\"HmacSHA1\"}"
+        }
+      ],
+      "requiredActions": []
+    },
+    {
+      "username": "diego.operador",
+      "enabled": true,
+      "email": "diego.operador@banco-lab.example",
+      "emailVerified": true,
+      "firstName": "Diego",
+      "lastName": "Lab",
+      "realmRoles": [
+        "default-roles-banco"
+      ],
+      "groups": [
+        "/operacao"
+      ],
+      "credentials": [],
+      "requiredActions": []
+    },
+    {
+      "username": "eva.erp",
+      "enabled": true,
+      "email": "eva.erp@banco-lab.example",
+      "emailVerified": true,
+      "firstName": "Eva",
+      "lastName": "Lab",
+      "realmRoles": [
+        "default-roles-banco",
+        "erp-usuario"
+      ],
+      "groups": [],
+      "credentials": [],
+      "requiredActions": []
+    },
+    {
+      "username": "ex.admin",
+      "enabled": false,
+      "email": "ex.admin@banco-lab.example",
+      "emailVerified": true,
+      "firstName": "Ex",
+      "lastName": "Lab",
+      "realmRoles": [
+        "default-roles-banco",
+        "pix-admin"
+      ],
+      "groups": [],
+      "credentials": [],
+      "requiredActions": []
+    },
+    {
+      "username": "joao.str",
+      "enabled": true,
+      "email": "joao.str@banco-lab.example",
+      "emailVerified": true,
+      "firstName": "Joao",
+      "lastName": "Lab",
+      "realmRoles": [
+        "default-roles-banco"
+      ],
+      "groups": [
+        "/admins-str"
+      ],
+      "credentials": [],
+      "requiredActions": [
+        "CONFIGURE_TOTP"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "vpn",
+      "name": "VPN corporativa",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "https://vpn.banco-lab.example/*"
+      ],
+      "attributes": {
+        "lastro.acesso_externo": "true"
+      },
+      "authenticationFlowBindingOverrides": {
+        "browser": "f0000000-0000-0000-0000-0000000000a1"
+      }
+    },
+    {
+      "clientId": "acesso-remoto",
+      "name": "Acesso remoto (VDI)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "https://acesso-remoto.banco-lab.example/*"
+      ],
+      "attributes": {
+        "lastro.acesso_externo": "true"
+      }
+    },
+    {
+      "clientId": "intranet",
+      "name": "Intranet (só rede interna)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "https://intranet.banco-lab.example/*"
+      ],
+      "attributes": {}
+    },
+    {
+      "clientId": "console-pix",
+      "name": "Console administrativo Pix",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "https://console-pix.banco-lab.example/*"
+      ],
+      "attributes": {},
+      "authenticationFlowBindingOverrides": {
+        "browser": "f0000000-0000-0000-0000-0000000000a1"
+      }
+    }
+  ],
+  "authenticationFlows": [
+    {
+      "id": "f0000000-0000-0000-0000-000000000001",
+      "alias": "browser",
+      "description": "Fluxo padrão (OTP condicional)",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-cookie",
+          "requirement": "ALTERNATIVE",
+          "priority": 10,
+          "authenticatorFlow": false
+        },
+        {
+          "requirement": "ALTERNATIVE",
+          "priority": 30,
+          "authenticatorFlow": true,
+          "flowAlias": "forms"
+        }
+      ]
+    },
+    {
+      "id": "f0000000-0000-0000-0000-000000000002",
+      "alias": "forms",
+      "description": "Usuário e senha",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-username-password-form",
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "authenticatorFlow": false
+        },
+        {
+          "requirement": "CONDITIONAL",
+          "priority": 20,
+          "authenticatorFlow": true,
+          "flowAlias": "browser-otp-condicional"
+        }
+      ]
+    },
+    {
+      "id": "f0000000-0000-0000-0000-000000000003",
+      "alias": "browser-otp-condicional",
+      "description": "OTP se configurado",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": true,
+      "authenticationExecutions": [
+        {
+          "authenticator": "conditional-user-configured",
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "authenticatorFlow": false
+        },
+        {
+          "authenticator": "auth-otp-form",
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "authenticatorFlow": false
+        }
+      ]
+    },
+    {
+      "id": "f0000000-0000-0000-0000-0000000000a1",
+      "alias": "browser-mfa-obrigatorio",
+      "description": "Senha + OTP obrigatórios (acesso externo)",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-username-password-form",
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "authenticatorFlow": false
+        },
+        {
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "authenticatorFlow": true,
+          "flowAlias": "segundo-fator"
+        }
+      ]
+    },
+    {
+      "id": "f0000000-0000-0000-0000-0000000000a2",
+      "alias": "segundo-fator",
+      "description": "OTP obrigatório",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-otp-form",
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "authenticatorFlow": false
+        }
+      ]
+    }
+  ]
+}

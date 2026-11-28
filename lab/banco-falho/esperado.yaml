@@ -1,0 +1,29 @@
+# Gabarito legível por máquina (tests/test_lab_poc.py). Deve bater EXATAMENTE com o scan:
+# 0 falso negativo e 0 falso positivo. Mantenha em sincronia com ERROS_ESPERADOS.md.
+status:
+  MFA-PIX-01: nao_conforme
+  ACESSO-EXT-01: nao_conforme
+  ISOL-PIX-01: nao_conforme
+  REDE-01: nao_conforme
+  LOG-01: nao_conforme
+  CERT-01: nao_conforme
+  PENTEST-01: nao_conforme
+  INTEL-01: nao_conforme
+  INTEG-MOB-01: nao_conforme
+violacoes:
+  - [MFA-PIX-01, "usuario:joao.str"]
+  - [ACESSO-EXT-01, "client:acesso-remoto"]
+  - [ISOL-PIX-01, aws_instance.pix_relatorios]
+  - [ISOL-PIX-01, aws_vpc_peering_connection.pix_corp]
+  - [REDE-01, aws_instance.spi_gateway]
+  - [REDE-01, aws_instance.dict_cache]
+  - [LOG-01, aws_cloudtrail.principal]
+  - [LOG-01, aws_cloudwatch_log_group.auditoria_spi]
+  - [CERT-01, "certificado:spi-assinatura.pem"]
+  - [CERT-01, "certificado:api-interna.pem"]
+  - [CERT-01, "certificado:legado.pem"]
+  - [PENTEST-01, pentest]
+  - [PENTEST-01, "pentest:PT-2026-03"]
+  - [INTEL-01, "inteligencia:escopo"]
+  - [INTEL-01, "alerta:A-2026-014"]
+  - [INTEG-MOB-01, "app:banco-lab-android"]

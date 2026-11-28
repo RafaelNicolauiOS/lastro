@@ -1,0 +1,52 @@
+# Evidências manuais do Banco Lab Falho (ERROS PLANTADOS) (FICTÍCIO).
+instituicao:
+  nome: Banco Lab S.A. (fictício)
+  segmento: S4
+
+pentest:
+  data_execucao: 2025-08-15
+  executor: Empresa Fictícia de Testes de Intrusão Ltda.
+  independente: true
+  escopo: [app-mobile, api-pix, rede-externa]
+  relatorio:
+    arquivo: evidencias/pentest-2026-05.pdf
+    sha256: 9f2c1a0b6d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90
+  vulnerabilidades:
+    - id: PT-2026-01
+      severidade: alta
+      plano_acao: { responsavel: time-api-pix, prazo: 2026-07-10, situacao: corrigida }
+    - id: PT-2026-02
+      severidade: media
+      plano_acao: { responsavel: time-mobile, prazo: 2026-08-30, situacao: corrigida }
+    - id: PT-2026-03
+      severidade: critica
+
+inteligencia_cibernetica:
+  fornecedor: Fornecedor Fictício de Threat Intel
+  contrato: { inicio: 2026-01-01, fim: 2027-12-31 }
+  escopo: [internet, deep_web, dark_web]
+  alertas:
+    - { id: A-2026-010, recebido_em: 2026-08-02, status: tratado, tratado_em: 2026-08-03 }
+    - { id: A-2026-021, recebido_em: 2026-11-15, status: em_tratamento }
+    - { id: A-2026-014, recebido_em: 2026-09-10, status: aberto }
+
+incidentes:
+  - id: INC-2026-004
+    data: 2026-03-14
+    descricao: Tentativa de credential stuffing contra o internet banking, bloqueada pelo WAF
+    impacto: Sem indisponibilidade nem vazamento
+    situacao: encerrado
+
+continuidade:
+  testes:
+    - data: 2026-06-20
+      cenario: Indisponibilidade da região primária de nuvem
+      resultado: RTO de 42 min dentro da meta de 60 min
+      observacoes: Failover do SPI validado com o mock do BCB
+
+varreduras:
+  - data: 2026-10-01
+    ferramenta: Scanner fictício de vulnerabilidades
+    escopo: rede corporativa e VPC Pix
+    achados_criticos_altos: 0
+    plano_acao: não se aplica

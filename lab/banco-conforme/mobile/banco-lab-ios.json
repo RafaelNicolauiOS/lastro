@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../schema/mobile-manifest.schema.json",
+  "formato": "lastro-mobile-manifest/1",
+  "app": "banco-lab-ios",
+  "plataforma": "ios",
+  "versao_app": "3.4.0",
+  "versao_sdk": "0.1.0",
+  "gerado_em": "2026-11-20T12:00:00Z",
+  "assinatura_transacao": { "habilitada": true, "algoritmo": "ES256", "armazenamento_chave": "secure_enclave", "exportavel": false },
+  "pinning": { "habilitado": true, "pins": ["sha256/LAB0FICTICIO0PRINCIPAL0000000000000000000000=", "sha256/LAB0FICTICIO0RESERVA00000000000000000000000="], "dominios": ["api.banco-lab.example"] },
+  "trace_id": { "habilitado": true, "cabecalho": "X-Trace-Id" },
+  "atestacao": { "habilitada": true, "provedor": "app_attest" }
+}

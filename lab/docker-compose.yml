@@ -1,0 +1,24 @@
+# Laboratório do Lastro: Keycloak (IdP) e LocalStack (AWS). Custo zero, nada real.
+# Uso: lastro lab up | down
+# O Lastro NÃO precisa do Docker para a POC (lê os exports offline); isto serve para
+# demonstrar a coleta online: lastro collect keycloak --url http://localhost:8080 --realm banco-falho
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin   # credencial de laboratório, local apenas
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports: ["8080:8080"]
+    volumes:
+      - ./banco-conforme/keycloak/realm-export.json:/opt/keycloak/data/import/banco-conforme.json:ro
+      - ./banco-falho/keycloak/realm-export.json:/opt/keycloak/data/import/banco-falho.json:ro
+
+  localstack:
+    image: localstack/localstack:3
+    environment:
+      SERVICES: ec2,logs,cloudtrail,s3,kms
+    ports: ["4566:4566"]
+
+  # mock-spi: entra na fase 6 (Parte C), junto com o backend Ktor que valida a assinatura
+  # da transação e registra o trace-id ponta a ponta.

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: REDE-02
+titulo: Monitoramento de conexões externas, VPN e acessos privilegiados atípicos
+descricao: Critérios e monitoramento de conexões com ambientes externos, inclusive à noite e em dias não
+  úteis; detecção de VPNs e acessos privilegiados atípicos; só dispositivos autorizados.
+tema: rede
+normas:
+- norma: CMN 5.274/2025
+  altera: CMN 4.893/2021
+  artigo: art. 3º, § 11, III a VI
+  verificado_em: '2026-11-28'
+- norma: BCB 538/2025
+  altera: BCB 85/2021
+  artigo: art. 3º, § 11, III a VI
+  verificado_em: '2026-11-28'
+versao_norma: '2025-12-18'
+tipo: automatico
+severidade: alta
+fontes:
+- aws
+- siem
+evidencia: Regras de alerta do SIEM/GuardDuty para conexões fora do horário e acessos privilegiados
+situacao: planejado

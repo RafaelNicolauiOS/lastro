@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lastro:schema:control:v1",
+  "title": "Controle do catálogo normativo do Lastro",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "titulo", "normas", "tipo", "severidade", "evidencia", "versao_norma", "situacao"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*-[0-9]{2}$",
+      "description": "Identificador estável, ex.: MFA-PIX-01"
+    },
+    "titulo": { "type": "string", "minLength": 5 },
+    "descricao": { "type": "string" },
+    "tema": {
+      "type": "string",
+      "enum": ["acesso", "rede", "pix-str", "certificados", "rastreabilidade", "vulnerabilidades", "terceiros", "governanca"]
+    },
+    "normas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["norma", "altera", "artigo"],
+        "properties": {
+          "norma": { "type": "string", "enum": ["CMN 5.274/2025", "BCB 538/2025"] },
+          "altera": { "type": "string", "enum": ["CMN 4.893/2021", "BCB 85/2021"] },
+          "artigo": { "type": "string", "minLength": 3 },
+          "verificado_em": {
+            "type": "string",
+            "format": "date",
+            "description": "Data em que o dispositivo foi conferido no texto oficial"
+          }
+        }
+      }
+    },
+    "versao_norma": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "tipo": { "type": "string", "enum": ["automatico", "manual", "hibrido", "relatorio", "acompanhamento"] },
+    "situacao": {
+      "type": "string",
+      "enum": ["implementado", "planejado"],
+      "description": "implementado = tem política executável; planejado = entra no checklist manual"
+    },
+    "severidade": { "type": "string", "enum": ["critica", "alta", "media", "baixa"] },
+    "fontes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "politica": { "type": "string", "pattern": "^policies/[a-z0-9_]+\\.rego$" },
+    "evidencia": { "type": "string", "minLength": 5 },
+    "evidencia_modelo": {
+      "type": "string",
+      "description": "Modelo de evidência para controles manuais (o que guardar e como)"
+    },
+    "validade_meses": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60,
+      "description": "Prazo máximo de validade da evidência manual"
+    },
+    "mutacao": { "type": "string", "pattern": "^lab/mutations/[a-z0-9_]+\\.sh$" },
+    "referencias": { "type": "array", "items": { "type": "string" } }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "situacao": { "const": "implementado" }, "tipo": { "enum": ["automatico", "hibrido"] } },
+        "required": ["situacao", "tipo"]
+      },
+      "then": { "required": ["politica", "mutacao", "fontes"] }
+    },
+    {
+      "if": { "properties": { "tipo": { "const": "manual" } }, "required": ["tipo"] },
+      "then": { "required": ["evidencia_modelo", "validade_meses"] }
+    },
+    {
+      "if": { "properties": { "situacao": { "const": "implementado" } }, "required": ["situacao"] },
+      "then": { "required": ["politica"] }
+    }
+  ]
+}

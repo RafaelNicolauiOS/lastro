@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: CRED-SPI-01
+titulo: Monitoramento e guarda de credenciais e certificados do SPI
+descricao: Monitorar o uso de credenciais e certificados digitais e controlar sua guarda, sobretudo no
+  SPI.
+tema: pix-str
+normas:
+- norma: CMN 5.274/2025
+  altera: CMN 4.893/2021
+  artigo: art. 3º-A, I, d
+  verificado_em: '2026-11-28'
+- norma: BCB 538/2025
+  altera: BCB 85/2021
+  artigo: art. 3º-A, I, d
+  verificado_em: '2026-11-28'
+versao_norma: '2025-12-18'
+tipo: automatico
+severidade: critica
+fontes:
+- aws
+- ca-lab
+evidencia: Segredos do SPI em cofre gerenciado com rotação e alertas de uso
+situacao: planejado

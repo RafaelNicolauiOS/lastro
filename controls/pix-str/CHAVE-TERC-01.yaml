@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: CHAVE-TERC-01
+titulo: Terceiros sem acesso às chaves privadas de assinatura
+descricao: Prestadores de serviço não podem acessar as chaves privadas usadas para assinar mensagens.
+tema: pix-str
+normas:
+- norma: CMN 5.274/2025
+  altera: CMN 4.893/2021
+  artigo: art. 3º-A, I, f
+  verificado_em: '2026-11-28'
+- norma: BCB 538/2025
+  altera: BCB 85/2021
+  artigo: art. 3º-A, I, f
+  verificado_em: '2026-11-28'
+versao_norma: '2025-12-18'
+tipo: hibrido
+severidade: critica
+fontes:
+- aws
+- manual
+evidencia: Políticas de KMS/HSM sem principals de terceiros e declaração contratual
+situacao: planejado

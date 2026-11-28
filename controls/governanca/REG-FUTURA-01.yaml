@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: REG-FUTURA-01
+titulo: Acompanhar regulamentação futura do BCB
+descricao: O BCB vai regulamentar prazos máximos de retomada, requisitos de integração por interfaces
+  e requisitos técnicos. Só na CMN 4.893 (a BCB 538 não altera o art. 24 da BCB 85).
+tema: governanca
+normas:
+- norma: CMN 5.274/2025
+  altera: CMN 4.893/2021
+  artigo: art. 24, III, IV e V
+  verificado_em: '2026-11-28'
+versao_norma: '2025-12-18'
+tipo: acompanhamento
+severidade: baixa
+fontes:
+- manual
+evidencia: Registro de acompanhamento de novas normas do BCB
+situacao: planejado

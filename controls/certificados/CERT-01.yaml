@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: CERT-01
+titulo: Certificados válidos, não revogados e com responsável
+descricao: Certificados em uso (inclusive os do SPI) devem estar no prazo de validade, não revogados na
+  LCR atualizada da AC emissora e ter um responsável no inventário.
+tema: certificados
+normas:
+- norma: CMN 5.274/2025
+  altera: CMN 4.893/2021
+  artigo: art. 3º, § 12, IV
+  verificado_em: '2026-11-28'
+- norma: BCB 538/2025
+  altera: BCB 85/2021
+  artigo: art. 3º, § 12, IV
+  verificado_em: '2026-11-28'
+versao_norma: '2025-12-18'
+tipo: automatico
+situacao: implementado
+severidade: critica
+fontes:
+- ca-lab
+- inventario
+politica: policies/certificados.rego
+evidencia: Certificados PEM, LCRs das ACs emissoras e inventário de responsáveis
+mutacao: lab/mutations/revoga_certificado_spi.sh
+referencias:
+- Também apoia o art. 3º-A, I, d (monitoramento de credenciais e certificados do SPI)

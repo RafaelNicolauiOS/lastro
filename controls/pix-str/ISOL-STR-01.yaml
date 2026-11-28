@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: ISOL-STR-01
+titulo: Ambiente STR isolado em instância dedicada
+descricao: Isolamento físico e lógico do ambiente STR; instância dedicada e apartada em nuvem.
+tema: pix-str
+normas:
+- norma: CMN 5.274/2025
+  altera: CMN 4.893/2021
+  artigo: art. 3º-A, I, c
+  verificado_em: '2026-11-28'
+- norma: BCB 538/2025
+  altera: BCB 85/2021
+  artigo: art. 3º-A, I, c
+  verificado_em: '2026-11-28'
+versao_norma: '2025-12-18'
+tipo: automatico
+severidade: critica
+fontes:
+- terraform
+evidencia: Configuração Terraform do ambiente STR
+referencias:
+- Reaproveitar a lógica de ISOL-PIX-01 com ambiente=str
+situacao: planejado

@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: DEVSEC-01
+titulo: Controles aplicados ao desenvolvimento seguro e a novas tecnologias
+descricao: 'Os controles também valem para o desenvolvimento de sistemas e a adoção de novas tecnologias
+  (ex.: SAST/DAST no pipeline, revisão de arquitetura).'
+tema: governanca
+normas:
+- norma: CMN 5.274/2025
+  altera: CMN 4.893/2021
+  artigo: art. 3º, § 3º, I e II
+  verificado_em: '2026-11-28'
+- norma: BCB 538/2025
+  altera: BCB 85/2021
+  artigo: art. 3º, § 3º, I e II
+  verificado_em: '2026-11-28'
+versao_norma: '2025-12-18'
+tipo: hibrido
+severidade: media
+fontes:
+- github
+- manual
+evidencia: Configuração do pipeline com varreduras de segurança e registro de avaliações de novas tecnologias
+situacao: planejado

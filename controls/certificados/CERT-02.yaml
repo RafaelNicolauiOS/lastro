@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: CERT-02
+titulo: Monitoramento de uso e guarda das chaves privadas
+descricao: Monitorar o uso de certificados e assinaturas, controlar acesso físico e lógico às chaves privadas
+  e impedir o compartilhamento indevido.
+tema: certificados
+normas:
+- norma: CMN 5.274/2025
+  altera: CMN 4.893/2021
+  artigo: art. 3º, § 12, I a III
+  verificado_em: '2026-11-28'
+- norma: BCB 538/2025
+  altera: BCB 85/2021
+  artigo: art. 3º, § 12, I a III
+  verificado_em: '2026-11-28'
+versao_norma: '2025-12-18'
+tipo: hibrido
+severidade: alta
+fontes:
+- aws
+- hsm
+- manual
+evidencia: Política de acesso ao HSM/KMS e logs de uso das chaves
+situacao: planejado

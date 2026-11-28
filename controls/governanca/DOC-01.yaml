@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: DOC-01
+titulo: Guarda de documentação de controles, crise e pentest
+descricao: Manter à disposição do BCB os registros dos mecanismos de controle, os critérios de crise e
+  os resultados de pentest com planos de ação.
+tema: governanca
+normas:
+- norma: CMN 5.274/2025
+  altera: CMN 4.893/2021
+  artigo: art. 23, VIII, IX e X
+  verificado_em: '2026-11-28'
+- norma: BCB 538/2025
+  altera: BCB 85/2021
+  artigo: art. 23, VIII, IX e X
+  verificado_em: '2026-11-28'
+versao_norma: '2025-12-18'
+tipo: manual
+severidade: media
+fontes:
+- manual
+evidencia: Repositório documental com prazo de guarda
+evidencia_modelo: Lista dos documentos exigidos, local de guarda, data e prazo de retenção
+validade_meses: 12
+situacao: planejado

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: LOG-01
+titulo: Trilha de auditoria ativa, íntegra e com retenção mínima
+descricao: Deve existir trilha de auditoria (CloudTrail) ativa, multi-região e com validação de integridade;
+  logs de auditoria precisam de retenção mínima configurável e criptografia KMS.
+tema: rastreabilidade
+normas:
+- norma: CMN 5.274/2025
+  altera: CMN 4.893/2021
+  artigo: art. 3º, § 7º, I, II e III
+  verificado_em: '2026-11-28'
+- norma: BCB 538/2025
+  altera: BCB 85/2021
+  artigo: art. 3º, § 7º, I, II e III
+  verificado_em: '2026-11-28'
+versao_norma: '2025-12-18'
+tipo: automatico
+situacao: implementado
+severidade: alta
+fontes:
+- terraform
+- localstack
+politica: policies/trilha_auditoria.rego
+evidencia: Recursos aws_cloudtrail e aws_cloudwatch_log_group (tag auditoria=true) com retenção e chave
+  KMS
+mutacao: lab/mutations/reduz_retencao_log.sh

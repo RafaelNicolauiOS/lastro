@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: CTRL-MIN-01
+titulo: Procedimentos e controles mínimos da política de segurança cibernética
+descricao: A política deve abranger os 14 controles mínimos do § 2º (autenticação, criptografia, prevenção
+  de intrusão e vazamento, proteção contra malware, rastreabilidade, cópias de segurança, vulnerabilidades,
+  acesso, configuração segura, rede, certificados, integração por interfaces e inteligência cibernética).
+tema: governanca
+normas:
+- norma: CMN 5.274/2025
+  altera: CMN 4.893/2021
+  artigo: art. 3º, § 2º, I a XIV
+  verificado_em: '2026-11-28'
+- norma: BCB 538/2025
+  altera: BCB 85/2021
+  artigo: art. 3º, § 2º, I a XIV
+  verificado_em: '2026-11-28'
+versao_norma: '2025-12-18'
+tipo: manual
+severidade: alta
+fontes:
+- manual
+evidencia: Matriz de controles mínimos com o documento ou ferramenta que atende cada inciso
+evidencia_modelo: Tabela inciso -> controle implantado -> evidência (link/hash) -> responsável -> data
+  da última revisão
+validade_meses: 12
+situacao: planejado

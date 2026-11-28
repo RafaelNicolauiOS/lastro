@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lastro:schema:mobile-manifest:v1",
+  "title": "Manifesto de segurança do SDK Lastro Mobile",
+  "description": "Gerado pelo SDK em cada build do app e consumido pelo núcleo do Lastro (controle INTEG-MOB-01).",
+  "type": "object",
+  "required": ["formato", "app", "plataforma", "versao_sdk", "gerado_em", "assinatura_transacao", "pinning", "trace_id", "atestacao"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "formato": { "const": "lastro-mobile-manifest/1" },
+    "app": { "type": "string", "minLength": 1 },
+    "plataforma": { "enum": ["ios", "android"] },
+    "versao_app": { "type": "string" },
+    "versao_sdk": { "type": "string" },
+    "gerado_em": { "type": "string", "format": "date-time" },
+    "assinatura_transacao": {
+      "type": "object",
+      "required": ["habilitada", "armazenamento_chave", "exportavel"],
+      "properties": {
+        "habilitada": { "type": "boolean" },
+        "algoritmo": { "type": "string" },
+        "armazenamento_chave": { "enum": ["secure_enclave", "strongbox", "tee", "software"] },
+        "exportavel": { "type": "boolean" }
+      }
+    },
+    "pinning": {
+      "type": "object",
+      "required": ["habilitado", "pins"],
+      "properties": {
+        "habilitado": { "type": "boolean" },
+        "pins": { "type": "array", "items": { "type": "string", "pattern": "^sha256/" } },
+        "dominios": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "trace_id": {
+      "type": "object",
+      "required": ["habilitado"],
+      "properties": { "habilitado": { "type": "boolean" }, "cabecalho": { "type": "string" } }
+    },
+    "atestacao": {
+      "type": "object",
+      "required": ["habilitada"],
+      "properties": {
+        "habilitada": { "type": "boolean" },
+        "provedor": { "enum": ["app_attest", "play_integrity", "nenhum"] }
+      }
+    }
+  }
+}

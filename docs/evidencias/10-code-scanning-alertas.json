@@ -1,0 +1,184 @@
+{
+  "fonte": "GET /repos/RafaelNicolauiOS/lastro/code-scanning/alerts?state=open",
+  "repositorio": "RafaelNicolauiOS/lastro",
+  "total_alertas": 16,
+  "esperado": "16 alertas = 16 erros plantados em lab/banco-falho/ERROS_ESPERADOS.md",
+  "alertas": [
+    {
+      "numero": 1,
+      "regra": "ACESSO-EXT-01",
+      "severidade": "high",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/keycloak/realm-export.json",
+      "linha": 243,
+      "mensagem": "[ACESSO-EXT-01] Cliente de acesso externo acesso-remoto usa o fluxo 'browser', que não exige MFA obrigatório",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/1"
+    },
+    {
+      "numero": 2,
+      "regra": "CERT-01",
+      "severidade": "critical",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/certificados/em_uso/api-interna.pem",
+      "linha": 1,
+      "mensagem": "[CERT-01] Certificado CN=api.interna.banco-lab.example,O=Banco Lab (FICTICIO),C=BR expirou em 2026-11-25T00:00:00Z",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/2"
+    },
+    {
+      "numero": 3,
+      "regra": "CERT-01",
+      "severidade": "critical",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/certificados/em_uso/legado.pem",
+      "linha": 1,
+      "mensagem": "[CERT-01] Certificado CN=legado.banco-lab.example,O=Banco Lab (FICTICIO),C=BR não tem responsável (dono) no inventário",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/3"
+    },
+    {
+      "numero": 4,
+      "regra": "CERT-01",
+      "severidade": "critical",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/certificados/em_uso/spi-assinatura.pem",
+      "linha": 1,
+      "mensagem": "[CERT-01] Certificado CN=spi.banco-lab.example,O=Banco Lab (FICTICIO),C=BR (serial b4b5501dc1dd4fbb) está revogado e continua em uso",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/4"
+    },
+    {
+      "numero": 5,
+      "regra": "INTEG-MOB-01",
+      "severidade": "high",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/mobile/banco-lab-android.json",
+      "linha": 4,
+      "mensagem": "[INTEG-MOB-01] App banco-lab-android sem certificate pinning com pin reserva (mínimo 2 pins)",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/5"
+    },
+    {
+      "numero": 7,
+      "regra": "INTEL-01",
+      "severidade": "medium",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/manual.yaml",
+      "linha": 24,
+      "mensagem": "[INTEL-01] Monitoramento não cobre: grupos_privados",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/7"
+    },
+    {
+      "numero": 6,
+      "regra": "INTEL-01",
+      "severidade": "medium",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/manual.yaml",
+      "linha": 24,
+      "mensagem": "[INTEL-01] Alerta A-2026-014 recebido em 2026-09-10 segue 'aberto' além do prazo de 30 dias",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/6"
+    },
+    {
+      "numero": 8,
+      "regra": "ISOL-PIX-01",
+      "severidade": "critical",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/terraform/main.tf",
+      "linha": 123,
+      "mensagem": "[ISOL-PIX-01] Recurso do ambiente Pix aws_instance.pix_relatorios está na VPC aws_vpc.corporativa, que não é dedicada ao Pix",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/8"
+    },
+    {
+      "numero": 9,
+      "regra": "ISOL-PIX-01",
+      "severidade": "critical",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/terraform/main.tf",
+      "linha": 131,
+      "mensagem": "[ISOL-PIX-01] Peering aws_vpc_peering_connection.pix_corp conecta a VPC do Pix a outra VPC (aws_vpc.pix <-> aws_vpc.corporativa)",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/9"
+    },
+    {
+      "numero": 10,
+      "regra": "LOG-01",
+      "severidade": "high",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/terraform/main.tf",
+      "linha": 151,
+      "mensagem": "[LOG-01] Trilha aws_cloudtrail.principal sem validação de integridade dos logs",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/10"
+    },
+    {
+      "numero": 11,
+      "regra": "LOG-01",
+      "severidade": "high",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/terraform/main.tf",
+      "linha": 160,
+      "mensagem": "[LOG-01] Log de auditoria aws_cloudwatch_log_group.auditoria_spi retém por 30 dias; o mínimo configurado é 365",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/11"
+    },
+    {
+      "numero": 12,
+      "regra": "MFA-PIX-01",
+      "severidade": "critical",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/keycloak/realm-export.json",
+      "linha": 206,
+      "mensagem": "[MFA-PIX-01] Usuário joao.str tem acesso administrativo ao ambiente str sem MFA (OTP ou WebAuthn) configurado",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/12"
+    },
+    {
+      "numero": 14,
+      "regra": "PENTEST-01",
+      "severidade": "high",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/manual.yaml",
+      "linha": 6,
+      "mensagem": "[PENTEST-01] Vulnerabilidade PT-2026-03 (critica) do pentest sem plano de ação com responsável",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/14"
+    },
+    {
+      "numero": 13,
+      "regra": "PENTEST-01",
+      "severidade": "high",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/manual.yaml",
+      "linha": 6,
+      "mensagem": "[PENTEST-01] Último teste de intrusão em 2025-08-15: passou do prazo de 12 meses",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/13"
+    },
+    {
+      "numero": 16,
+      "regra": "REDE-01",
+      "severidade": "critical",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/terraform/main.tf",
+      "linha": 99,
+      "mensagem": "[REDE-01] Recurso crítico aws_instance.spi_gateway aceita conexões de 0.0.0.0/0 nas portas 22-22 via aws_security_group.spi",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/16"
+    },
+    {
+      "numero": 15,
+      "regra": "REDE-01",
+      "severidade": "critical",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/terraform/main.tf",
+      "linha": 107,
+      "mensagem": "[REDE-01] Recurso crítico aws_instance.dict_cache aceita conexões de 0.0.0.0/0 nas portas 22-22 via aws_security_group.spi",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/15"
+    }
+  ]
+}

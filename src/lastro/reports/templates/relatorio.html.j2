@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastro · {{ nome }} · {{ data_referencia }}</title>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d8; --ok:#1f7a4d; --bad:#b42318; --warn:#a15c07; --na:#5b6470; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151514; --fg:#ecebe6; --muted:#a3a19a; --line:#33322e; --card:#1e1e1c; --ok:#4cc38a; --bad:#ff7b6e; --warn:#f2b45a; --na:#9aa4b2; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  h3 { font-size: 15px; margin: 0; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .note { border-left: 3px solid var(--line); padding: 4px 12px; color: var(--muted); font-size: 13px; }
+  .tiles { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .tile b { display:block; font-size: 28px; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--muted); font-size: 13px; }
+  table { width:100%; border-collapse: collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding: 9px 12px; border-bottom:1px solid var(--line); vertical-align: top; font-size: 14px; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .st { font-weight: 600; white-space: nowrap; }
+  .conforme { color: var(--ok); } .nao_conforme { color: var(--bad); } .sem_evidencia { color: var(--warn); } .nao_aplicavel { color: var(--na); }
+  .gap { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
+  .gap ul { margin: 8px 0 0; padding-left: 20px; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  @media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Relatório de lacunas</h1>
+  <p class="sub">{{ nome }} · data de referência {{ data_referencia }} · Lastro {{ versao }} · gerado em {{ gerado_em }}</p>
+  <p class="note">Ferramenta técnica de apoio. Não constitui certificação, auditoria, parecer jurídico nem garantia de conformidade.</p>
+
+  <h2>Resumo</h2>
+  <div class="tiles">
+    <div class="tile"><b class="conforme">{{ resumo.conforme }}</b><span>Conformes</span></div>
+    <div class="tile"><b class="nao_conforme">{{ resumo.nao_conforme }}</b><span>Não conformes</span></div>
+    <div class="tile"><b class="sem_evidencia">{{ resumo.sem_evidencia }}</b><span>Sem evidência</span></div>
+    <div class="tile"><b class="nao_aplicavel">{{ resumo.nao_aplicavel }}</b><span>Não aplicáveis</span></div>
+  </div>
+
+  <h2>Controles avaliados</h2>
+  <table>
+    <thead><tr><th>Controle</th><th>Severidade</th><th>Status</th><th>Violações</th><th>Base normativa</th></tr></thead>
+    <tbody>
+    {% for r in resultados %}
+      <tr>
+        <td><code>{{ r.id }}</code><br>{{ r.titulo }}</td>
+        <td>{{ r.severidade }}</td>
+        <td class="st {{ r.status }}">{{ rotulo[r.status] }}</td>
+        <td>{{ r.violacoes | length }}</td>
+        <td>{{ r.normas | artigos }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Lacunas</h2>
+  {% set lacunas = resultados | selectattr("status", "in", ["nao_conforme", "sem_evidencia"]) | list %}
+  {% if not lacunas %}<p>Nenhuma lacuna nos controles automatizados.</p>{% endif %}
+  {% for r in lacunas %}
+  <div class="gap">
+    <h3><code>{{ r.id }}</code> {{ r.titulo }} · <span class="{{ r.status }}">{{ rotulo[r.status] }}</span></h3>
+    <div class="meta">{{ r.normas | artigos }}</div>
+    {% if r.status == "sem_evidencia" %}<p>Evidência esperada: {{ r.evidencia_esperada }}</p>{% endif %}
+    <ul>
+    {% for v in r.violacoes %}
+      <li><code>{{ v.recurso }}</code>: {{ v.mensagem }}{% if v.local and v.local.get('arquivo') %} <span class="meta">({{ v.local.arquivo }}{% if v.local.get('linha') %}:{{ v.local.linha }}{% endif %})</span>{% endif %}</li>
+    {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+
+  <h2>Checklist de verificação manual</h2>
+  <table>
+    <thead><tr><th>Controle</th><th>Tipo</th><th>Base normativa</th><th>Evidência</th><th>Validade</th></tr></thead>
+    <tbody>
+    {% for c in checklist %}
+      <tr>
+        <td><code>{{ c.id }}</code><br>{{ c.titulo }}</td>
+        <td>{{ c.tipo }}</td>
+        <td>{{ c.normas | artigos }}</td>
+        <td>{{ c.evidencia_modelo if c.evidencia_modelo is defined else c.evidencia }}</td>
+        <td>{{ (c.validade_meses ~ " meses") if c.validade_meses is defined else "-" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Fontes coletadas</h2>
+  <table>
+    <thead><tr><th>Tipo</th><th>Fonte</th><th>Origem</th><th>Coletado em</th></tr></thead>
+    <tbody>
+    {% for f in fontes %}
+      <tr><td>{{ f.tipo }}</td><td>{{ f.fonte }}</td><td><code>{{ f.origem }}</code></td><td>{{ f.coletado_em }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+# Rascunho: relatório anual de segurança cibernética
+
+**{{ manual.get('instituicao', {}).get('nome', nome) }}** · data-base {{ data_referencia }}
+
+> ⚠️ **Rascunho gerado automaticamente pelo Lastro {{ versao }} em {{ gerado_em }}.**
+> Ele organiza as evidências coletadas nas seções exigidas pelo art. 8º, § 1º, incisos III, IV e V,
+> da Resolução CMN 4.893/2021 e da Resolução BCB 85/2021 (redação das CMN 5.274/2025 e BCB 538/2025).
+> **Não substitui** a análise, a redação e a aprovação da instituição. Trechos `[PREENCHER]` exigem revisão humana.
+
+## 1. Incidentes relevantes no ambiente cibernético (art. 8º, § 1º, III)
+
+{% set incidentes = manual.incidentes if manual.incidentes is defined else [] %}
+{% if incidentes %}
+| ID | Data | Descrição | Impacto | Situação |
+|---|---|---|---|---|
+{% for i in incidentes %}
+| {{ i.id }} | {{ i.data }} | {{ i.descricao }} | {{ i.impacto | default("[PREENCHER]") }} | {{ i.situacao | default("[PREENCHER]") }} |
+{% endfor %}
+{% else %}
+Nenhum incidente relevante registrado no `manual.yaml`. [PREENCHER: confirmar que não houve incidentes no período]
+{% endif %}
+
+## 2. Testes de continuidade de negócios (art. 8º, § 1º, IV)
+
+{% set testes = manual.continuidade.testes if manual.continuidade is defined and manual.continuidade.testes is defined else [] %}
+{% if testes %}
+| Data | Cenário de indisponibilidade | Resultado | Observações |
+|---|---|---|---|
+{% for t in testes %}
+| {{ t.data }} | {{ t.cenario }} | {{ t.resultado }} | {{ t.observacoes | default("") }} |
+{% endfor %}
+{% else %}
+Nenhum teste de continuidade registrado. [PREENCHER]
+{% endif %}
+
+## 3. Testes de intrusão, varreduras e planos de ação (art. 8º, § 1º, V)
+
+### 3.1 Teste de intrusão (art. 22-A)
+
+{% if manual.pentest is defined %}
+- **Data de execução:** {{ manual.pentest.data_execucao }}
+- **Executor:** {{ manual.pentest.executor | default("[PREENCHER]") }} · independente: {{ "sim" if manual.pentest.independente else "**não**" }}
+- **Relatório:** {{ manual.pentest.relatorio.arquivo if manual.pentest.relatorio is defined else "[PREENCHER]" }}
+
+| Vulnerabilidade | Severidade | Responsável | Prazo |
+|---|---|---|---|
+{% for v in manual.pentest.vulnerabilidades | default([]) %}
+| {{ v.id }} | {{ v.severidade }} | {{ v.plano_acao.responsavel if v.plano_acao is defined else "**sem plano**" }} | {{ v.plano_acao.prazo if v.plano_acao is defined else "-" }} |
+{% endfor %}
+{% else %}
+Sem registro de teste de intrusão. **Lacuna**: o art. 22-A exige periodicidade mínima anual.
+{% endif %}
+
+### 3.2 Varreduras e análises periódicas (art. 3º, § 8º)
+
+{% set varreduras = manual.varreduras if manual.varreduras is defined else [] %}
+{% if varreduras %}
+| Data | Ferramenta | Escopo | Achados críticos/altos | Plano de ação |
+|---|---|---|---:|---|
+{% for v in varreduras %}
+| {{ v.data }} | {{ v.ferramenta }} | {{ v.escopo }} | {{ v.achados_criticos_altos | default(0) }} | {{ v.plano_acao | default("[PREENCHER]") }} |
+{% endfor %}
+{% else %}
+Nenhuma varredura registrada. [PREENCHER]
+{% endif %}
+
+### 3.3 Lacunas apontadas pelos controles automatizados
+
+{% set lacunas = resultados | selectattr("status", "in", ["nao_conforme", "sem_evidencia"]) | list %}
+{% if lacunas %}
+| Controle | Base normativa | Achado | Plano de ação |
+|---|---|---|---|
+{% for r in lacunas %}
+{% for v in (r.violacoes if r.violacoes else [{"recurso": "-", "mensagem": "Sem evidência"}]) %}
+| `{{ r.id }}` | {{ r.normas | artigos }} | {{ v.mensagem }} | [PREENCHER: responsável e prazo] |
+{% endfor %}
+{% endfor %}
+{% else %}
+Os controles automatizados não apontaram lacunas na data-base.
+{% endif %}
+
+---
+Situação dos controles na data-base: {{ resumo.conforme }} conformes, {{ resumo.nao_conforme }} não conformes, {{ resumo.sem_evidencia }} sem evidência, {{ resumo.nao_aplicavel }} não aplicáveis.

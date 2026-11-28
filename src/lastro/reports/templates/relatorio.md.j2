@@ -1,0 +1,59 @@
+# Relatório de lacunas: {{ nome }}
+
+> Gerado pelo **Lastro {{ versao }}** em {{ gerado_em }} · data de referência **{{ data_referencia }}**.
+> Ferramenta técnica de apoio. Não é certificação, auditoria nem parecer jurídico (ver DISCLAIMER.md).
+
+## Resumo
+
+| Status | Controles |
+|---|---:|
+| ✅ Conforme | {{ resumo.conforme }} |
+| ❌ Não conforme | {{ resumo.nao_conforme }} |
+| ⚠️ Sem evidência | {{ resumo.sem_evidencia }} |
+| ➖ Não aplicável | {{ resumo.nao_aplicavel }} |
+| **Total avaliado** | **{{ resumo.total }}** |
+
+Violações encontradas: **{{ resumo.violacoes }}**.
+
+| Controle | Severidade | Status | Violações | Base normativa |
+|---|---|---|---:|---|
+{% for r in resultados %}
+| `{{ r.id }}` {{ r.titulo }} | {{ r.severidade }} | {{ rotulo[r.status] }} | {{ r.violacoes | length }} | {{ r.normas | artigos }} |
+{% endfor %}
+
+## Lacunas
+
+{% set lacunas = resultados | selectattr("status", "in", ["nao_conforme", "sem_evidencia"]) | list %}
+{% if not lacunas %}
+Nenhuma lacuna nos controles automatizados.
+{% endif %}
+{% for r in lacunas %}
+### {{ r.id }}: {{ r.titulo }}
+
+- **Status:** {{ rotulo[r.status] }} · **Severidade:** {{ r.severidade }}
+- **Base normativa:** {{ r.normas | artigos }}
+- **Evidência usada:** {{ r.evidencia_usada | join(", ") if r.evidencia_usada else "nenhuma" }}
+{% if r.status == "sem_evidencia" %}
+- **Evidência esperada:** {{ r.evidencia_esperada }}
+{% endif %}
+
+{% for v in r.violacoes %}
+1. `{{ v.recurso }}`: {{ v.mensagem }}{% if v.local and v.local.get('arquivo') %} ({{ v.local.arquivo }}{% if v.local.get('linha') %}:{{ v.local.linha }}{% endif %}){% endif %}
+
+{% endfor %}
+{% endfor %}
+## Checklist de verificação manual
+
+Estes controles do catálogo ainda não têm política automatizada. A instituição precisa guardar a evidência indicada.
+
+| Controle | Tipo | Base normativa | Evidência | Validade |
+|---|---|---|---|---|
+{% for c in checklist %}
+| `{{ c.id }}` {{ c.titulo }} | {{ c.tipo }} | {{ c.normas | artigos }} | {{ c.evidencia_modelo if c.evidencia_modelo is defined else c.evidencia }} | {{ (c.validade_meses ~ " meses") if c.validade_meses is defined else "-" }} |
+{% endfor %}
+
+## Fontes coletadas
+
+{% for f in fontes %}
+- `{{ f.tipo }}` via **{{ f.fonte }}**: `{{ f.origem }}` (coletado em {{ f.coletado_em }})
+{% endfor %}

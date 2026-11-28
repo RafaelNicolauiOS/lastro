@@ -19,7 +19,8 @@ sem_evidencia if {
 	not input.mobile
 }
 
-armazenamentos_hardware := {"secure_enclave", "strongbox"}
+# Hardware seguro: Secure Enclave (iOS), StrongBox ou TEE (Android). Software nunca.
+armazenamentos_hardware := {"secure_enclave", "strongbox", "tee"}
 
 recurso(a) := sprintf("app:%s", [a.app])
 

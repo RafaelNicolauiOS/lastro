@@ -27,6 +27,11 @@ test_chave_exportavel_viola if {
 	count(integ_mob_01.violacoes) == 1 with input as entrada([a])
 }
 
+test_chave_em_tee_conforme if {
+	a := json.patch(app_ok, [{"op": "replace", "path": "/assinatura_transacao/armazenamento_chave", "value": "tee"}])
+	count(integ_mob_01.violacoes) == 0 with input as entrada([a])
+}
+
 test_chave_em_software_viola if {
 	a := json.patch(app_ok, [{"op": "replace", "path": "/assinatura_transacao/armazenamento_chave", "value": "software"}])
 	count(integ_mob_01.violacoes) == 1 with input as entrada([a])

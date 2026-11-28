@@ -1,0 +1,86 @@
+name: "Lastro: conformidade cibernética BCB"
+description: >
+  Verifica a aderência às Resoluções CMN 4.893/2021 e BCB 85/2021 (redação das CMN 5.274/2025 e
+  BCB 538/2025) e publica as lacunas no GitHub Code Scanning (SARIF).
+author: "Mantenedores do Lastro"
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  config:
+    description: "Caminho do lastro.yaml com as fontes de evidência"
+    default: "lastro.yaml"
+  formatos:
+    description: "Formatos de saída separados por vírgula (md, html, json, sarif, anual, all)"
+    default: "md,html,json,sarif,anual"
+  saida:
+    description: "Diretório dos relatórios"
+    default: "lastro-out"
+  data-referencia:
+    description: "Data de referência YYYY-MM-DD (padrão: a do lastro.yaml ou hoje)"
+    default: ""
+  falhar-em:
+    description: "nunca | nao_conforme: falha o job se houver lacunas (depois de publicar o SARIF)"
+    default: "nunca"
+  enviar-sarif:
+    description: "Publica o SARIF no Code Scanning (requer permissão security-events: write)"
+    default: "true"
+  categoria:
+    description: "Categoria do SARIF (permite vários scans no mesmo repositório)"
+    default: "lastro"
+  versao-opa:
+    description: "Versão do OPA"
+    default: "latest"
+
+outputs:
+  nao-conformes:
+    description: "Quantidade de controles não conformes ou sem evidência"
+    value: ${{ steps.resumo.outputs.nao-conformes }}
+  relatorio:
+    description: "Caminho do relatório em Markdown"
+    value: ${{ inputs.saida }}/relatorio.md
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - uses: open-policy-agent/setup-opa@v2
+      with:
+        version: ${{ inputs.versao-opa }}
+
+    - name: Instala o Lastro
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+
+    - name: Coleta e avalia
+      shell: bash
+      env:
+        LASTRO_HOME: ${{ github.action_path }}
+      run: |
+        args=(run --config "${{ inputs.config }}" -o "${{ inputs.saida }}" -f "${{ inputs.formatos }},json,sarif,md")
+        if [ -n "${{ inputs.data-referencia }}" ]; then args+=(--data-referencia "${{ inputs.data-referencia }}"); fi
+        lastro "${args[@]}"
+        cat "${{ inputs.saida }}/relatorio.md" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Publica SARIF no Code Scanning
+      if: inputs.enviar-sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.saida }}/lastro.sarif
+        category: ${{ inputs.categoria }}
+
+    - name: Resumo
+      id: resumo
+      shell: bash
+      run: |
+        n=$(python -c "import json,sys; d=json.load(open(sys.argv[1])); print(sum(r['status'] in ('nao_conforme','sem_evidencia') for r in d['resultados']))" "${{ inputs.saida }}/resultado.json")
+        echo "nao-conformes=$n" >> "$GITHUB_OUTPUT"
+        echo "Controles com lacuna: $n"
+        if [ "${{ inputs.falhar-em }}" = "nao_conforme" ] && [ "$n" -gt 0 ]; then
+          echo "::error::Lastro encontrou $n controle(s) com lacuna"
+          exit 1
+        fi

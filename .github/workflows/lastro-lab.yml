@@ -1,0 +1,32 @@
+# Demonstração da GitHub Action: avalia o banco de laboratório com erros plantados
+# e publica as lacunas na aba Security > Code scanning deste repositório.
+name: Lastro (banco-falho → Code Scanning)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  lastro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gera a AC fictícia do laboratório
+        run: |
+          python -m pip install --quiet .
+          lastro lab preparar banco-falho
+      - name: Lastro
+        id: lastro
+        uses: ./
+        with:
+          config: lab/banco-falho/lastro.yaml
+          categoria: lastro-banco-falho
+      - run: echo "Controles com lacuna no banco-falho = ${{ steps.lastro.outputs.nao-conformes }} (esperado 9)"

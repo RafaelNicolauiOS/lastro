@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python (ruff, mypy, pytest + POC + mutações)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: open-policy-agent/setup-opa@v2
+        with:
+          version: latest
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: lastro catalog validate
+      - name: pytest (inclui banco-conforme, banco-falho e teste de mutação)
+        run: pytest --cov=lastro --cov-report=term --cov-report=xml
+      - name: Matriz de mutação
+        run: lastro lab mutacoes
+      - name: POC nos bancos de laboratório
+        run: |
+          lastro lab scan banco-conforme -o out/banco-conforme -f all
+          lastro lab scan banco-falho -o out/banco-falho -f all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-lab
+          path: out/
+
+  rego:
+    name: Rego (opa fmt, opa check, opa test, regal)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: open-policy-agent/setup-opa@v2
+        with:
+          version: latest
+      - run: opa fmt --list --fail policies
+      - run: opa check --strict policies
+      - run: opa test policies -v --coverage --format=json > coverage.json && opa test policies -v
+      - name: Cobertura das políticas
+        run: python3 -c "import json; print('Cobertura Rego:', round(json.load(open('coverage.json'))['coverage'], 1), '%')"
+      - uses: open-policy-agent/setup-regal@v1
+        with:
+          version: latest
+      - run: regal lint --format github policies

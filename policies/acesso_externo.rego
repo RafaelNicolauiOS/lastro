@@ -1,6 +1,7 @@
 # METADATA
 # title: ACESSO-EXT-01 - MFA em todo acesso à rede corporativa a partir de ambiente externo
 # description: CMN 4.893/2021 e BCB 85/2021, art. 3º, § 9º, III
+# entrypoint: true
 package lastro.controles.acesso_ext_01
 
 import rego.v1

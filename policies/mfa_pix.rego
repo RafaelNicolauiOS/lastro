@@ -1,6 +1,7 @@
 # METADATA
 # title: MFA-PIX-01 - MFA para acesso administrativo aos ambientes Pix e STR
 # description: CMN 4.893/2021 e BCB 85/2021, art. 3º-A, I, a (redação das CMN 5.274/2025 e BCB 538/2025)
+# entrypoint: true
 package lastro.controles.mfa_pix_01
 
 import rego.v1

@@ -1,6 +1,7 @@
 # METADATA
 # title: INTEL-01 - Inteligência cibernética contratada e alertas tratados
 # description: CMN 4.893/2021 e BCB 85/2021, art. 3º, § 2º, XIV
+# entrypoint: true
 package lastro.controles.intel_01
 
 import rego.v1

@@ -1,6 +1,7 @@
 # METADATA
 # title: ISOL-PIX-01 - Isolamento físico e lógico do ambiente Pix
 # description: CMN 4.893/2021 e BCB 85/2021, art. 3º-A, I, b
+# entrypoint: true
 package lastro.controles.isol_pix_01
 
 import rego.v1

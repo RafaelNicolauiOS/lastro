@@ -1,6 +1,7 @@
 # METADATA
 # title: CERT-01 - Certificados válidos, não revogados e com responsável
 # description: CMN 4.893/2021 e BCB 85/2021, art. 3º, § 12, IV, e art. 3º-A, I, d
+# entrypoint: true
 package lastro.controles.cert_01
 
 import rego.v1

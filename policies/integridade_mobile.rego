@@ -1,6 +1,7 @@
 # METADATA
 # title: INTEG-MOB-01 - Integridade fim a fim da transação iniciada no app
 # description: CMN 4.893/2021 e BCB 85/2021, art. 3º-A, I, e (lê o manifesto de segurança do SDK)
+# entrypoint: true
 package lastro.controles.integ_mob_01
 
 import rego.v1

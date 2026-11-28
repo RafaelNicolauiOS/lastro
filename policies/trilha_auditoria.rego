@@ -1,6 +1,7 @@
 # METADATA
 # title: LOG-01 - Trilha de auditoria ativa, íntegra e com retenção mínima
 # description: CMN 4.893/2021 e BCB 85/2021, art. 3º, § 7º, I, II e III
+# entrypoint: true
 package lastro.controles.log_01
 
 import rego.v1

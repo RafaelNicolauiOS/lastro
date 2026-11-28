@@ -1,6 +1,7 @@
 # METADATA
 # title: REDE-01 - Nenhum recurso crítico com ingress aberto para a internet
 # description: CMN 4.893/2021 e BCB 85/2021, art. 3º, § 11, I e II
+# entrypoint: true
 package lastro.controles.rede_01
 
 import rego.v1

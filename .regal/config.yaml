@@ -1,0 +1,15 @@
+rules:
+  idiomatic:
+    # Pacotes seguem o ID do controle (lastro.controles.<id>), não o caminho do arquivo.
+    directory-package-mismatch:
+      level: ignore
+  style:
+    # Funções da lib leem input.meta de propósito (data de referência e parâmetros).
+    external-reference:
+      level: ignore
+    # Regras incrementais 'violacoes' ficam junto do comentário do inciso que verificam.
+    messy-rule:
+      level: ignore
+    line-length:
+      level: error
+      max-line-length: 160

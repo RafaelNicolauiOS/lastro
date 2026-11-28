@@ -17,3 +17,13 @@ lab/*/certificados/em_uso/
 lab/*/certificados/lcr/
 lab/*/certificados/.privado/
 *.key
+# Parte C (mobile)
+mobile/.gradle/
+mobile/**/build/
+mobile/local.properties
+mobile/config/lab-tls/
+mobile/config/lab-pins.properties
+mobile/banco-lab-ios/Config/Pins.xcconfig
+mobile/banco-lab-ios/*.xcodeproj/
+mobile/.kotlin/
+*.p12

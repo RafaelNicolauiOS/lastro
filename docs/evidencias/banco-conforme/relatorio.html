@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastro · Banco Lab Conforme (fictício) · 2026-11-28</title>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d8; --ok:#1f7a4d; --bad:#b42318; --warn:#a15c07; --na:#5b6470; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151514; --fg:#ecebe6; --muted:#a3a19a; --line:#33322e; --card:#1e1e1c; --ok:#4cc38a; --bad:#ff7b6e; --warn:#f2b45a; --na:#9aa4b2; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  h3 { font-size: 15px; margin: 0; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .note { border-left: 3px solid var(--line); padding: 4px 12px; color: var(--muted); font-size: 13px; }
+  .tiles { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .tile b { display:block; font-size: 28px; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--muted); font-size: 13px; }
+  table { width:100%; border-collapse: collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding: 9px 12px; border-bottom:1px solid var(--line); vertical-align: top; font-size: 14px; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .st { font-weight: 600; white-space: nowrap; }
+  .conforme { color: var(--ok); } .nao_conforme { color: var(--bad); } .sem_evidencia { color: var(--warn); } .nao_aplicavel { color: var(--na); }
+  .gap { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
+  .gap ul { margin: 8px 0 0; padding-left: 20px; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  @media (max-width: 720px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Relatório de lacunas</h1>
+  <p class="sub">Banco Lab Conforme (fictício) · data de referência 2026-11-28 · Lastro 0.1.0 · gerado em 2026-11-28T15:52:18+00:00</p>
+  <p class="note">Ferramenta técnica de apoio. Não constitui certificação, auditoria, parecer jurídico nem garantia de conformidade.</p>
+
+  <h2>Resumo</h2>
+  <div class="tiles">
+    <div class="tile"><b class="conforme">9</b><span>Conformes</span></div>
+    <div class="tile"><b class="nao_conforme">0</b><span>Não conformes</span></div>
+    <div class="tile"><b class="sem_evidencia">0</b><span>Sem evidência</span></div>
+    <div class="tile"><b class="nao_aplicavel">0</b><span>Não aplicáveis</span></div>
+  </div>
+
+  <h2>Controles avaliados</h2>
+  <table>
+    <thead><tr><th>Controle</th><th>Severidade</th><th>Status</th><th>Violações</th><th>Base normativa</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>ACESSO-EXT-01</code><br>MFA obrigatório em todo acesso a partir de ambiente externo</td>
+        <td>alta</td>
+        <td class="st conforme">Conforme</td>
+        <td>0</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 9º, III; BCB 85/2021 (BCB 538/2025): art. 3º, § 9º, III</td>
+      </tr>
+      <tr>
+        <td><code>CERT-01</code><br>Certificados válidos, não revogados e com responsável</td>
+        <td>critica</td>
+        <td class="st conforme">Conforme</td>
+        <td>0</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 12, IV; BCB 85/2021 (BCB 538/2025): art. 3º, § 12, IV</td>
+      </tr>
+      <tr>
+        <td><code>INTEG-MOB-01</code><br>Integridade fim a fim da transação iniciada no app móvel</td>
+        <td>alta</td>
+        <td class="st conforme">Conforme</td>
+        <td>0</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º-A, I, e; BCB 85/2021 (BCB 538/2025): art. 3º-A, I, e</td>
+      </tr>
+      <tr>
+        <td><code>INTEL-01</code><br>Inteligência cibernética contratada e alertas tratados</td>
+        <td>media</td>
+        <td class="st conforme">Conforme</td>
+        <td>0</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 2º, XIV; BCB 85/2021 (BCB 538/2025): art. 3º, § 2º, XIV</td>
+      </tr>
+      <tr>
+        <td><code>ISOL-PIX-01</code><br>Ambiente Pix isolado em VPC dedicada</td>
+        <td>critica</td>
+        <td class="st conforme">Conforme</td>
+        <td>0</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º-A, I, b; BCB 85/2021 (BCB 538/2025): art. 3º-A, I, b</td>
+      </tr>
+      <tr>
+        <td><code>LOG-01</code><br>Trilha de auditoria ativa, íntegra e com retenção mínima</td>
+        <td>alta</td>
+        <td class="st conforme">Conforme</td>
+        <td>0</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 7º, I, II e III; BCB 85/2021 (BCB 538/2025): art. 3º, § 7º, I, II e III</td>
+      </tr>
+      <tr>
+        <td><code>MFA-PIX-01</code><br>MFA para acesso administrativo aos ambientes Pix e STR</td>
+        <td>critica</td>
+        <td class="st conforme">Conforme</td>
+        <td>0</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º-A, I, a; BCB 85/2021 (BCB 538/2025): art. 3º-A, I, a</td>
+      </tr>
+      <tr>
+        <td><code>PENTEST-01</code><br>Teste de intrusão anual, independente e com plano de ação</td>
+        <td>alta</td>
+        <td class="st conforme">Conforme</td>
+        <td>0</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 8º, IV, e art. 22-A, I, II e III; BCB 85/2021 (BCB 538/2025): art. 3º, § 8º, IV, e art. 22-A, I, II e III</td>
+      </tr>
+      <tr>
+        <td><code>REDE-01</code><br>Nenhum recurso crítico com ingress aberto para a internet</td>
+        <td>critica</td>
+        <td class="st conforme">Conforme</td>
+        <td>0</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 11, I e II; BCB 85/2021 (BCB 538/2025): art. 3º, § 11, I e II</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Lacunas</h2>
+<p>Nenhuma lacuna nos controles automatizados.</p>
+  <h2>Checklist de verificação manual</h2>
+  <table>
+    <thead><tr><th>Controle</th><th>Tipo</th><th>Base normativa</th><th>Evidência</th><th>Validade</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>ACESSO-REV-01</code><br>Acesso restrito e revisão periódica de permissões, inclusive de terceiros</td>
+        <td>hibrido</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 9º, I e II; BCB 85/2021 (BCB 538/2025): art. 3º, § 9º, I e II</td>
+        <td>Registro da última revisão de acessos por sistema e lista de contas de terceiros com data de revisão</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td><code>CERT-02</code><br>Monitoramento de uso e guarda das chaves privadas</td>
+        <td>hibrido</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 12, I a III; BCB 85/2021 (BCB 538/2025): art. 3º, § 12, I a III</td>
+        <td>Política de acesso ao HSM/KMS e logs de uso das chaves</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td><code>CHAVE-TERC-01</code><br>Terceiros sem acesso às chaves privadas de assinatura</td>
+        <td>hibrido</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º-A, I, f; BCB 85/2021 (BCB 538/2025): art. 3º-A, I, f</td>
+        <td>Políticas de KMS/HSM sem principals de terceiros e declaração contratual</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td><code>CONFIG-01</code><br>Perfis de configuração segura de ativos</td>
+        <td>automatico</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 10, I a IV; BCB 85/2021 (BCB 538/2025): art. 3º, § 10, I a IV</td>
+        <td>Inventário de ativos com versão/patch e verificação de credenciais padrão</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td><code>CRED-SPI-01</code><br>Monitoramento e guarda de credenciais e certificados do SPI</td>
+        <td>automatico</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º-A, I, d; BCB 85/2021 (BCB 538/2025): art. 3º-A, I, d</td>
+        <td>Segredos do SPI em cofre gerenciado com rotação e alertas de uso</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td><code>CTRL-MIN-01</code><br>Procedimentos e controles mínimos da política de segurança cibernética</td>
+        <td>manual</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 2º, I a XIV; BCB 85/2021 (BCB 538/2025): art. 3º, § 2º, I a XIV</td>
+        <td>Tabela inciso -> controle implantado -> evidência (link/hash) -> responsável -> data da última revisão</td>
+        <td>12 meses</td>
+      </tr>
+      <tr>
+        <td><code>DEVSEC-01</code><br>Controles aplicados ao desenvolvimento seguro e a novas tecnologias</td>
+        <td>hibrido</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 3º, I e II; BCB 85/2021 (BCB 538/2025): art. 3º, § 3º, I e II</td>
+        <td>Configuração do pipeline com varreduras de segurança e registro de avaliações de novas tecnologias</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td><code>DOC-01</code><br>Guarda de documentação de controles, crise e pentest</td>
+        <td>manual</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 23, VIII, IX e X; BCB 85/2021 (BCB 538/2025): art. 23, VIII, IX e X</td>
+        <td>Lista dos documentos exigidos, local de guarda, data e prazo de retenção</td>
+        <td>12 meses</td>
+      </tr>
+      <tr>
+        <td><code>FRAUDE-01</code><br>Controles de prevenção, detecção e resposta a fraudes em SMF</td>
+        <td>manual</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º-A, II; BCB 85/2021 (BCB 538/2025): art. 3º-A, II</td>
+        <td>Controles antifraude (prevenção, detecção, resposta), ferramentas, indicadores mensais e último teste</td>
+        <td>12 meses</td>
+      </tr>
+      <tr>
+        <td><code>ISOL-STR-01</code><br>Ambiente STR isolado em instância dedicada</td>
+        <td>automatico</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º-A, I, c; BCB 85/2021 (BCB 538/2025): art. 3º-A, I, c</td>
+        <td>Configuração Terraform do ambiente STR</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td><code>NUVEM-RSFN-01</code><br>Comunicação na RSFN tratada como serviço relevante</td>
+        <td>manual</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 22-B, caput, §§ 1º e 2º; BCB 85/2021 (BCB 538/2025): art. 22-B, caput, §§ 1º e 2º</td>
+        <td>Provedor RSFN, data da comunicação ao BCB, avaliação de riscos da contratação, cláusulas contratuais exigidas</td>
+        <td>12 meses</td>
+      </tr>
+      <tr>
+        <td><code>REDE-02</code><br>Monitoramento de conexões externas, VPN e acessos privilegiados atípicos</td>
+        <td>automatico</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 11, III a VI; BCB 85/2021 (BCB 538/2025): art. 3º, § 11, III a VI</td>
+        <td>Regras de alerta do SIEM/GuardDuty para conexões fora do horário e acessos privilegiados</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td><code>REG-FUTURA-01</code><br>Acompanhar regulamentação futura do BCB</td>
+        <td>acompanhamento</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 24, III, IV e V</td>
+        <td>Registro de acompanhamento de novas normas do BCB</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td><code>RELAT-ANUAL-01</code><br>Conteúdo mínimo do relatório anual</td>
+        <td>relatorio</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 8º, § 1º, III, IV e V; BCB 85/2021 (BCB 538/2025): art. 8º, § 1º, III, IV e V</td>
+        <td>Rascunho gerado por 'lastro run --formato anual', revisado e aprovado pela instituição</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td><code>TERC-DEV-01</code><br>Desenvolvimento seguro de sistemas de terceiros executados em recursos próprios</td>
+        <td>manual</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 6º; BCB 85/2021 (BCB 538/2025): art. 3º, § 6º</td>
+        <td>Por sistema de terceiro: fornecedor, sistema, data da avaliação, método (questionário, relatório SAST, certificação), resultado, plano de ação</td>
+        <td>12 meses</td>
+      </tr>
+      <tr>
+        <td><code>VULN-01</code><br>Varreduras periódicas e correção tempestiva de vulnerabilidades</td>
+        <td>hibrido</td>
+        <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 8º, I, II, III e V; BCB 85/2021 (BCB 538/2025): art. 3º, § 8º, I, II, III e V</td>
+        <td>Relatórios de varredura com data e SLA de correção por severidade</td>
+        <td>-</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Fontes coletadas</h2>
+  <table>
+    <thead><tr><th>Tipo</th><th>Fonte</th><th>Origem</th><th>Coletado em</th></tr></thead>
+    <tbody>
+      <tr><td>idp</td><td>keycloak</td><td><code>lab/banco-conforme/keycloak/realm-export.json</code></td><td>2026-11-28T15:52:17+00:00</td></tr>
+      <tr><td>infra</td><td>terraform</td><td><code>lab/banco-conforme/terraform</code></td><td>2026-11-28T15:52:17+00:00</td></tr>
+      <tr><td>manual</td><td>manual</td><td><code>lab/banco-conforme/manual.yaml</code></td><td>2026-11-28T15:52:17+00:00</td></tr>
+      <tr><td>certificados</td><td>ca-lab</td><td><code>lab/banco-conforme/certificados</code></td><td>2026-11-28T15:52:17+00:00</td></tr>
+      <tr><td>mobile</td><td>mobile_manifest</td><td><code>lab/banco-conforme/mobile</code></td><td>2026-11-28T15:52:17+00:00</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

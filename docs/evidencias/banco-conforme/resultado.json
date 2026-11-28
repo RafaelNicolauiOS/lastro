@@ -1,0 +1,300 @@
+{
+  "nome": "Banco Lab Conforme (fictício)",
+  "data_referencia": "2026-11-28",
+  "gerado_em": "2026-11-28T15:52:18+00:00",
+  "versao": "0.1.0",
+  "resumo": {
+    "conforme": 9,
+    "nao_conforme": 0,
+    "sem_evidencia": 0,
+    "nao_aplicavel": 0,
+    "total": 9,
+    "violacoes": 0
+  },
+  "fontes": [
+    {
+      "tipo": "idp",
+      "fonte": "keycloak",
+      "origem": "lab/banco-conforme/keycloak/realm-export.json",
+      "coletado_em": "2026-11-28T15:52:17+00:00"
+    },
+    {
+      "tipo": "infra",
+      "fonte": "terraform",
+      "origem": "lab/banco-conforme/terraform",
+      "coletado_em": "2026-11-28T15:52:17+00:00"
+    },
+    {
+      "tipo": "manual",
+      "fonte": "manual",
+      "origem": "lab/banco-conforme/manual.yaml",
+      "coletado_em": "2026-11-28T15:52:17+00:00"
+    },
+    {
+      "tipo": "certificados",
+      "fonte": "ca-lab",
+      "origem": "lab/banco-conforme/certificados",
+      "coletado_em": "2026-11-28T15:52:17+00:00"
+    },
+    {
+      "tipo": "mobile",
+      "fonte": "mobile_manifest",
+      "origem": "lab/banco-conforme/mobile",
+      "coletado_em": "2026-11-28T15:52:17+00:00"
+    }
+  ],
+  "resultados": [
+    {
+      "id": "ACESSO-EXT-01",
+      "titulo": "MFA obrigatório em todo acesso a partir de ambiente externo",
+      "tema": "acesso",
+      "tipo": "automatico",
+      "severidade": "alta",
+      "status": "conforme",
+      "violacoes": [],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 9º, III",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 9º, III",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "keycloak:lab/banco-conforme/keycloak/realm-export.json"
+      ],
+      "evidencia_esperada": "Export do IdP com clientes (atributo lastro.acesso_externo) e fluxos de autenticação",
+      "arquivo_controle": "controls/acesso/ACESSO-EXT-01.yaml"
+    },
+    {
+      "id": "CERT-01",
+      "titulo": "Certificados válidos, não revogados e com responsável",
+      "tema": "certificados",
+      "tipo": "automatico",
+      "severidade": "critica",
+      "status": "conforme",
+      "violacoes": [],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 12, IV",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 12, IV",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "ca-lab:lab/banco-conforme/certificados"
+      ],
+      "evidencia_esperada": "Certificados PEM, LCRs das ACs emissoras e inventário de responsáveis",
+      "arquivo_controle": "controls/certificados/CERT-01.yaml"
+    },
+    {
+      "id": "INTEG-MOB-01",
+      "titulo": "Integridade fim a fim da transação iniciada no app móvel",
+      "tema": "pix-str",
+      "tipo": "hibrido",
+      "severidade": "alta",
+      "status": "conforme",
+      "violacoes": [],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º-A, I, e",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º-A, I, e",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "mobile_manifest:lab/banco-conforme/mobile"
+      ],
+      "evidencia_esperada": "Manifesto de segurança (JSON) gerado pelo SDK Lastro Mobile em cada build do app",
+      "arquivo_controle": "controls/pix-str/INTEG-MOB-01.yaml"
+    },
+    {
+      "id": "INTEL-01",
+      "titulo": "Inteligência cibernética contratada e alertas tratados",
+      "tema": "governanca",
+      "tipo": "manual",
+      "severidade": "media",
+      "status": "conforme",
+      "violacoes": [],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 2º, XIV",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 2º, XIV",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "manual:lab/banco-conforme/manual.yaml"
+      ],
+      "evidencia_esperada": "Registro do serviço de inteligência em manual.yaml com contrato, escopo e alertas",
+      "arquivo_controle": "controls/governanca/INTEL-01.yaml"
+    },
+    {
+      "id": "ISOL-PIX-01",
+      "titulo": "Ambiente Pix isolado em VPC dedicada",
+      "tema": "pix-str",
+      "tipo": "automatico",
+      "severidade": "critica",
+      "status": "conforme",
+      "violacoes": [],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º-A, I, b",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º-A, I, b",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "terraform:lab/banco-conforme/terraform"
+      ],
+      "evidencia_esperada": "Configuração Terraform (HCL ou terraform show -json) com VPCs, sub-redes, instâncias e peerings",
+      "arquivo_controle": "controls/pix-str/ISOL-PIX-01.yaml"
+    },
+    {
+      "id": "LOG-01",
+      "titulo": "Trilha de auditoria ativa, íntegra e com retenção mínima",
+      "tema": "rastreabilidade",
+      "tipo": "automatico",
+      "severidade": "alta",
+      "status": "conforme",
+      "violacoes": [],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 7º, I, II e III",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 7º, I, II e III",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "terraform:lab/banco-conforme/terraform"
+      ],
+      "evidencia_esperada": "Recursos aws_cloudtrail e aws_cloudwatch_log_group (tag auditoria=true) com retenção e chave KMS",
+      "arquivo_controle": "controls/rastreabilidade/LOG-01.yaml"
+    },
+    {
+      "id": "MFA-PIX-01",
+      "titulo": "MFA para acesso administrativo aos ambientes Pix e STR",
+      "tema": "pix-str",
+      "tipo": "automatico",
+      "severidade": "critica",
+      "status": "conforme",
+      "violacoes": [],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º-A, I, a",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º-A, I, a",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "keycloak:lab/banco-conforme/keycloak/realm-export.json"
+      ],
+      "evidencia_esperada": "Export do IdP com os usuários que têm papéis marcados com ambiente=pix|str e administrativo=true, e suas credenciais de segundo fator",
+      "arquivo_controle": "controls/pix-str/MFA-PIX-01.yaml"
+    },
+    {
+      "id": "PENTEST-01",
+      "titulo": "Teste de intrusão anual, independente e com plano de ação",
+      "tema": "vulnerabilidades",
+      "tipo": "manual",
+      "severidade": "alta",
+      "status": "conforme",
+      "violacoes": [],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 8º, IV, e art. 22-A, I, II e III",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 8º, IV, e art. 22-A, I, II e III",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "manual:lab/banco-conforme/manual.yaml"
+      ],
+      "evidencia_esperada": "Registro do pentest em manual.yaml com data, executor, independência, relatório (hash) e planos de ação",
+      "arquivo_controle": "controls/vulnerabilidades/PENTEST-01.yaml"
+    },
+    {
+      "id": "REDE-01",
+      "titulo": "Nenhum recurso crítico com ingress aberto para a internet",
+      "tema": "rede",
+      "tipo": "automatico",
+      "severidade": "critica",
+      "status": "conforme",
+      "violacoes": [],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 11, I e II",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 11, I e II",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "terraform:lab/banco-conforme/terraform"
+      ],
+      "evidencia_esperada": "Security groups e regras de ingress associados aos recursos críticos",
+      "arquivo_controle": "controls/rede/REDE-01.yaml"
+    }
+  ]
+}

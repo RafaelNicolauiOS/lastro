@@ -1,0 +1,697 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Lastro",
+          "semanticVersion": "0.1.0",
+          "informationUri": "https://github.com/RafaelNicolauiOS/lastro",
+          "rules": [
+            {
+              "id": "ACESSO-EXT-01",
+              "name": "ACESSOEXT01",
+              "shortDescription": {
+                "text": "MFA obrigatório em todo acesso a partir de ambiente externo"
+              },
+              "fullDescription": {
+                "text": "MFA obrigatório em todo acesso a partir de ambiente externo. Base normativa: CMN 4.893/2021: art. 3º, § 9º, III; BCB 85/2021: art. 3º, § 9º, III."
+              },
+              "help": {
+                "text": "Evidência esperada: Export do IdP com clientes (atributo lastro.acesso_externo) e fluxos de autenticação",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 9º, III; BCB 85/2021: art. 3º, § 9º, III\n\n**Evidência esperada:** Export do IdP com clientes (atributo lastro.acesso_externo) e fluxos de autenticação"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "acesso",
+                  "automatico"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "CERT-01",
+              "name": "CERT01",
+              "shortDescription": {
+                "text": "Certificados válidos, não revogados e com responsável"
+              },
+              "fullDescription": {
+                "text": "Certificados válidos, não revogados e com responsável. Base normativa: CMN 4.893/2021: art. 3º, § 12, IV; BCB 85/2021: art. 3º, § 12, IV."
+              },
+              "help": {
+                "text": "Evidência esperada: Certificados PEM, LCRs das ACs emissoras e inventário de responsáveis",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 12, IV; BCB 85/2021: art. 3º, § 12, IV\n\n**Evidência esperada:** Certificados PEM, LCRs das ACs emissoras e inventário de responsáveis"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "certificados",
+                  "automatico"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "INTEG-MOB-01",
+              "name": "INTEGMOB01",
+              "shortDescription": {
+                "text": "Integridade fim a fim da transação iniciada no app móvel"
+              },
+              "fullDescription": {
+                "text": "Integridade fim a fim da transação iniciada no app móvel. Base normativa: CMN 4.893/2021: art. 3º-A, I, e; BCB 85/2021: art. 3º-A, I, e."
+              },
+              "help": {
+                "text": "Evidência esperada: Manifesto de segurança (JSON) gerado pelo SDK Lastro Mobile em cada build do app",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º-A, I, e; BCB 85/2021: art. 3º-A, I, e\n\n**Evidência esperada:** Manifesto de segurança (JSON) gerado pelo SDK Lastro Mobile em cada build do app"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "pix-str",
+                  "hibrido"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "INTEL-01",
+              "name": "INTEL01",
+              "shortDescription": {
+                "text": "Inteligência cibernética contratada e alertas tratados"
+              },
+              "fullDescription": {
+                "text": "Inteligência cibernética contratada e alertas tratados. Base normativa: CMN 4.893/2021: art. 3º, § 2º, XIV; BCB 85/2021: art. 3º, § 2º, XIV."
+              },
+              "help": {
+                "text": "Evidência esperada: Registro do serviço de inteligência em manual.yaml com contrato, escopo e alertas",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 2º, XIV; BCB 85/2021: art. 3º, § 2º, XIV\n\n**Evidência esperada:** Registro do serviço de inteligência em manual.yaml com contrato, escopo e alertas"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "governanca",
+                  "manual"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "ISOL-PIX-01",
+              "name": "ISOLPIX01",
+              "shortDescription": {
+                "text": "Ambiente Pix isolado em VPC dedicada"
+              },
+              "fullDescription": {
+                "text": "Ambiente Pix isolado em VPC dedicada. Base normativa: CMN 4.893/2021: art. 3º-A, I, b; BCB 85/2021: art. 3º-A, I, b."
+              },
+              "help": {
+                "text": "Evidência esperada: Configuração Terraform (HCL ou terraform show -json) com VPCs, sub-redes, instâncias e peerings",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º-A, I, b; BCB 85/2021: art. 3º-A, I, b\n\n**Evidência esperada:** Configuração Terraform (HCL ou terraform show -json) com VPCs, sub-redes, instâncias e peerings"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "pix-str",
+                  "automatico"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "LOG-01",
+              "name": "LOG01",
+              "shortDescription": {
+                "text": "Trilha de auditoria ativa, íntegra e com retenção mínima"
+              },
+              "fullDescription": {
+                "text": "Trilha de auditoria ativa, íntegra e com retenção mínima. Base normativa: CMN 4.893/2021: art. 3º, § 7º, I, II e III; BCB 85/2021: art. 3º, § 7º, I, II e III."
+              },
+              "help": {
+                "text": "Evidência esperada: Recursos aws_cloudtrail e aws_cloudwatch_log_group (tag auditoria=true) com retenção e chave KMS",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 7º, I, II e III; BCB 85/2021: art. 3º, § 7º, I, II e III\n\n**Evidência esperada:** Recursos aws_cloudtrail e aws_cloudwatch_log_group (tag auditoria=true) com retenção e chave KMS"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "rastreabilidade",
+                  "automatico"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "MFA-PIX-01",
+              "name": "MFAPIX01",
+              "shortDescription": {
+                "text": "MFA para acesso administrativo aos ambientes Pix e STR"
+              },
+              "fullDescription": {
+                "text": "MFA para acesso administrativo aos ambientes Pix e STR. Base normativa: CMN 4.893/2021: art. 3º-A, I, a; BCB 85/2021: art. 3º-A, I, a."
+              },
+              "help": {
+                "text": "Evidência esperada: Export do IdP com os usuários que têm papéis marcados com ambiente=pix|str e administrativo=true, e suas credenciais de segundo fator",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º-A, I, a; BCB 85/2021: art. 3º-A, I, a\n\n**Evidência esperada:** Export do IdP com os usuários que têm papéis marcados com ambiente=pix|str e administrativo=true, e suas credenciais de segundo fator"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "pix-str",
+                  "automatico"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "PENTEST-01",
+              "name": "PENTEST01",
+              "shortDescription": {
+                "text": "Teste de intrusão anual, independente e com plano de ação"
+              },
+              "fullDescription": {
+                "text": "Teste de intrusão anual, independente e com plano de ação. Base normativa: CMN 4.893/2021: art. 3º, § 8º, IV, e art. 22-A, I, II e III; BCB 85/2021: art. 3º, § 8º, IV, e art. 22-A, I, II e III."
+              },
+              "help": {
+                "text": "Evidência esperada: Registro do pentest em manual.yaml com data, executor, independência, relatório (hash) e planos de ação",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 8º, IV, e art. 22-A, I, II e III; BCB 85/2021: art. 3º, § 8º, IV, e art. 22-A, I, II e III\n\n**Evidência esperada:** Registro do pentest em manual.yaml com data, executor, independência, relatório (hash) e planos de ação"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "vulnerabilidades",
+                  "manual"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "REDE-01",
+              "name": "REDE01",
+              "shortDescription": {
+                "text": "Nenhum recurso crítico com ingress aberto para a internet"
+              },
+              "fullDescription": {
+                "text": "Nenhum recurso crítico com ingress aberto para a internet. Base normativa: CMN 4.893/2021: art. 3º, § 11, I e II; BCB 85/2021: art. 3º, § 11, I e II."
+              },
+              "help": {
+                "text": "Evidência esperada: Security groups e regras de ingress associados aos recursos críticos",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 11, I e II; BCB 85/2021: art. 3º, § 11, I e II\n\n**Evidência esperada:** Security groups e regras de ingress associados aos recursos críticos"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "rede",
+                  "automatico"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "lastro/Banco Lab Falho (fictício)/"
+      },
+      "results": [
+        {
+          "ruleId": "ACESSO-EXT-01",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "[ACESSO-EXT-01] Cliente de acesso externo acesso-remoto usa o fluxo 'browser', que não exige MFA obrigatório"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/keycloak/realm-export.json"
+                },
+                "region": {
+                  "startLine": 243
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "1ca6a2f172c03ae06caa6c26f864c441"
+          },
+          "properties": {
+            "recurso": "client:acesso-remoto",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "CERT-01",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "[CERT-01] Certificado CN=api.interna.banco-lab.example,O=Banco Lab (FICTICIO),C=BR expirou em 2026-11-25T00:00:00Z"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/certificados/em_uso/api-interna.pem"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "bc6e39bb4546fb82a00d3368494d9b83"
+          },
+          "properties": {
+            "recurso": "certificado:api-interna.pem",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "CERT-01",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "[CERT-01] Certificado CN=legado.banco-lab.example,O=Banco Lab (FICTICIO),C=BR não tem responsável (dono) no inventário"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/certificados/em_uso/legado.pem"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "9c2daeb0ae428373f5567d43ae3f25ed"
+          },
+          "properties": {
+            "recurso": "certificado:legado.pem",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "CERT-01",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "[CERT-01] Certificado CN=spi.banco-lab.example,O=Banco Lab (FICTICIO),C=BR (serial b4b5501dc1dd4fbb) está revogado e continua em uso"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/certificados/em_uso/spi-assinatura.pem"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "b46610b24c098b65dc4b677855435e90"
+          },
+          "properties": {
+            "recurso": "certificado:spi-assinatura.pem",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "INTEG-MOB-01",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "[INTEG-MOB-01] App banco-lab-android sem certificate pinning com pin reserva (mínimo 2 pins)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/mobile/banco-lab-android.json"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "426526afb2bdc9411ff6b4bdd71accb6"
+          },
+          "properties": {
+            "recurso": "app:banco-lab-android",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "INTEL-01",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "[INTEL-01] Alerta A-2026-014 recebido em 2026-09-10 segue 'aberto' além do prazo de 30 dias"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/manual.yaml"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "e0002112e9cf1eef1cb30726aef0636f"
+          },
+          "properties": {
+            "recurso": "alerta:A-2026-014",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "INTEL-01",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "[INTEL-01] Monitoramento não cobre: grupos_privados"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/manual.yaml"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "a404aebac435d4d62cc76443d059a452"
+          },
+          "properties": {
+            "recurso": "inteligencia:escopo",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "ISOL-PIX-01",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "[ISOL-PIX-01] Recurso do ambiente Pix aws_instance.pix_relatorios está na VPC aws_vpc.corporativa, que não é dedicada ao Pix"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/terraform/main.tf"
+                },
+                "region": {
+                  "startLine": 123
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "180051cc48425d9b37d5a5e34b0700f8"
+          },
+          "properties": {
+            "recurso": "aws_instance.pix_relatorios",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "ISOL-PIX-01",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "[ISOL-PIX-01] Peering aws_vpc_peering_connection.pix_corp conecta a VPC do Pix a outra VPC (aws_vpc.pix <-> aws_vpc.corporativa)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/terraform/main.tf"
+                },
+                "region": {
+                  "startLine": 131
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "ae5e039fc7a529ea959fe58e205565f8"
+          },
+          "properties": {
+            "recurso": "aws_vpc_peering_connection.pix_corp",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "LOG-01",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "[LOG-01] Trilha aws_cloudtrail.principal sem validação de integridade dos logs"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/terraform/main.tf"
+                },
+                "region": {
+                  "startLine": 151
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "3e8f9933ad46f36c63bda323c10aa47d"
+          },
+          "properties": {
+            "recurso": "aws_cloudtrail.principal",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "LOG-01",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "[LOG-01] Log de auditoria aws_cloudwatch_log_group.auditoria_spi retém por 30 dias; o mínimo configurado é 365"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/terraform/main.tf"
+                },
+                "region": {
+                  "startLine": 160
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "1cf7d473ca761f9b5705529d2f3c8e91"
+          },
+          "properties": {
+            "recurso": "aws_cloudwatch_log_group.auditoria_spi",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "MFA-PIX-01",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "[MFA-PIX-01] Usuário joao.str tem acesso administrativo ao ambiente str sem MFA (OTP ou WebAuthn) configurado"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/keycloak/realm-export.json"
+                },
+                "region": {
+                  "startLine": 206
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "b85c90efa2ba53b3c8553b193d27ae43"
+          },
+          "properties": {
+            "recurso": "usuario:joao.str",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "PENTEST-01",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "[PENTEST-01] Último teste de intrusão em 2025-08-15: passou do prazo de 12 meses"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/manual.yaml"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "12621d4ab72d65c1685d3558d85b0beb"
+          },
+          "properties": {
+            "recurso": "pentest",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "PENTEST-01",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "[PENTEST-01] Vulnerabilidade PT-2026-03 (critica) do pentest sem plano de ação com responsável"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/manual.yaml"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "8bc371c43dfc4acb545cc45d568146b6"
+          },
+          "properties": {
+            "recurso": "pentest:PT-2026-03",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "REDE-01",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "[REDE-01] Recurso crítico aws_instance.dict_cache aceita conexões de 0.0.0.0/0 nas portas 22-22 via aws_security_group.spi"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/terraform/main.tf"
+                },
+                "region": {
+                  "startLine": 107
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "7b2ae27d96c69f28df67547e280591c7"
+          },
+          "properties": {
+            "recurso": "aws_instance.dict_cache",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "REDE-01",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "[REDE-01] Recurso crítico aws_instance.spi_gateway aceita conexões de 0.0.0.0/0 nas portas 22-22 via aws_security_group.spi"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/terraform/main.tf"
+                },
+                "region": {
+                  "startLine": 99
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "8b65244a737fe4d46410b4d5c4d8fa42"
+          },
+          "properties": {
+            "recurso": "aws_instance.spi_gateway",
+            "status": "nao_conforme"
+          }
+        }
+      ]
+    }
+  ]
+}

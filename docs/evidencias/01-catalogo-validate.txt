@@ -1,0 +1,5 @@
+$ lastro catalog validate
+
+Catálogo válido: 25 controles
+
+[código de saída: 0]

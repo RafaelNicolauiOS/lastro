@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Lastro",
+          "semanticVersion": "0.1.0",
+          "informationUri": "https://github.com/RafaelNicolauiOS/lastro",
+          "rules": [
+            {
+              "id": "ACESSO-EXT-01",
+              "name": "ACESSOEXT01",
+              "shortDescription": {
+                "text": "MFA obrigatório em todo acesso a partir de ambiente externo"
+              },
+              "fullDescription": {
+                "text": "MFA obrigatório em todo acesso a partir de ambiente externo. Base normativa: CMN 4.893/2021: art. 3º, § 9º, III; BCB 85/2021: art. 3º, § 9º, III."
+              },
+              "help": {
+                "text": "Evidência esperada: Export do IdP com clientes (atributo lastro.acesso_externo) e fluxos de autenticação",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 9º, III; BCB 85/2021: art. 3º, § 9º, III\n\n**Evidência esperada:** Export do IdP com clientes (atributo lastro.acesso_externo) e fluxos de autenticação"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "acesso",
+                  "automatico"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "CERT-01",
+              "name": "CERT01",
+              "shortDescription": {
+                "text": "Certificados válidos, não revogados e com responsável"
+              },
+              "fullDescription": {
+                "text": "Certificados válidos, não revogados e com responsável. Base normativa: CMN 4.893/2021: art. 3º, § 12, IV; BCB 85/2021: art. 3º, § 12, IV."
+              },
+              "help": {
+                "text": "Evidência esperada: Certificados PEM, LCRs das ACs emissoras e inventário de responsáveis",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 12, IV; BCB 85/2021: art. 3º, § 12, IV\n\n**Evidência esperada:** Certificados PEM, LCRs das ACs emissoras e inventário de responsáveis"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "certificados",
+                  "automatico"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "INTEG-MOB-01",
+              "name": "INTEGMOB01",
+              "shortDescription": {
+                "text": "Integridade fim a fim da transação iniciada no app móvel"
+              },
+              "fullDescription": {
+                "text": "Integridade fim a fim da transação iniciada no app móvel. Base normativa: CMN 4.893/2021: art. 3º-A, I, e; BCB 85/2021: art. 3º-A, I, e."
+              },
+              "help": {
+                "text": "Evidência esperada: Manifesto de segurança (JSON) gerado pelo SDK Lastro Mobile em cada build do app",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º-A, I, e; BCB 85/2021: art. 3º-A, I, e\n\n**Evidência esperada:** Manifesto de segurança (JSON) gerado pelo SDK Lastro Mobile em cada build do app"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "pix-str",
+                  "hibrido"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "INTEL-01",
+              "name": "INTEL01",
+              "shortDescription": {
+                "text": "Inteligência cibernética contratada e alertas tratados"
+              },
+              "fullDescription": {
+                "text": "Inteligência cibernética contratada e alertas tratados. Base normativa: CMN 4.893/2021: art. 3º, § 2º, XIV; BCB 85/2021: art. 3º, § 2º, XIV."
+              },
+              "help": {
+                "text": "Evidência esperada: Registro do serviço de inteligência em manual.yaml com contrato, escopo e alertas",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 2º, XIV; BCB 85/2021: art. 3º, § 2º, XIV\n\n**Evidência esperada:** Registro do serviço de inteligência em manual.yaml com contrato, escopo e alertas"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "governanca",
+                  "manual"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "ISOL-PIX-01",
+              "name": "ISOLPIX01",
+              "shortDescription": {
+                "text": "Ambiente Pix isolado em VPC dedicada"
+              },
+              "fullDescription": {
+                "text": "Ambiente Pix isolado em VPC dedicada. Base normativa: CMN 4.893/2021: art. 3º-A, I, b; BCB 85/2021: art. 3º-A, I, b."
+              },
+              "help": {
+                "text": "Evidência esperada: Configuração Terraform (HCL ou terraform show -json) com VPCs, sub-redes, instâncias e peerings",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º-A, I, b; BCB 85/2021: art. 3º-A, I, b\n\n**Evidência esperada:** Configuração Terraform (HCL ou terraform show -json) com VPCs, sub-redes, instâncias e peerings"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "pix-str",
+                  "automatico"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "LOG-01",
+              "name": "LOG01",
+              "shortDescription": {
+                "text": "Trilha de auditoria ativa, íntegra e com retenção mínima"
+              },
+              "fullDescription": {
+                "text": "Trilha de auditoria ativa, íntegra e com retenção mínima. Base normativa: CMN 4.893/2021: art. 3º, § 7º, I, II e III; BCB 85/2021: art. 3º, § 7º, I, II e III."
+              },
+              "help": {
+                "text": "Evidência esperada: Recursos aws_cloudtrail e aws_cloudwatch_log_group (tag auditoria=true) com retenção e chave KMS",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 7º, I, II e III; BCB 85/2021: art. 3º, § 7º, I, II e III\n\n**Evidência esperada:** Recursos aws_cloudtrail e aws_cloudwatch_log_group (tag auditoria=true) com retenção e chave KMS"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "rastreabilidade",
+                  "automatico"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "MFA-PIX-01",
+              "name": "MFAPIX01",
+              "shortDescription": {
+                "text": "MFA para acesso administrativo aos ambientes Pix e STR"
+              },
+              "fullDescription": {
+                "text": "MFA para acesso administrativo aos ambientes Pix e STR. Base normativa: CMN 4.893/2021: art. 3º-A, I, a; BCB 85/2021: art. 3º-A, I, a."
+              },
+              "help": {
+                "text": "Evidência esperada: Export do IdP com os usuários que têm papéis marcados com ambiente=pix|str e administrativo=true, e suas credenciais de segundo fator",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º-A, I, a; BCB 85/2021: art. 3º-A, I, a\n\n**Evidência esperada:** Export do IdP com os usuários que têm papéis marcados com ambiente=pix|str e administrativo=true, e suas credenciais de segundo fator"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "pix-str",
+                  "automatico"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "PENTEST-01",
+              "name": "PENTEST01",
+              "shortDescription": {
+                "text": "Teste de intrusão anual, independente e com plano de ação"
+              },
+              "fullDescription": {
+                "text": "Teste de intrusão anual, independente e com plano de ação. Base normativa: CMN 4.893/2021: art. 3º, § 8º, IV, e art. 22-A, I, II e III; BCB 85/2021: art. 3º, § 8º, IV, e art. 22-A, I, II e III."
+              },
+              "help": {
+                "text": "Evidência esperada: Registro do pentest em manual.yaml com data, executor, independência, relatório (hash) e planos de ação",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 8º, IV, e art. 22-A, I, II e III; BCB 85/2021: art. 3º, § 8º, IV, e art. 22-A, I, II e III\n\n**Evidência esperada:** Registro do pentest em manual.yaml com data, executor, independência, relatório (hash) e planos de ação"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "vulnerabilidades",
+                  "manual"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "REDE-01",
+              "name": "REDE01",
+              "shortDescription": {
+                "text": "Nenhum recurso crítico com ingress aberto para a internet"
+              },
+              "fullDescription": {
+                "text": "Nenhum recurso crítico com ingress aberto para a internet. Base normativa: CMN 4.893/2021: art. 3º, § 11, I e II; BCB 85/2021: art. 3º, § 11, I e II."
+              },
+              "help": {
+                "text": "Evidência esperada: Security groups e regras de ingress associados aos recursos críticos",
+                "markdown": "**Base normativa:** CMN 4.893/2021: art. 3º, § 11, I e II; BCB 85/2021: art. 3º, § 11, I e II\n\n**Evidência esperada:** Security groups e regras de ingress associados aos recursos críticos"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "rede",
+                  "automatico"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              }
+            }
+          ]
+        }
+      },
+      "automationDetails": {
+        "id": "lastro/Banco Lab Conforme (fictício)/"
+      },
+      "results": []
+    }
+  ]
+}

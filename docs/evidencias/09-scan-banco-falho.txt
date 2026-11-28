@@ -1,0 +1,15 @@
+gerado: docs/evidencias/banco-falho/relatorio.md
+gerado: docs/evidencias/banco-falho/relatorio.html
+gerado: docs/evidencias/banco-falho/resultado.json
+gerado: docs/evidencias/banco-falho/lastro.sarif
+gerado: docs/evidencias/banco-falho/rascunho-relatorio-anual.md
+  nao_conforme   ACESSO-EXT-01  1 violação(ões)
+  nao_conforme   CERT-01        3 violação(ões)
+  nao_conforme   INTEG-MOB-01   1 violação(ões)
+  nao_conforme   INTEL-01       2 violação(ões)
+  nao_conforme   ISOL-PIX-01    2 violação(ões)
+  nao_conforme   LOG-01         2 violação(ões)
+  nao_conforme   MFA-PIX-01     1 violação(ões)
+  nao_conforme   PENTEST-01     2 violação(ões)
+  nao_conforme   REDE-01        2 violação(ões)
+Resumo: 0 conforme · 9 não conforme · 0 sem evidência · 0 não aplicável

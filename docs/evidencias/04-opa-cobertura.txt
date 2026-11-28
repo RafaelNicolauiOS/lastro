@@ -1,0 +1,20 @@
+Cobertura das políticas Rego: 97.3%
+  policies/acesso_externo.rego                   90.5%
+  policies/acesso_externo_test.rego             100.0%
+  policies/certificados.rego                     89.2%
+  policies/certificados_test.rego               100.0%
+  policies/integridade_mobile.rego               97.5%
+  policies/integridade_mobile_test.rego         100.0%
+  policies/inteligencia.rego                     96.0%
+  policies/inteligencia_test.rego               100.0%
+  policies/isolamento_pix.rego                   94.7%
+  policies/isolamento_pix_test.rego             100.0%
+  policies/lib/lib.rego                         100.0%
+  policies/mfa_pix.rego                          91.3%
+  policies/mfa_pix_test.rego                    100.0%
+  policies/pentest.rego                          96.2%
+  policies/pentest_test.rego                    100.0%
+  policies/rede.rego                             95.5%
+  policies/rede_test.rego                       100.0%
+  policies/trilha_auditoria.rego                 92.7%
+  policies/trilha_auditoria_test.rego           100.0%

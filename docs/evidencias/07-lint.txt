@@ -1,0 +1,8 @@
+$ bash -c ruff check . && ruff format --check . && mypy && opa fmt --list --fail policies && opa check --strict policies && echo 'lint OK'
+
+All checks passed!
+35 files already formatted
+Success: no issues found in 17 source files
+lint OK
+
+[código de saída: 0]

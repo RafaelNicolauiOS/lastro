@@ -1,0 +1,13 @@
+$ lastro lab mutacoes
+
+OK     ACESSO-EXT-01  -> reprovados: ['ACESSO-EXT-01']
+OK     CERT-01        -> reprovados: ['CERT-01']
+OK     INTEG-MOB-01   -> reprovados: ['INTEG-MOB-01']
+OK     INTEL-01       -> reprovados: ['INTEL-01']
+OK     ISOL-PIX-01    -> reprovados: ['ISOL-PIX-01']
+OK     LOG-01         -> reprovados: ['LOG-01']
+OK     MFA-PIX-01     -> reprovados: ['MFA-PIX-01']
+OK     PENTEST-01     -> reprovados: ['PENTEST-01']
+OK     REDE-01        -> reprovados: ['REDE-01']
+
+[código de saída: 0]

@@ -1,0 +1,434 @@
+{
+  "nome": "Banco Lab Falho (fictício)",
+  "data_referencia": "2026-11-28",
+  "gerado_em": "2026-11-28T15:52:18+00:00",
+  "versao": "0.1.0",
+  "resumo": {
+    "conforme": 0,
+    "nao_conforme": 9,
+    "sem_evidencia": 0,
+    "nao_aplicavel": 0,
+    "total": 9,
+    "violacoes": 16
+  },
+  "fontes": [
+    {
+      "tipo": "idp",
+      "fonte": "keycloak",
+      "origem": "lab/banco-falho/keycloak/realm-export.json",
+      "coletado_em": "2026-11-28T15:52:18+00:00"
+    },
+    {
+      "tipo": "infra",
+      "fonte": "terraform",
+      "origem": "lab/banco-falho/terraform",
+      "coletado_em": "2026-11-28T15:52:18+00:00"
+    },
+    {
+      "tipo": "manual",
+      "fonte": "manual",
+      "origem": "lab/banco-falho/manual.yaml",
+      "coletado_em": "2026-11-28T15:52:18+00:00"
+    },
+    {
+      "tipo": "certificados",
+      "fonte": "ca-lab",
+      "origem": "lab/banco-falho/certificados",
+      "coletado_em": "2026-11-28T15:52:18+00:00"
+    },
+    {
+      "tipo": "mobile",
+      "fonte": "mobile_manifest",
+      "origem": "lab/banco-falho/mobile",
+      "coletado_em": "2026-11-28T15:52:18+00:00"
+    }
+  ],
+  "resultados": [
+    {
+      "id": "ACESSO-EXT-01",
+      "titulo": "MFA obrigatório em todo acesso a partir de ambiente externo",
+      "tema": "acesso",
+      "tipo": "automatico",
+      "severidade": "alta",
+      "status": "nao_conforme",
+      "violacoes": [
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/keycloak/realm-export.json",
+            "linha": 243
+          },
+          "mensagem": "Cliente de acesso externo acesso-remoto usa o fluxo 'browser', que não exige MFA obrigatório",
+          "recurso": "client:acesso-remoto"
+        }
+      ],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 9º, III",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 9º, III",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "keycloak:lab/banco-falho/keycloak/realm-export.json"
+      ],
+      "evidencia_esperada": "Export do IdP com clientes (atributo lastro.acesso_externo) e fluxos de autenticação",
+      "arquivo_controle": "controls/acesso/ACESSO-EXT-01.yaml"
+    },
+    {
+      "id": "CERT-01",
+      "titulo": "Certificados válidos, não revogados e com responsável",
+      "tema": "certificados",
+      "tipo": "automatico",
+      "severidade": "critica",
+      "status": "nao_conforme",
+      "violacoes": [
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/certificados/em_uso/api-interna.pem"
+          },
+          "mensagem": "Certificado CN=api.interna.banco-lab.example,O=Banco Lab (FICTICIO),C=BR expirou em 2026-11-25T00:00:00Z",
+          "recurso": "certificado:api-interna.pem"
+        },
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/certificados/em_uso/legado.pem"
+          },
+          "mensagem": "Certificado CN=legado.banco-lab.example,O=Banco Lab (FICTICIO),C=BR não tem responsável (dono) no inventário",
+          "recurso": "certificado:legado.pem"
+        },
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/certificados/em_uso/spi-assinatura.pem"
+          },
+          "mensagem": "Certificado CN=spi.banco-lab.example,O=Banco Lab (FICTICIO),C=BR (serial b4b5501dc1dd4fbb) está revogado e continua em uso",
+          "recurso": "certificado:spi-assinatura.pem"
+        }
+      ],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 12, IV",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 12, IV",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "ca-lab:lab/banco-falho/certificados"
+      ],
+      "evidencia_esperada": "Certificados PEM, LCRs das ACs emissoras e inventário de responsáveis",
+      "arquivo_controle": "controls/certificados/CERT-01.yaml"
+    },
+    {
+      "id": "INTEG-MOB-01",
+      "titulo": "Integridade fim a fim da transação iniciada no app móvel",
+      "tema": "pix-str",
+      "tipo": "hibrido",
+      "severidade": "alta",
+      "status": "nao_conforme",
+      "violacoes": [
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/mobile/banco-lab-android.json",
+            "linha": 4
+          },
+          "mensagem": "App banco-lab-android sem certificate pinning com pin reserva (mínimo 2 pins)",
+          "recurso": "app:banco-lab-android"
+        }
+      ],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º-A, I, e",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º-A, I, e",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "mobile_manifest:lab/banco-falho/mobile"
+      ],
+      "evidencia_esperada": "Manifesto de segurança (JSON) gerado pelo SDK Lastro Mobile em cada build do app",
+      "arquivo_controle": "controls/pix-str/INTEG-MOB-01.yaml"
+    },
+    {
+      "id": "INTEL-01",
+      "titulo": "Inteligência cibernética contratada e alertas tratados",
+      "tema": "governanca",
+      "tipo": "manual",
+      "severidade": "media",
+      "status": "nao_conforme",
+      "violacoes": [
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/manual.yaml",
+            "linha": 24
+          },
+          "mensagem": "Alerta A-2026-014 recebido em 2026-09-10 segue 'aberto' além do prazo de 30 dias",
+          "recurso": "alerta:A-2026-014"
+        },
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/manual.yaml",
+            "linha": 24
+          },
+          "mensagem": "Monitoramento não cobre: grupos_privados",
+          "recurso": "inteligencia:escopo"
+        }
+      ],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 2º, XIV",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 2º, XIV",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "manual:lab/banco-falho/manual.yaml"
+      ],
+      "evidencia_esperada": "Registro do serviço de inteligência em manual.yaml com contrato, escopo e alertas",
+      "arquivo_controle": "controls/governanca/INTEL-01.yaml"
+    },
+    {
+      "id": "ISOL-PIX-01",
+      "titulo": "Ambiente Pix isolado em VPC dedicada",
+      "tema": "pix-str",
+      "tipo": "automatico",
+      "severidade": "critica",
+      "status": "nao_conforme",
+      "violacoes": [
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/terraform/main.tf",
+            "linha": 123
+          },
+          "mensagem": "Recurso do ambiente Pix aws_instance.pix_relatorios está na VPC aws_vpc.corporativa, que não é dedicada ao Pix",
+          "recurso": "aws_instance.pix_relatorios"
+        },
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/terraform/main.tf",
+            "linha": 131
+          },
+          "mensagem": "Peering aws_vpc_peering_connection.pix_corp conecta a VPC do Pix a outra VPC (aws_vpc.pix <-> aws_vpc.corporativa)",
+          "recurso": "aws_vpc_peering_connection.pix_corp"
+        }
+      ],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º-A, I, b",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º-A, I, b",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "terraform:lab/banco-falho/terraform"
+      ],
+      "evidencia_esperada": "Configuração Terraform (HCL ou terraform show -json) com VPCs, sub-redes, instâncias e peerings",
+      "arquivo_controle": "controls/pix-str/ISOL-PIX-01.yaml"
+    },
+    {
+      "id": "LOG-01",
+      "titulo": "Trilha de auditoria ativa, íntegra e com retenção mínima",
+      "tema": "rastreabilidade",
+      "tipo": "automatico",
+      "severidade": "alta",
+      "status": "nao_conforme",
+      "violacoes": [
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/terraform/main.tf",
+            "linha": 151
+          },
+          "mensagem": "Trilha aws_cloudtrail.principal sem validação de integridade dos logs",
+          "recurso": "aws_cloudtrail.principal"
+        },
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/terraform/main.tf",
+            "linha": 160
+          },
+          "mensagem": "Log de auditoria aws_cloudwatch_log_group.auditoria_spi retém por 30 dias; o mínimo configurado é 365",
+          "recurso": "aws_cloudwatch_log_group.auditoria_spi"
+        }
+      ],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 7º, I, II e III",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 7º, I, II e III",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "terraform:lab/banco-falho/terraform"
+      ],
+      "evidencia_esperada": "Recursos aws_cloudtrail e aws_cloudwatch_log_group (tag auditoria=true) com retenção e chave KMS",
+      "arquivo_controle": "controls/rastreabilidade/LOG-01.yaml"
+    },
+    {
+      "id": "MFA-PIX-01",
+      "titulo": "MFA para acesso administrativo aos ambientes Pix e STR",
+      "tema": "pix-str",
+      "tipo": "automatico",
+      "severidade": "critica",
+      "status": "nao_conforme",
+      "violacoes": [
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/keycloak/realm-export.json",
+            "linha": 206
+          },
+          "mensagem": "Usuário joao.str tem acesso administrativo ao ambiente str sem MFA (OTP ou WebAuthn) configurado",
+          "recurso": "usuario:joao.str"
+        }
+      ],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º-A, I, a",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º-A, I, a",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "keycloak:lab/banco-falho/keycloak/realm-export.json"
+      ],
+      "evidencia_esperada": "Export do IdP com os usuários que têm papéis marcados com ambiente=pix|str e administrativo=true, e suas credenciais de segundo fator",
+      "arquivo_controle": "controls/pix-str/MFA-PIX-01.yaml"
+    },
+    {
+      "id": "PENTEST-01",
+      "titulo": "Teste de intrusão anual, independente e com plano de ação",
+      "tema": "vulnerabilidades",
+      "tipo": "manual",
+      "severidade": "alta",
+      "status": "nao_conforme",
+      "violacoes": [
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/manual.yaml",
+            "linha": 6
+          },
+          "mensagem": "Último teste de intrusão em 2025-08-15: passou do prazo de 12 meses",
+          "recurso": "pentest"
+        },
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/manual.yaml",
+            "linha": 6
+          },
+          "mensagem": "Vulnerabilidade PT-2026-03 (critica) do pentest sem plano de ação com responsável",
+          "recurso": "pentest:PT-2026-03"
+        }
+      ],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 8º, IV, e art. 22-A, I, II e III",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 8º, IV, e art. 22-A, I, II e III",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "manual:lab/banco-falho/manual.yaml"
+      ],
+      "evidencia_esperada": "Registro do pentest em manual.yaml com data, executor, independência, relatório (hash) e planos de ação",
+      "arquivo_controle": "controls/vulnerabilidades/PENTEST-01.yaml"
+    },
+    {
+      "id": "REDE-01",
+      "titulo": "Nenhum recurso crítico com ingress aberto para a internet",
+      "tema": "rede",
+      "tipo": "automatico",
+      "severidade": "critica",
+      "status": "nao_conforme",
+      "violacoes": [
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/terraform/main.tf",
+            "linha": 107
+          },
+          "mensagem": "Recurso crítico aws_instance.dict_cache aceita conexões de 0.0.0.0/0 nas portas 22-22 via aws_security_group.spi",
+          "recurso": "aws_instance.dict_cache"
+        },
+        {
+          "local": {
+            "arquivo": "lab/banco-falho/terraform/main.tf",
+            "linha": 99
+          },
+          "mensagem": "Recurso crítico aws_instance.spi_gateway aceita conexões de 0.0.0.0/0 nas portas 22-22 via aws_security_group.spi",
+          "recurso": "aws_instance.spi_gateway"
+        }
+      ],
+      "normas": [
+        {
+          "norma": "CMN 5.274/2025",
+          "altera": "CMN 4.893/2021",
+          "artigo": "art. 3º, § 11, I e II",
+          "verificado_em": "2026-11-28"
+        },
+        {
+          "norma": "BCB 538/2025",
+          "altera": "BCB 85/2021",
+          "artigo": "art. 3º, § 11, I e II",
+          "verificado_em": "2026-11-28"
+        }
+      ],
+      "evidencia_usada": [
+        "terraform:lab/banco-falho/terraform"
+      ],
+      "evidencia_esperada": "Security groups e regras de ingress associados aos recursos críticos",
+      "arquivo_controle": "controls/rede/REDE-01.yaml"
+    }
+  ]
+}

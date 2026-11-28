@@ -1,0 +1,29 @@
+$ lastro catalog list
+
+ACESSO-EXT-01   automatico     implementado alta     art. 3º, § 9º, III               MFA obrigatório em todo acesso a partir de ambiente externo
+ACESSO-REV-01   hibrido        planejado    alta     art. 3º, § 9º, I e II            Acesso restrito e revisão periódica de permissões, inclusive de terceiros
+CERT-01         automatico     implementado critica  art. 3º, § 12, IV                Certificados válidos, não revogados e com responsável
+CERT-02         hibrido        planejado    alta     art. 3º, § 12, I a III           Monitoramento de uso e guarda das chaves privadas
+CHAVE-TERC-01   hibrido        planejado    critica  art. 3º-A, I, f                  Terceiros sem acesso às chaves privadas de assinatura
+CONFIG-01       automatico     planejado    media    art. 3º, § 10, I a IV            Perfis de configuração segura de ativos
+CRED-SPI-01     automatico     planejado    critica  art. 3º-A, I, d                  Monitoramento e guarda de credenciais e certificados do SPI
+CTRL-MIN-01     manual         planejado    alta     art. 3º, § 2º, I a XIV           Procedimentos e controles mínimos da política de segurança cibernética
+DEVSEC-01       hibrido        planejado    media    art. 3º, § 3º, I e II            Controles aplicados ao desenvolvimento seguro e a novas tecnologias
+DOC-01          manual         planejado    media    art. 23, VIII, IX e X            Guarda de documentação de controles, crise e pentest
+FRAUDE-01       manual         planejado    alta     art. 3º-A, II                    Controles de prevenção, detecção e resposta a fraudes em SMF
+INTEG-MOB-01    hibrido        implementado alta     art. 3º-A, I, e                  Integridade fim a fim da transação iniciada no app móvel
+INTEL-01        manual         implementado media    art. 3º, § 2º, XIV               Inteligência cibernética contratada e alertas tratados
+ISOL-PIX-01     automatico     implementado critica  art. 3º-A, I, b                  Ambiente Pix isolado em VPC dedicada
+ISOL-STR-01     automatico     planejado    critica  art. 3º-A, I, c                  Ambiente STR isolado em instância dedicada
+LOG-01          automatico     implementado alta     art. 3º, § 7º, I, II e III       Trilha de auditoria ativa, íntegra e com retenção mínima
+MFA-PIX-01      automatico     implementado critica  art. 3º-A, I, a                  MFA para acesso administrativo aos ambientes Pix e STR
+NUVEM-RSFN-01   manual         planejado    alta     art. 22-B, caput, §§ 1º e 2º     Comunicação na RSFN tratada como serviço relevante
+PENTEST-01      manual         implementado alta     art. 3º, § 8º, IV, e art. 22-A, I, II e III Teste de intrusão anual, independente e com plano de ação
+REDE-01         automatico     implementado critica  art. 3º, § 11, I e II            Nenhum recurso crítico com ingress aberto para a internet
+REDE-02         automatico     planejado    alta     art. 3º, § 11, III a VI          Monitoramento de conexões externas, VPN e acessos privilegiados atípicos
+REG-FUTURA-01   acompanhamento planejado    baixa    art. 24, III, IV e V             Acompanhar regulamentação futura do BCB
+RELAT-ANUAL-01  relatorio      planejado    media    art. 8º, § 1º, III, IV e V       Conteúdo mínimo do relatório anual
+TERC-DEV-01     manual         planejado    media    art. 3º, § 6º                    Desenvolvimento seguro de sistemas de terceiros executados em recursos próprios
+VULN-01         hibrido        planejado    alta     art. 3º, § 8º, I, II, III e V    Varreduras periódicas e correção tempestiva de vulnerabilidades
+
+[código de saída: 0]

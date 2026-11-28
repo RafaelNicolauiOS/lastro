@@ -1,0 +1,12 @@
+# Changelog
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico.
+
+## [0.1.0] - 2026-11-28
+
+### Adicionado
+- **Fase 0:** estrutura do repositório, licença Apache-2.0, aviso legal, `pyproject.toml`, CI com ruff, mypy, pytest, `opa fmt`, `opa check`, `opa test` e regal.
+- **Fase 1:** catálogo com 25 controles (9 implementados, 16 planejados no checklist manual), todos conferidos no texto oficial da CMN 5.274/2025 e da BCB 538/2025 (`docs/normas/`, `docs/pendencias.md`).
+- **Fase 2:** CLI `lastro` (`catalog`, `collect`, `scan`, `run`, `lab`), coletores Keycloak (export e API), Terraform (HCL e `terraform show -json`), manual, certificados (AC, LCR, inventário) e manifesto mobile; 9 políticas Rego com 62 testes; laboratório `banco-conforme` / `banco-falho` com gabarito; 9 mutações.
+- **Fase 3:** GitHub Action composta (`action.yml`) com SARIF para o Code Scanning e workflow de demonstração.
+- **Fase 4:** relatórios Markdown, HTML, JSON, checklist manual e rascunho do relatório anual (art. 8º, § 1º, III a V).

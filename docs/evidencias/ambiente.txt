@@ -1,0 +1,5 @@
+data: 2026-11-28T15:52:01Z
+commit: -
+python: Python 3.12.13
+opa: Version: 1.23.0
+lastro: lastro 0.1.0

@@ -1,0 +1,4 @@
+// Configuração do Banco Lab. Os pins vêm de Pins.xcconfig, gerado por mobile/poc/preparar_tls.sh.
+LASTRO_BASE_URL = https:/$()/localhost:8443
+// Para iPhone físico: defina seu time (DEVELOPMENT_TEAM) e aponte LASTRO_BASE_URL para o IP desta máquina.
+#include? "Pins.xcconfig"

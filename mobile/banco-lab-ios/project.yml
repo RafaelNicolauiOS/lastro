@@ -1,0 +1,72 @@
+# Projeto Xcode do app Banco Lab (FICTÍCIO). Gere com: cd mobile/banco-lab-ios && xcodegen generate
+name: BancoLab
+options:
+  bundleIdPrefix: dev.lastro
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Config.xcconfig
+  Release: Config/Config.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+targets:
+  BancoLab:
+    type: application
+    platform: iOS
+    sources: [BancoLab]
+    entitlements:
+      path: BancoLab/BancoLab.entitlements
+      properties:
+        # App Attest: "development" usa o AAGUID appattestdevelop; troque para production na loja.
+        com.apple.developer.devicecheck.appattest-environment: development
+    info:
+      path: BancoLab/Info.plist
+      properties:
+        CFBundleDisplayName: Banco Lab
+        UILaunchScreen: {}
+        LASTRO_BASE_URL: $(LASTRO_BASE_URL)
+        LASTRO_PIN_PRINCIPAL: $(LASTRO_PIN_PRINCIPAL)
+        LASTRO_PIN_RESERVA: $(LASTRO_PIN_RESERVA)
+        NSAppTransportSecurity:
+          # Backend do laboratório roda nesta máquina (localhost no simulador).
+          NSAllowsLocalNetworking: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.lastro.bancolab
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: "NO"
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../sdk/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: "$(inherited) -framework LastroSdk"
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+    preBuildScripts:
+      - name: Compila o SDK Lastro (Kotlin Multiplatform)
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :sdk:embedAndSignAppleFrameworkForXcode
+  BancoLabTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [BancoLabTests]
+    dependencies:
+      - target: BancoLab
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        PRODUCT_BUNDLE_IDENTIFIER: dev.lastro.bancolab.tests
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../sdk/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+schemes:
+  BancoLab:
+    build:
+      targets:
+        BancoLab: all
+        BancoLabTests: [test]
+    test:
+      targets: [BancoLabTests]
+      gatherCoverageData: false

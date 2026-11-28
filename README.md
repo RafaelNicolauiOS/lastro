@@ -226,3 +226,116 @@ It also emits the security manifest that the core reads. The proof of concept us
 Quick start: `pip install -e ".[dev]" && brew install opa && lastro lab scan banco-falho -f all -o out/`.
 The documentation is in Portuguese because the target users and the regulations are Brazilian. This tool is
 not a certification, audit or legal opinion.
+
+---
+
+## Passo a passo para rodar a POC
+
+Os comandos partem da raiz do repositório. Tudo roda localmente, com dados fictícios, sem banco real e sem credenciais.
+
+### Pré-requisitos
+
+| Ferramenta | Para quê | Instalação (macOS) |
+|---|---|---|
+| Python 3.12+ | CLI do núcleo (Parte B) | `brew install python@3.12` |
+| OPA | Motor de políticas | `brew install opa` |
+| JDK 17 | SDK, backend e app Android (Parte C) | `brew install --cask temurin@17` |
+| mitmproxy | Ataques simulados da Parte C | `brew install mitmproxy` |
+| Xcode + XcodeGen | App iOS no simulador | App Store e `brew install xcodegen` |
+| Android SDK + emulador | App Android | Android Studio (crie um AVD) |
+
+Para a Parte B bastam Python e OPA. Os demais itens são só para a Parte C.
+
+### Parte B: núcleo (catálogo, políticas e banco de laboratório)
+
+1. Crie o ambiente e instale o Lastro:
+   ```bash
+   python3.12 -m venv .venv && source .venv/bin/activate
+   pip install -e ".[dev]"
+   ```
+2. Valide o catálogo e rode os testes das políticas:
+   ```bash
+   lastro catalog validate
+   opa test policies
+   ```
+3. Gere a AC fictícia e avalie os dois bancos de laboratório:
+   ```bash
+   lastro lab preparar
+   lastro lab scan banco-conforme -f all -o out/banco-conforme   # esperado: 9 conformes
+   lastro lab scan banco-falho -f all -o out/banco-falho         # esperado: 9 não conformes, 16 violações
+   ```
+4. Compare o resultado com o gabarito ([`lab/banco-falho/ERROS_ESPERADOS.md`](lab/banco-falho/ERROS_ESPERADOS.md)) e abra o relatório:
+   ```bash
+   open out/banco-falho/relatorio.html
+   ```
+5. Rode o teste de mutação (cada mutação deve reprovar só o próprio controle):
+   ```bash
+   lastro lab mutacoes
+   ```
+6. Rode a suíte completa (inclui os critérios da POC):
+   ```bash
+   pytest
+   ```
+7. (Opcional) Regere todas as evidências em `docs/evidencias/`:
+   ```bash
+   scripts/gerar_evidencias.sh
+   ```
+
+O critério "alertas na aba Security" é verificado pelo workflow [`lastro-lab.yml`](.github/workflows/lastro-lab.yml), que roda a cada push em `main`.
+
+### Parte C: SDK mobile, backend e apps
+
+1. Entre na pasta e gere o certificado TLS fictício e os pins (uma vez):
+   ```bash
+   cd mobile
+   poc/preparar_tls.sh
+   ```
+2. Rode os testes do SDK, do backend e do Android:
+   ```bash
+   ./gradlew :sdk:jvmTest :sdk:iosSimulatorArm64Test :backend-mock:test :banco-lab-android:testDebugUnitTest
+   ```
+3. Critérios 1, 2 e 3 (adulteração, pinning e trace-id) com o cliente JVM e o mitmproxy:
+   ```bash
+   poc/poc_parte_c.sh
+   ```
+4. Mesmos critérios e a chave não exportável no **simulador iOS**:
+   ```bash
+   poc/poc_ios.sh
+   ```
+5. Mesmos critérios no **Android** (com um emulador aberto ou um aparelho conectado via `adb`):
+   ```bash
+   poc/poc_android.sh
+   ```
+6. Critério 6 (o núcleo lê o manifesto do SDK). Precisa do `.venv` da Parte B e de ter rodado o passo 4:
+   ```bash
+   poc/poc_manifesto.sh
+   ```
+
+Cada roteiro imprime `OK` ou `FALHOU` por verificação e sobe e derruba sozinho o backend e o mitmproxy.
+Com `--evidencias`, os roteiros copiam os resultados para `docs/evidencias/parte-c/`.
+
+### Usando os apps à mão
+
+1. Suba o backend e deixe-o rodando:
+   ```bash
+   cd mobile && ./gradlew :backend-mock:run
+   ```
+2. **iOS:** em outro terminal, gere e abra o projeto, escolha um simulador de iPhone e aperte ⌘R:
+   ```bash
+   cd mobile/banco-lab-ios && xcodegen generate && open BancoLab.xcodeproj
+   ```
+   **Android:** instale e abra o app no emulador:
+   ```bash
+   cd mobile && ./gradlew :banco-lab-android:installDebug
+   ```
+3. No app, toque em **Registrar dispositivo** e depois em **Enviar Pix assinado**. O resultado mostra o trace-id, que também aparece no log do mock SPI:
+   ```bash
+   tail -f mobile/build/mock-spi/mock-spi.log
+   ```
+4. Para parar o backend, aperte **Ctrl+C** no terminal dele. Se ele ficou em segundo plano:
+   ```bash
+   lsof -ti tcp:8443 | xargs kill
+   ```
+
+Se você rodar `poc/preparar_tls.sh` de novo, compile os apps outra vez: os pins ficam gravados no app na hora do build.
+App Attest e StrongBox/TEE só funcionam em aparelho físico (veja [mobile/README.md](mobile/README.md)).

@@ -4,7 +4,9 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 E=docs/evidencias
-rm -rf "$E" && mkdir -p "$E"
+mkdir -p "$E"
+# Só apaga o que este script gera; parte-c/ e os alertas do Code Scanning vêm de outros roteiros.
+rm -rf "$E"/0[0-9]-*.txt "$E"/ambiente.txt "$E"/banco-conforme "$E"/banco-falho
 roda() { # roda <arquivo> <comando...>: grava comando, saída e código de saída
   local f="$E/$1"; shift
   # Caminhos absolutos da máquina local são trocados por "." para não expor o ambiente.

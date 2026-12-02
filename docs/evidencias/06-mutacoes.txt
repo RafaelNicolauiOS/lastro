@@ -2,6 +2,8 @@ $ lastro lab mutacoes
 
 OK     ACESSO-EXT-01  -> reprovados: ['ACESSO-EXT-01']
 OK     CERT-01        -> reprovados: ['CERT-01']
+OK     FRAUDE-DICT-01 -> reprovados: ['FRAUDE-DICT-01']
+OK     INCID-PIX-01   -> reprovados: ['INCID-PIX-01']
 OK     INTEG-MOB-01   -> reprovados: ['INTEG-MOB-01']
 OK     INTEL-01       -> reprovados: ['INTEL-01']
 OK     ISOL-PIX-01    -> reprovados: ['ISOL-PIX-01']

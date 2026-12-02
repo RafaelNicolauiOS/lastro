@@ -64,6 +64,60 @@
               }
             },
             {
+              "id": "FRAUDE-DICT-01",
+              "name": "FRAUDEDICT01",
+              "shortDescription": {
+                "text": "Aviso ao usuário marcado por suspeita de fraude no DICT"
+              },
+              "fullDescription": {
+                "text": "Aviso ao usuário marcado por suspeita de fraude no DICT. Base normativa: BCB 1/2020 (Regulamento Pix): Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º."
+              },
+              "help": {
+                "text": "Evidência esperada: Exports do sistema que integra com o DICT: marcações criadas pela instituição, avisos enviados e pedidos de revisão (CSV), com CPF/CNPJ e chave Pix pseudonimizados pelo coletor",
+                "markdown": "**Base normativa:** BCB 1/2020 (Regulamento Pix): Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º\n\n**Evidência esperada:** Exports do sistema que integra com o DICT: marcações criadas pela instituição, avisos enviados e pedidos de revisão (CSV), com CPF/CNPJ e chave Pix pseudonimizados pelo coletor"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "pix-str",
+                  "automatico"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "INCID-PIX-01",
+              "name": "INCIDPIX01",
+              "shortDescription": {
+                "text": "Comunicação ao cliente de incidente com dados pessoais na infraestrutura do Pix"
+              },
+              "fullDescription": {
+                "text": "Comunicação ao cliente de incidente com dados pessoais na infraestrutura do Pix. Base normativa: BCB 1/2020 (Regulamento Pix): Regulamento do Pix, art. 32, VIII."
+              },
+              "help": {
+                "text": "Evidência esperada: Procedimento de comunicação de incidentes do Pix (documento, aprovação, último teste) e registro de incidentes com classificação (envolve infraestrutura do Pix, dados pessoais) e dados da comunicação",
+                "markdown": "**Base normativa:** BCB 1/2020 (Regulamento Pix): Regulamento do Pix, art. 32, VIII\n\n**Evidência esperada:** Procedimento de comunicação de incidentes do Pix (documento, aprovação, último teste) e registro de incidentes com classificação (envolve infraestrutura do Pix, dados pessoais) e dados da comunicação"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "pix-str",
+                  "hibrido"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
               "id": "INTEG-MOB-01",
               "name": "INTEGMOB01",
               "shortDescription": {

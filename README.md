@@ -36,7 +36,7 @@ flowchart LR
   end
   KC & TF & CA & MAN & MOB --> COL[Coletores<br/>só extraem fatos]
   COL --> IN[(input.json<br/>normalizado)]
-  CAT[Catálogo YAML<br/>25 controles] --> OPA
+  CAT[Catálogo YAML<br/>27 controles] --> OPA
   IN --> OPA[OPA / Rego<br/>1 política por controle]
   OPA --> R1[Relatório MD/HTML]
   OPA --> R2[SARIF → aba Security]
@@ -71,7 +71,7 @@ lastro collect terraform lab/banco-falho/terraform -o input/infra.json  # .tf ou
 lastro collect manual lab/banco-falho/manual.yaml -o input/manual.json
 lastro collect certificados lab/banco-falho/certificados -o input/certs.json
 lastro collect mobile lab/banco-falho/mobile -o input/mobile.json
-lastro scan --input input/ -f md,html,json,sarif,anual -o out/ [--data-referencia 2026-11-28] [--falhar-em nao_conforme]
+lastro scan --input input/ -f md,html,json,sarif,anual -o out/ [--data-referencia 2027-03-31] [--falhar-em nao_conforme]
 lastro run --config lastro.yaml -f all -o out/                         # coleta + scan a partir de um arquivo
 lastro lab preparar | scan <banco> | mutate <ID> | mutacoes | up | down
 ```
@@ -111,6 +111,8 @@ relatório Markdown ao resumo do job e expõe o output `nao-conformes`.
 | `PENTEST-01` | Pentest anual, independente, com plano de ação | art. 3º, § 8º, IV; art. 22-A | `manual.yaml` | pentest com 13 meses |
 | `INTEL-01` | Inteligência cibernética vigente e alertas tratados | art. 3º, § 2º, XIV | `manual.yaml` | remove a evidência |
 | `INTEG-MOB-01` | Integridade fim a fim da transação no app | art. 3º-A, I, e | manifesto do SDK | chave declarada exportável |
+| `INCID-PIX-01` | Comunicação ao cliente de incidente com dados na infraestrutura do Pix (vale a partir de 1º/2/2027) | Regulamento do Pix, art. 32, VIII (Res. BCB 587/2026) | `manual.yaml` | tira a comunicação de um incidente de terceiro |
+| `FRAUDE-DICT-01` | Aviso ao usuário marcado por suspeita de fraude no DICT e tratamento do pedido de revisão (vale a partir de 1º/2/2027) | Regulamento do Pix, arts. 78-HB e 78-HC (Res. BCB 587/2026) | exports do DICT (CSV, pseudonimizados) | apaga o aviso de uma marcação |
 
 Outros **16 controles** do catálogo (desenvolvimento seguro, terceiros, revisão de acessos, fraude, RSFN em nuvem,
 guarda documental etc.) entram como **checklist de verificação manual** no relatório, com modelo de evidência e
@@ -127,14 +129,14 @@ domínios `*.example` e uma AC gerada por script (chaves fora do git).
 
 | Critério (seção 8 do briefing) | Resultado | Evidência |
 |---|---|---|
-| Os 8 controles do MVP têm política + teste Rego + mutação | ✅ 9/9 (MVP + `INTEG-MOB-01`) | [`01-catalogo-validate.txt`](docs/evidencias/01-catalogo-validate.txt), [`03-opa-test.txt`](docs/evidencias/03-opa-test.txt) |
-| `banco-conforme` passa 100% (0 falso positivo) | ✅ 9 conformes, 0 violações | [`banco-conforme/relatorio.md`](docs/evidencias/banco-conforme/relatorio.md) |
-| `banco-falho` bate com o gabarito (0 FN, 0 FP) | ✅ 16/16 erros, nenhum extra | [`ERROS_ESPERADOS.md`](lab/banco-falho/ERROS_ESPERADOS.md), [`banco-falho/relatorio.md`](docs/evidencias/banco-falho/relatorio.md) |
-| O teste de mutação roda no CI e passa | ✅ 9/9 mutações quebram só o próprio controle | [`06-mutacoes.txt`](docs/evidencias/06-mutacoes.txt), [CI](.github/workflows/ci.yml) |
+| Os 8 controles do MVP têm política + teste Rego + mutação | ✅ 11/11 (MVP + `INTEG-MOB-01`, `INCID-PIX-01` e `FRAUDE-DICT-01`) | [`01-catalogo-validate.txt`](docs/evidencias/01-catalogo-validate.txt), [`03-opa-test.txt`](docs/evidencias/03-opa-test.txt) |
+| `banco-conforme` passa 100% (0 falso positivo) | ✅ 11 conformes, 0 violações | [`banco-conforme/relatorio.md`](docs/evidencias/banco-conforme/relatorio.md) |
+| `banco-falho` bate com o gabarito (0 FN, 0 FP) | ✅ 20/20 erros, nenhum extra | [`ERROS_ESPERADOS.md`](lab/banco-falho/ERROS_ESPERADOS.md), [`banco-falho/relatorio.md`](docs/evidencias/banco-falho/relatorio.md) |
+| O teste de mutação roda no CI e passa | ✅ 11/11 mutações quebram só o próprio controle | [`06-mutacoes.txt`](docs/evidencias/06-mutacoes.txt), [CI](.github/workflows/ci.yml) |
 | A Action publica SARIF e os alertas aparecem na aba Security | ✅ | [`lastro-lab.yml`](.github/workflows/lastro-lab.yml), [`10-code-scanning-alertas.json`](docs/evidencias/10-code-scanning-alertas.json) |
 | O relatório de lacunas em Markdown é gerado | ✅ | [`banco-falho/relatorio.md`](docs/evidencias/banco-falho/relatorio.md), [HTML](docs/evidencias/banco-falho/relatorio.html), [rascunho anual](docs/evidencias/banco-falho/rascunho-relatorio-anual.md) |
 
-Números da suíte: **62 testes Rego**, **60 testes pytest** (cobertura de 92% do código Python), lint com
+Números da suíte: **94 testes Rego** (cobertura de 98% das políticas), **70 testes pytest** (cobertura de 93% do código Python), lint com
 `ruff`, `mypy --strict`, `opa fmt`, `opa check --strict` e `regal`. Para regenerar todas as evidências:
 
 ```bash
@@ -174,7 +176,7 @@ real), 2 unitários e 4 instrumentados no Android, e 4 XCTest no iOS.
 
 ```
 schema/          control.schema.json e mobile-manifest.schema.json
-controls/        catálogo normativo (25 controles em 8 temas)
+controls/        catálogo normativo (27 controles em 8 temas)
 policies/        1 .rego por controle + *_test.rego + lib/
 src/lastro/      CLI, coletores, motor (OPA), relatórios
 lab/             banco-conforme, banco-falho (+ gabarito), mutations/, ca/, docker-compose.yml
@@ -217,7 +219,7 @@ whether institutions regulated by the Central Bank of Brazil comply with the cyb
 - **Collectors** extract facts from Keycloak, Terraform, certificates (CA/CRL), manual evidence and a mobile SDK manifest.
 - **OPA/Rego policies** (one per control, all unit-tested) make every compliance decision deterministically. No LLM decides compliance.
 - **Outputs:** Markdown/HTML gap report, JSON, **SARIF for GitHub Code Scanning**, and a draft of the annual report sections.
-- **Proof of concept:** a fictitious "lab bank" in two versions. The compliant one yields zero findings. The faulty one yields exactly the 16 planted errors, no more and no less. Nine mutation scripts each break one control, and CI checks that only that control fails.
+- **Proof of concept:** a fictitious "lab bank" in two versions. The compliant one yields zero findings. The faulty one yields exactly the 20 planted errors, no more and no less. Eleven mutation scripts each break one control, and CI checks that only that control fails.
 
 Part C (`mobile/`) adds a Kotlin Multiplatform SDK. It signs each transaction with a non-exportable key in the
 Secure Enclave or AndroidKeyStore, pins certificates, propagates a trace-id, and uses App Attest or Play Integrity.
@@ -261,8 +263,8 @@ Para a Parte B bastam Python e OPA. Os demais itens são só para a Parte C.
 3. Gere a AC fictícia e avalie os dois bancos de laboratório:
    ```bash
    lastro lab preparar
-   lastro lab scan banco-conforme -f all -o out/banco-conforme   # esperado: 9 conformes
-   lastro lab scan banco-falho -f all -o out/banco-falho         # esperado: 9 não conformes, 16 violações
+   lastro lab scan banco-conforme -f all -o out/banco-conforme   # esperado: 11 conformes
+   lastro lab scan banco-falho -f all -o out/banco-falho         # esperado: 11 não conformes, 20 violações
    ```
 4. Compare o resultado com o gabarito ([`lab/banco-falho/ERROS_ESPERADOS.md`](lab/banco-falho/ERROS_ESPERADOS.md)) e abra o relatório:
    ```bash

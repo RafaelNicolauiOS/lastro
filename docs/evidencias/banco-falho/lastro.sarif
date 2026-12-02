@@ -64,6 +64,60 @@
               }
             },
             {
+              "id": "FRAUDE-DICT-01",
+              "name": "FRAUDEDICT01",
+              "shortDescription": {
+                "text": "Aviso ao usuário marcado por suspeita de fraude no DICT"
+              },
+              "fullDescription": {
+                "text": "Aviso ao usuário marcado por suspeita de fraude no DICT. Base normativa: BCB 1/2020 (Regulamento Pix): Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º."
+              },
+              "help": {
+                "text": "Evidência esperada: Exports do sistema que integra com o DICT: marcações criadas pela instituição, avisos enviados e pedidos de revisão (CSV), com CPF/CNPJ e chave Pix pseudonimizados pelo coletor",
+                "markdown": "**Base normativa:** BCB 1/2020 (Regulamento Pix): Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º\n\n**Evidência esperada:** Exports do sistema que integra com o DICT: marcações criadas pela instituição, avisos enviados e pedidos de revisão (CSV), com CPF/CNPJ e chave Pix pseudonimizados pelo coletor"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "pix-str",
+                  "automatico"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
+              "id": "INCID-PIX-01",
+              "name": "INCIDPIX01",
+              "shortDescription": {
+                "text": "Comunicação ao cliente de incidente com dados pessoais na infraestrutura do Pix"
+              },
+              "fullDescription": {
+                "text": "Comunicação ao cliente de incidente com dados pessoais na infraestrutura do Pix. Base normativa: BCB 1/2020 (Regulamento Pix): Regulamento do Pix, art. 32, VIII."
+              },
+              "help": {
+                "text": "Evidência esperada: Procedimento de comunicação de incidentes do Pix (documento, aprovação, último teste) e registro de incidentes com classificação (envolve infraestrutura do Pix, dados pessoais) e dados da comunicação",
+                "markdown": "**Base normativa:** BCB 1/2020 (Regulamento Pix): Regulamento do Pix, art. 32, VIII\n\n**Evidência esperada:** Procedimento de comunicação de incidentes do Pix (documento, aprovação, último teste) e registro de incidentes com classificação (envolve infraestrutura do Pix, dados pessoais) e dados da comunicação"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "compliance",
+                  "bcb",
+                  "pix-str",
+                  "hibrido"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              }
+            },
+            {
               "id": "INTEG-MOB-01",
               "name": "INTEGMOB01",
               "shortDescription": {
@@ -291,7 +345,7 @@
           "ruleIndex": 1,
           "level": "error",
           "message": {
-            "text": "[CERT-01] Certificado CN=api.interna.banco-lab.example,O=Banco Lab (FICTICIO),C=BR expirou em 2026-11-25T00:00:00Z"
+            "text": "[CERT-01] Certificado CN=api.interna.banco-lab.example,O=Banco Lab (FICTICIO),C=BR expirou em 2027-03-28T00:00:00Z"
           },
           "locations": [
             {
@@ -368,8 +422,116 @@
           }
         },
         {
-          "ruleId": "INTEG-MOB-01",
+          "ruleId": "FRAUDE-DICT-01",
           "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "[FRAUDE-DICT-01] Marcação M-2027-0002 de 2027-03-01 sem aviso ao usuário (art. 78-HB, parágrafo único)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/dict/marcacoes.csv"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "e24d3081c102600c90c724468af606cc"
+          },
+          "properties": {
+            "recurso": "marcacao:M-2027-0002",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "FRAUDE-DICT-01",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "[FRAUDE-DICT-01] Aviso da marcação M-2027-0003 não informa: canal de revisão"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/dict/marcacoes.csv"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "0327c95cb51fe43bc5630cbcbed7cfe0"
+          },
+          "properties": {
+            "recurso": "marcacao:M-2027-0003",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "FRAUDE-DICT-01",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "[FRAUDE-DICT-01] Pedido de revisão da marcação M-2027-0001 recebido em 2027-02-15 segue sem resposta: 44 dias (prazo configurado: 7)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/dict/marcacoes.csv"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "1e2b82011123c0d4eea424a69c074670"
+          },
+          "properties": {
+            "recurso": "revisao:M-2027-0001",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "INCID-PIX-01",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "[INCID-PIX-01] Incidente INC-2027-002 com dados pessoais na infraestrutura do Pix não foi comunicado aos titulares (exigido mesmo se o incidente for de terceiro ou sem risco relevante)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lab/banco-falho/manual.yaml"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lastro/v1": "fd82128f3b94ce64c5ab6730420c6ff7"
+          },
+          "properties": {
+            "recurso": "incidente:INC-2027-002",
+            "status": "nao_conforme"
+          }
+        },
+        {
+          "ruleId": "INTEG-MOB-01",
+          "ruleIndex": 4,
           "level": "error",
           "message": {
             "text": "[INTEG-MOB-01] App banco-lab-android sem certificate pinning com pin reserva (mínimo 2 pins)"
@@ -396,7 +558,7 @@
         },
         {
           "ruleId": "INTEL-01",
-          "ruleIndex": 3,
+          "ruleIndex": 5,
           "level": "warning",
           "message": {
             "text": "[INTEL-01] Alerta A-2026-014 recebido em 2026-09-10 segue 'aberto' além do prazo de 30 dias"
@@ -423,7 +585,7 @@
         },
         {
           "ruleId": "INTEL-01",
-          "ruleIndex": 3,
+          "ruleIndex": 5,
           "level": "warning",
           "message": {
             "text": "[INTEL-01] Monitoramento não cobre: grupos_privados"
@@ -450,7 +612,7 @@
         },
         {
           "ruleId": "ISOL-PIX-01",
-          "ruleIndex": 4,
+          "ruleIndex": 6,
           "level": "error",
           "message": {
             "text": "[ISOL-PIX-01] Recurso do ambiente Pix aws_instance.pix_relatorios está na VPC aws_vpc.corporativa, que não é dedicada ao Pix"
@@ -477,7 +639,7 @@
         },
         {
           "ruleId": "ISOL-PIX-01",
-          "ruleIndex": 4,
+          "ruleIndex": 6,
           "level": "error",
           "message": {
             "text": "[ISOL-PIX-01] Peering aws_vpc_peering_connection.pix_corp conecta a VPC do Pix a outra VPC (aws_vpc.pix <-> aws_vpc.corporativa)"
@@ -504,7 +666,7 @@
         },
         {
           "ruleId": "LOG-01",
-          "ruleIndex": 5,
+          "ruleIndex": 7,
           "level": "error",
           "message": {
             "text": "[LOG-01] Trilha aws_cloudtrail.principal sem validação de integridade dos logs"
@@ -531,7 +693,7 @@
         },
         {
           "ruleId": "LOG-01",
-          "ruleIndex": 5,
+          "ruleIndex": 7,
           "level": "error",
           "message": {
             "text": "[LOG-01] Log de auditoria aws_cloudwatch_log_group.auditoria_spi retém por 30 dias; o mínimo configurado é 365"
@@ -558,7 +720,7 @@
         },
         {
           "ruleId": "MFA-PIX-01",
-          "ruleIndex": 6,
+          "ruleIndex": 8,
           "level": "error",
           "message": {
             "text": "[MFA-PIX-01] Usuário joao.str tem acesso administrativo ao ambiente str sem MFA (OTP ou WebAuthn) configurado"
@@ -585,7 +747,7 @@
         },
         {
           "ruleId": "PENTEST-01",
-          "ruleIndex": 7,
+          "ruleIndex": 9,
           "level": "error",
           "message": {
             "text": "[PENTEST-01] Último teste de intrusão em 2025-08-15: passou do prazo de 12 meses"
@@ -612,7 +774,7 @@
         },
         {
           "ruleId": "PENTEST-01",
-          "ruleIndex": 7,
+          "ruleIndex": 9,
           "level": "error",
           "message": {
             "text": "[PENTEST-01] Vulnerabilidade PT-2026-03 (critica) do pentest sem plano de ação com responsável"
@@ -639,7 +801,7 @@
         },
         {
           "ruleId": "REDE-01",
-          "ruleIndex": 8,
+          "ruleIndex": 10,
           "level": "error",
           "message": {
             "text": "[REDE-01] Recurso crítico aws_instance.dict_cache aceita conexões de 0.0.0.0/0 nas portas 22-22 via aws_security_group.spi"
@@ -666,7 +828,7 @@
         },
         {
           "ruleId": "REDE-01",
-          "ruleIndex": 8,
+          "ruleIndex": 10,
           "level": "error",
           "message": {
             "text": "[REDE-01] Recurso crítico aws_instance.spi_gateway aceita conexões de 0.0.0.0/0 nas portas 22-22 via aws_security_group.spi"

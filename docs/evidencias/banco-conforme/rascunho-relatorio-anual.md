@@ -1,8 +1,8 @@
 # Rascunho: relatório anual de segurança cibernética
 
-**Banco Lab S.A. (fictício)** · data-base 2026-11-28
+**Banco Lab S.A. (fictício)** · data-base 2027-03-31
 
-> ⚠️ **Rascunho gerado automaticamente pelo Lastro 0.1.0 em 2026-11-28T15:52:18+00:00.**
+> ⚠️ **Rascunho gerado automaticamente pelo Lastro 0.1.0 em 2026-12-02T17:55:30+00:00.**
 > Ele organiza as evidências coletadas nas seções exigidas pelo art. 8º, § 1º, incisos III, IV e V,
 > da Resolução CMN 4.893/2021 e da Resolução BCB 85/2021 (redação das CMN 5.274/2025 e BCB 538/2025).
 > **Não substitui** a análise, a redação e a aprovação da instituição. Trechos `[PREENCHER]` exigem revisão humana.
@@ -12,6 +12,8 @@
 | ID | Data | Descrição | Impacto | Situação |
 |---|---|---|---|---|
 | INC-2026-004 | 2026-03-14 | Tentativa de credential stuffing contra o internet banking, bloqueada pelo WAF | Sem indisponibilidade nem vazamento | encerrado |
+| INC-2027-002 | 2027-03-01 | Vazamento em base de um provedor de tecnologia do Pix (terceiro) com nome e chave Pix de clientes | Baixo risco; sem dados de autenticação | encerrado |
+| INC-2027-005 | 2027-03-10 | Phishing contra e-mail corporativo, sem relação com o Pix | Credenciais de 2 colaboradores trocadas | encerrado |
 
 ## 2. Testes de continuidade de negócios (art. 8º, § 1º, IV)
 
@@ -43,4 +45,4 @@
 Os controles automatizados não apontaram lacunas na data-base.
 
 ---
-Situação dos controles na data-base: 9 conformes, 0 não conformes, 0 sem evidência, 0 não aplicáveis.
+Situação dos controles na data-base: 11 conformes, 0 não conformes, 0 sem evidência, 0 não aplicáveis.

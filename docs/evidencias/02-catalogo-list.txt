@@ -11,6 +11,8 @@ CTRL-MIN-01     manual         planejado    alta     art. 3º, § 2º, I a XIV  
 DEVSEC-01       hibrido        planejado    media    art. 3º, § 3º, I e II            Controles aplicados ao desenvolvimento seguro e a novas tecnologias
 DOC-01          manual         planejado    media    art. 23, VIII, IX e X            Guarda de documentação de controles, crise e pentest
 FRAUDE-01       manual         planejado    alta     art. 3º-A, II                    Controles de prevenção, detecção e resposta a fraudes em SMF
+FRAUDE-DICT-01  automatico     implementado alta     Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º Aviso ao usuário marcado por suspeita de fraude no DICT
+INCID-PIX-01    hibrido        implementado alta     Regulamento do Pix, art. 32, VIII Comunicação ao cliente de incidente com dados pessoais na infraestrutura do Pix
 INTEG-MOB-01    hibrido        implementado alta     art. 3º-A, I, e                  Integridade fim a fim da transação iniciada no app móvel
 INTEL-01        manual         implementado media    art. 3º, § 2º, XIV               Inteligência cibernética contratada e alertas tratados
 ISOL-PIX-01     automatico     implementado critica  art. 3º-A, I, b                  Ambiente Pix isolado em VPC dedicada

@@ -9,6 +9,7 @@
 - Fases **0 a 4 concluídas** (Parte B). POC B aprovada pelo mantenedor em 2026-11-28. Fase 6 (Parte C) entregue em `mobile/`: 4 de 6 critérios ok; App Attest e StrongBox/TEE dependem de aparelho físico. Fase 5 (Prowler) não iniciada.
 - Desvios da estrutura da seção 4, por empacotamento Python: os coletores estão em `src/lastro/collectors/` e os
   templates em `src/lastro/reports/templates/`. O controle extra `INTEG-MOB-01` já consome o manifesto do SDK.
+- 2026-12-02: `INCID-PIX-01` e `FRAUDE-DICT-01` (Res. BCB 587/2026, vigência 1º/2/2027) com campo `vigente_desde`; laboratório na data de referência 2027-03-31.
 - Numeração normativa conferida no texto oficial: ver `docs/pendencias.md` e `docs/normas/`.
 
 ## 1. O que é

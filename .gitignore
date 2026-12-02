@@ -27,3 +27,4 @@ mobile/banco-lab-ios/Config/Pins.xcconfig
 mobile/banco-lab-ios/*.xcodeproj/
 mobile/.kotlin/
 *.p12
+.DS_Store

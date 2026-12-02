@@ -5,6 +5,8 @@ gerado: docs/evidencias/banco-conforme/lastro.sarif
 gerado: docs/evidencias/banco-conforme/rascunho-relatorio-anual.md
   conforme       ACESSO-EXT-01  0 violação(ões)
   conforme       CERT-01        0 violação(ões)
+  conforme       FRAUDE-DICT-01 0 violação(ões)
+  conforme       INCID-PIX-01   0 violação(ões)
   conforme       INTEG-MOB-01   0 violação(ões)
   conforme       INTEL-01       0 violação(ões)
   conforme       ISOL-PIX-01    0 violação(ões)
@@ -12,4 +14,4 @@ gerado: docs/evidencias/banco-conforme/rascunho-relatorio-anual.md
   conforme       MFA-PIX-01     0 violação(ões)
   conforme       PENTEST-01     0 violação(ões)
   conforme       REDE-01        0 violação(ões)
-Resumo: 9 conforme · 0 não conforme · 0 sem evidência · 0 não aplicável
+Resumo: 11 conforme · 0 não conforme · 0 sem evidência · 0 não aplicável

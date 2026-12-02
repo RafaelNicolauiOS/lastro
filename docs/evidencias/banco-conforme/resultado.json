@@ -1,14 +1,14 @@
 {
   "nome": "Banco Lab Conforme (fictício)",
-  "data_referencia": "2026-11-28",
-  "gerado_em": "2026-11-28T15:52:18+00:00",
+  "data_referencia": "2027-03-31",
+  "gerado_em": "2026-12-02T17:55:30+00:00",
   "versao": "0.1.0",
   "resumo": {
-    "conforme": 9,
+    "conforme": 11,
     "nao_conforme": 0,
     "sem_evidencia": 0,
     "nao_aplicavel": 0,
-    "total": 9,
+    "total": 11,
     "violacoes": 0
   },
   "fontes": [
@@ -16,31 +16,37 @@
       "tipo": "idp",
       "fonte": "keycloak",
       "origem": "lab/banco-conforme/keycloak/realm-export.json",
-      "coletado_em": "2026-11-28T15:52:17+00:00"
+      "coletado_em": "2026-12-02T17:55:29+00:00"
     },
     {
       "tipo": "infra",
       "fonte": "terraform",
       "origem": "lab/banco-conforme/terraform",
-      "coletado_em": "2026-11-28T15:52:17+00:00"
+      "coletado_em": "2026-12-02T17:55:29+00:00"
     },
     {
       "tipo": "manual",
       "fonte": "manual",
       "origem": "lab/banco-conforme/manual.yaml",
-      "coletado_em": "2026-11-28T15:52:17+00:00"
+      "coletado_em": "2026-12-02T17:55:29+00:00"
     },
     {
       "tipo": "certificados",
       "fonte": "ca-lab",
       "origem": "lab/banco-conforme/certificados",
-      "coletado_em": "2026-11-28T15:52:17+00:00"
+      "coletado_em": "2026-12-02T17:55:29+00:00"
     },
     {
       "tipo": "mobile",
       "fonte": "mobile_manifest",
       "origem": "lab/banco-conforme/mobile",
-      "coletado_em": "2026-11-28T15:52:17+00:00"
+      "coletado_em": "2026-12-02T17:55:29+00:00"
+    },
+    {
+      "tipo": "fraude_dict",
+      "fonte": "dict",
+      "origem": "lab/banco-conforme/dict",
+      "coletado_em": "2026-12-02T17:55:29+00:00"
     }
   ],
   "resultados": [
@@ -70,7 +76,9 @@
         "keycloak:lab/banco-conforme/keycloak/realm-export.json"
       ],
       "evidencia_esperada": "Export do IdP com clientes (atributo lastro.acesso_externo) e fluxos de autenticação",
-      "arquivo_controle": "controls/acesso/ACESSO-EXT-01.yaml"
+      "arquivo_controle": "controls/acesso/ACESSO-EXT-01.yaml",
+      "vigente_desde": null,
+      "motivo": null
     },
     {
       "id": "CERT-01",
@@ -98,7 +106,57 @@
         "ca-lab:lab/banco-conforme/certificados"
       ],
       "evidencia_esperada": "Certificados PEM, LCRs das ACs emissoras e inventário de responsáveis",
-      "arquivo_controle": "controls/certificados/CERT-01.yaml"
+      "arquivo_controle": "controls/certificados/CERT-01.yaml",
+      "vigente_desde": null,
+      "motivo": null
+    },
+    {
+      "id": "FRAUDE-DICT-01",
+      "titulo": "Aviso ao usuário marcado por suspeita de fraude no DICT",
+      "tema": "pix-str",
+      "tipo": "automatico",
+      "severidade": "alta",
+      "status": "conforme",
+      "violacoes": [],
+      "normas": [
+        {
+          "norma": "BCB 587/2026",
+          "altera": "BCB 1/2020 (Regulamento Pix)",
+          "artigo": "Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º",
+          "verificado_em": "2026-12-02"
+        }
+      ],
+      "evidencia_usada": [
+        "dict:lab/banco-conforme/dict"
+      ],
+      "evidencia_esperada": "Exports do sistema que integra com o DICT: marcações criadas pela instituição, avisos enviados e pedidos de revisão (CSV), com CPF/CNPJ e chave Pix pseudonimizados pelo coletor",
+      "arquivo_controle": "controls/pix-str/FRAUDE-DICT-01.yaml",
+      "vigente_desde": "2027-02-01",
+      "motivo": null
+    },
+    {
+      "id": "INCID-PIX-01",
+      "titulo": "Comunicação ao cliente de incidente com dados pessoais na infraestrutura do Pix",
+      "tema": "pix-str",
+      "tipo": "hibrido",
+      "severidade": "alta",
+      "status": "conforme",
+      "violacoes": [],
+      "normas": [
+        {
+          "norma": "BCB 587/2026",
+          "altera": "BCB 1/2020 (Regulamento Pix)",
+          "artigo": "Regulamento do Pix, art. 32, VIII",
+          "verificado_em": "2026-12-02"
+        }
+      ],
+      "evidencia_usada": [
+        "manual:lab/banco-conforme/manual.yaml"
+      ],
+      "evidencia_esperada": "Procedimento de comunicação de incidentes do Pix (documento, aprovação, último teste) e registro de incidentes com classificação (envolve infraestrutura do Pix, dados pessoais) e dados da comunicação",
+      "arquivo_controle": "controls/pix-str/INCID-PIX-01.yaml",
+      "vigente_desde": "2027-02-01",
+      "motivo": null
     },
     {
       "id": "INTEG-MOB-01",
@@ -126,7 +184,9 @@
         "mobile_manifest:lab/banco-conforme/mobile"
       ],
       "evidencia_esperada": "Manifesto de segurança (JSON) gerado pelo SDK Lastro Mobile em cada build do app",
-      "arquivo_controle": "controls/pix-str/INTEG-MOB-01.yaml"
+      "arquivo_controle": "controls/pix-str/INTEG-MOB-01.yaml",
+      "vigente_desde": null,
+      "motivo": null
     },
     {
       "id": "INTEL-01",
@@ -154,7 +214,9 @@
         "manual:lab/banco-conforme/manual.yaml"
       ],
       "evidencia_esperada": "Registro do serviço de inteligência em manual.yaml com contrato, escopo e alertas",
-      "arquivo_controle": "controls/governanca/INTEL-01.yaml"
+      "arquivo_controle": "controls/governanca/INTEL-01.yaml",
+      "vigente_desde": null,
+      "motivo": null
     },
     {
       "id": "ISOL-PIX-01",
@@ -182,7 +244,9 @@
         "terraform:lab/banco-conforme/terraform"
       ],
       "evidencia_esperada": "Configuração Terraform (HCL ou terraform show -json) com VPCs, sub-redes, instâncias e peerings",
-      "arquivo_controle": "controls/pix-str/ISOL-PIX-01.yaml"
+      "arquivo_controle": "controls/pix-str/ISOL-PIX-01.yaml",
+      "vigente_desde": null,
+      "motivo": null
     },
     {
       "id": "LOG-01",
@@ -210,7 +274,9 @@
         "terraform:lab/banco-conforme/terraform"
       ],
       "evidencia_esperada": "Recursos aws_cloudtrail e aws_cloudwatch_log_group (tag auditoria=true) com retenção e chave KMS",
-      "arquivo_controle": "controls/rastreabilidade/LOG-01.yaml"
+      "arquivo_controle": "controls/rastreabilidade/LOG-01.yaml",
+      "vigente_desde": null,
+      "motivo": null
     },
     {
       "id": "MFA-PIX-01",
@@ -238,7 +304,9 @@
         "keycloak:lab/banco-conforme/keycloak/realm-export.json"
       ],
       "evidencia_esperada": "Export do IdP com os usuários que têm papéis marcados com ambiente=pix|str e administrativo=true, e suas credenciais de segundo fator",
-      "arquivo_controle": "controls/pix-str/MFA-PIX-01.yaml"
+      "arquivo_controle": "controls/pix-str/MFA-PIX-01.yaml",
+      "vigente_desde": null,
+      "motivo": null
     },
     {
       "id": "PENTEST-01",
@@ -266,7 +334,9 @@
         "manual:lab/banco-conforme/manual.yaml"
       ],
       "evidencia_esperada": "Registro do pentest em manual.yaml com data, executor, independência, relatório (hash) e planos de ação",
-      "arquivo_controle": "controls/vulnerabilidades/PENTEST-01.yaml"
+      "arquivo_controle": "controls/vulnerabilidades/PENTEST-01.yaml",
+      "vigente_desde": null,
+      "motivo": null
     },
     {
       "id": "REDE-01",
@@ -294,7 +364,9 @@
         "terraform:lab/banco-conforme/terraform"
       ],
       "evidencia_esperada": "Security groups e regras de ingress associados aos recursos críticos",
-      "arquivo_controle": "controls/rede/REDE-01.yaml"
+      "arquivo_controle": "controls/rede/REDE-01.yaml",
+      "vigente_desde": null,
+      "motivo": null
     }
   ]
 }

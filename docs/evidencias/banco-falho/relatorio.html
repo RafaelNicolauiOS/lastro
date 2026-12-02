@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lastro · Banco Lab Falho (fictício) · 2026-11-28</title>
+<title>Lastro · Banco Lab Falho (fictício) · 2027-03-31</title>
 <style>
   :root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#e4e1d8; --ok:#1f7a4d; --bad:#b42318; --warn:#a15c07; --na:#5b6470; --card:#ffffff; }
   @media (prefers-color-scheme: dark) { :root { --bg:#151514; --fg:#ecebe6; --muted:#a3a19a; --line:#33322e; --card:#1e1e1c; --ok:#4cc38a; --bad:#ff7b6e; --warn:#f2b45a; --na:#9aa4b2; } }
@@ -35,13 +35,13 @@
 <body>
 <main>
   <h1>Relatório de lacunas</h1>
-  <p class="sub">Banco Lab Falho (fictício) · data de referência 2026-11-28 · Lastro 0.1.0 · gerado em 2026-11-28T15:52:18+00:00</p>
+  <p class="sub">Banco Lab Falho (fictício) · data de referência 2027-03-31 · Lastro 0.1.0 · gerado em 2026-12-02T17:55:30+00:00</p>
   <p class="note">Ferramenta técnica de apoio. Não constitui certificação, auditoria, parecer jurídico nem garantia de conformidade.</p>
 
   <h2>Resumo</h2>
   <div class="tiles">
     <div class="tile"><b class="conforme">0</b><span>Conformes</span></div>
-    <div class="tile"><b class="nao_conforme">9</b><span>Não conformes</span></div>
+    <div class="tile"><b class="nao_conforme">11</b><span>Não conformes</span></div>
     <div class="tile"><b class="sem_evidencia">0</b><span>Sem evidência</span></div>
     <div class="tile"><b class="nao_aplicavel">0</b><span>Não aplicáveis</span></div>
   </div>
@@ -63,6 +63,20 @@
         <td class="st nao_conforme">Não conforme</td>
         <td>3</td>
         <td>CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 12, IV; BCB 85/2021 (BCB 538/2025): art. 3º, § 12, IV</td>
+      </tr>
+      <tr>
+        <td><code>FRAUDE-DICT-01</code><br>Aviso ao usuário marcado por suspeita de fraude no DICT</td>
+        <td>alta</td>
+        <td class="st nao_conforme">Não conforme</td>
+        <td>3</td>
+        <td>BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º</td>
+      </tr>
+      <tr>
+        <td><code>INCID-PIX-01</code><br>Comunicação ao cliente de incidente com dados pessoais na infraestrutura do Pix</td>
+        <td>alta</td>
+        <td class="st nao_conforme">Não conforme</td>
+        <td>1</td>
+        <td>BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 32, VIII</td>
       </tr>
       <tr>
         <td><code>INTEG-MOB-01</code><br>Integridade fim a fim da transação iniciada no app móvel</td>
@@ -128,9 +142,25 @@
     <h3><code>CERT-01</code> Certificados válidos, não revogados e com responsável · <span class="nao_conforme">Não conforme</span></h3>
     <div class="meta">CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 12, IV; BCB 85/2021 (BCB 538/2025): art. 3º, § 12, IV</div>
     <ul>
-      <li><code>certificado:api-interna.pem</code>: Certificado CN=api.interna.banco-lab.example,O=Banco Lab (FICTICIO),C=BR expirou em 2026-11-25T00:00:00Z <span class="meta">(lab/banco-falho/certificados/em_uso/api-interna.pem)</span></li>
+      <li><code>certificado:api-interna.pem</code>: Certificado CN=api.interna.banco-lab.example,O=Banco Lab (FICTICIO),C=BR expirou em 2027-03-28T00:00:00Z <span class="meta">(lab/banco-falho/certificados/em_uso/api-interna.pem)</span></li>
       <li><code>certificado:legado.pem</code>: Certificado CN=legado.banco-lab.example,O=Banco Lab (FICTICIO),C=BR não tem responsável (dono) no inventário <span class="meta">(lab/banco-falho/certificados/em_uso/legado.pem)</span></li>
       <li><code>certificado:spi-assinatura.pem</code>: Certificado CN=spi.banco-lab.example,O=Banco Lab (FICTICIO),C=BR (serial b4b5501dc1dd4fbb) está revogado e continua em uso <span class="meta">(lab/banco-falho/certificados/em_uso/spi-assinatura.pem)</span></li>
+    </ul>
+  </div>
+  <div class="gap">
+    <h3><code>FRAUDE-DICT-01</code> Aviso ao usuário marcado por suspeita de fraude no DICT · <span class="nao_conforme">Não conforme</span></h3>
+    <div class="meta">BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º</div>
+    <ul>
+      <li><code>marcacao:M-2027-0002</code>: Marcação M-2027-0002 de 2027-03-01 sem aviso ao usuário (art. 78-HB, parágrafo único) <span class="meta">(lab/banco-falho/dict/marcacoes.csv:4)</span></li>
+      <li><code>marcacao:M-2027-0003</code>: Aviso da marcação M-2027-0003 não informa: canal de revisão <span class="meta">(lab/banco-falho/dict/marcacoes.csv:5)</span></li>
+      <li><code>revisao:M-2027-0001</code>: Pedido de revisão da marcação M-2027-0001 recebido em 2027-02-15 segue sem resposta: 44 dias (prazo configurado: 7) <span class="meta">(lab/banco-falho/dict/marcacoes.csv:3)</span></li>
+    </ul>
+  </div>
+  <div class="gap">
+    <h3><code>INCID-PIX-01</code> Comunicação ao cliente de incidente com dados pessoais na infraestrutura do Pix · <span class="nao_conforme">Não conforme</span></h3>
+    <div class="meta">BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 32, VIII</div>
+    <ul>
+      <li><code>incidente:INC-2027-002</code>: Incidente INC-2027-002 com dados pessoais na infraestrutura do Pix não foi comunicado aos titulares (exigido mesmo se o incidente for de terceiro ou sem risco relevante) <span class="meta">(lab/banco-falho/manual.yaml:39)</span></li>
     </ul>
   </div>
   <div class="gap">
@@ -311,11 +341,12 @@
   <table>
     <thead><tr><th>Tipo</th><th>Fonte</th><th>Origem</th><th>Coletado em</th></tr></thead>
     <tbody>
-      <tr><td>idp</td><td>keycloak</td><td><code>lab/banco-falho/keycloak/realm-export.json</code></td><td>2026-11-28T15:52:18+00:00</td></tr>
-      <tr><td>infra</td><td>terraform</td><td><code>lab/banco-falho/terraform</code></td><td>2026-11-28T15:52:18+00:00</td></tr>
-      <tr><td>manual</td><td>manual</td><td><code>lab/banco-falho/manual.yaml</code></td><td>2026-11-28T15:52:18+00:00</td></tr>
-      <tr><td>certificados</td><td>ca-lab</td><td><code>lab/banco-falho/certificados</code></td><td>2026-11-28T15:52:18+00:00</td></tr>
-      <tr><td>mobile</td><td>mobile_manifest</td><td><code>lab/banco-falho/mobile</code></td><td>2026-11-28T15:52:18+00:00</td></tr>
+      <tr><td>idp</td><td>keycloak</td><td><code>lab/banco-falho/keycloak/realm-export.json</code></td><td>2026-12-02T17:55:30+00:00</td></tr>
+      <tr><td>infra</td><td>terraform</td><td><code>lab/banco-falho/terraform</code></td><td>2026-12-02T17:55:30+00:00</td></tr>
+      <tr><td>manual</td><td>manual</td><td><code>lab/banco-falho/manual.yaml</code></td><td>2026-12-02T17:55:30+00:00</td></tr>
+      <tr><td>certificados</td><td>ca-lab</td><td><code>lab/banco-falho/certificados</code></td><td>2026-12-02T17:55:30+00:00</td></tr>
+      <tr><td>mobile</td><td>mobile_manifest</td><td><code>lab/banco-falho/mobile</code></td><td>2026-12-02T17:55:30+00:00</td></tr>
+      <tr><td>fraude_dict</td><td>dict</td><td><code>lab/banco-falho/dict</code></td><td>2026-12-02T17:55:30+00:00</td></tr>
     </tbody>
   </table>
 </main>

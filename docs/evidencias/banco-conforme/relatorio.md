@@ -1,17 +1,17 @@
 # Relatório de lacunas: Banco Lab Conforme (fictício)
 
-> Gerado pelo **Lastro 0.1.0** em 2026-11-28T15:52:18+00:00 · data de referência **2026-11-28**.
+> Gerado pelo **Lastro 0.1.0** em 2026-12-02T17:55:30+00:00 · data de referência **2027-03-31**.
 > Ferramenta técnica de apoio. Não é certificação, auditoria nem parecer jurídico (ver DISCLAIMER.md).
 
 ## Resumo
 
 | Status | Controles |
 |---|---:|
-| ✅ Conforme | 9 |
+| ✅ Conforme | 11 |
 | ❌ Não conforme | 0 |
 | ⚠️ Sem evidência | 0 |
 | ➖ Não aplicável | 0 |
-| **Total avaliado** | **9** |
+| **Total avaliado** | **11** |
 
 Violações encontradas: **0**.
 
@@ -19,6 +19,8 @@ Violações encontradas: **0**.
 |---|---|---|---:|---|
 | `ACESSO-EXT-01` MFA obrigatório em todo acesso a partir de ambiente externo | alta | Conforme | 0 | CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 9º, III; BCB 85/2021 (BCB 538/2025): art. 3º, § 9º, III |
 | `CERT-01` Certificados válidos, não revogados e com responsável | critica | Conforme | 0 | CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 12, IV; BCB 85/2021 (BCB 538/2025): art. 3º, § 12, IV |
+| `FRAUDE-DICT-01` Aviso ao usuário marcado por suspeita de fraude no DICT | alta | Conforme | 0 | BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º |
+| `INCID-PIX-01` Comunicação ao cliente de incidente com dados pessoais na infraestrutura do Pix | alta | Conforme | 0 | BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 32, VIII |
 | `INTEG-MOB-01` Integridade fim a fim da transação iniciada no app móvel | alta | Conforme | 0 | CMN 4.893/2021 (CMN 5.274/2025): art. 3º-A, I, e; BCB 85/2021 (BCB 538/2025): art. 3º-A, I, e |
 | `INTEL-01` Inteligência cibernética contratada e alertas tratados | media | Conforme | 0 | CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 2º, XIV; BCB 85/2021 (BCB 538/2025): art. 3º, § 2º, XIV |
 | `ISOL-PIX-01` Ambiente Pix isolado em VPC dedicada | critica | Conforme | 0 | CMN 4.893/2021 (CMN 5.274/2025): art. 3º-A, I, b; BCB 85/2021 (BCB 538/2025): art. 3º-A, I, b |
@@ -55,8 +57,9 @@ Estes controles do catálogo ainda não têm política automatizada. A institui�
 
 ## Fontes coletadas
 
-- `idp` via **keycloak**: `lab/banco-conforme/keycloak/realm-export.json` (coletado em 2026-11-28T15:52:17+00:00)
-- `infra` via **terraform**: `lab/banco-conforme/terraform` (coletado em 2026-11-28T15:52:17+00:00)
-- `manual` via **manual**: `lab/banco-conforme/manual.yaml` (coletado em 2026-11-28T15:52:17+00:00)
-- `certificados` via **ca-lab**: `lab/banco-conforme/certificados` (coletado em 2026-11-28T15:52:17+00:00)
-- `mobile` via **mobile_manifest**: `lab/banco-conforme/mobile` (coletado em 2026-11-28T15:52:17+00:00)
+- `idp` via **keycloak**: `lab/banco-conforme/keycloak/realm-export.json` (coletado em 2026-12-02T17:55:29+00:00)
+- `infra` via **terraform**: `lab/banco-conforme/terraform` (coletado em 2026-12-02T17:55:29+00:00)
+- `manual` via **manual**: `lab/banco-conforme/manual.yaml` (coletado em 2026-12-02T17:55:29+00:00)
+- `certificados` via **ca-lab**: `lab/banco-conforme/certificados` (coletado em 2026-12-02T17:55:29+00:00)
+- `mobile` via **mobile_manifest**: `lab/banco-conforme/mobile` (coletado em 2026-12-02T17:55:29+00:00)
+- `fraude_dict` via **dict**: `lab/banco-conforme/dict` (coletado em 2026-12-02T17:55:29+00:00)

@@ -56,6 +56,27 @@ Resultado:
 | Integridade antes da assinatura (art. 3º-A, I, e) | O backend revalida valor, chave de destino, hash do corpo assinado e trace-id antes de o HSM simulado assinar a mensagem SPI |
 | Chave da instituição x terceiros (art. 3º-A, I, f) | No mock, a chave fica dentro da classe `Hsm`, sem acesso pelo montador da mensagem. Em produção, isso é HSM ou KMS com política sem principals de terceiros (controle planejado `CHAVE-TERC-01`) |
 
+## Res. BCB 587/2026: prazos que o BCB ainda vai definir
+
+Os controles `INCID-PIX-01` e `FRAUDE-DICT-01` valem a partir de **1º/2/2027** (campo `vigente_desde`). Antes disso
+saem como `nao_aplicavel`, com o motivo "ainda não exigível". Texto conferido em 2026-12-02.
+
+| Parâmetro (`lastro.yaml`) | Controle | Situação | Valor no laboratório |
+|---|---|---|---|
+| `incid_pix_prazo_dias` | INCID-PIX-01 | **VERIFICAR:** o art. 32, VIII remete a "documento específico" do BCB, ainda não publicado | 5 |
+| `dict_aviso_prazo_dias` | FRAUDE-DICT-01 | **VERIFICAR:** o art. 78-HB não fixa prazo para o aviso | 2 |
+| `dict_revisao_prazo_dias` | FRAUDE-DICT-01 | **VERIFICAR:** o prazo de 7 dias para responder à contestação só apareceu na imprensa; não está no texto da 587 | 7 |
+
+Sem o parâmetro, o prazo correspondente **não é avaliado**. As demais regras (existência e conteúdo do aviso,
+comunicação a todos os titulares, procedimento testado) valem sempre.
+
+Decisões de interpretação:
+- A classificação de um incidente (envolve a infraestrutura do Pix e tem dados pessoais) é registrada pela
+  equipe; o Lastro não a deduz. Responsável pelo incidente e risco não entram na regra, como manda a norma.
+- Só contam marcações no DICT e incidentes com ciência a partir da vigência.
+- CPF/CNPJ e chave Pix dos exports do DICT são pseudonimizados (HMAC-SHA-256) pelo coletor; defina
+  `LASTRO_SAL_PSEUDONIMIZACAO` para hashes estáveis entre execuções.
+
 ## Fora do escopo desta entrega
 
 - **Fase 5** (mapeamento ao Prowler): opcional, não iniciada.

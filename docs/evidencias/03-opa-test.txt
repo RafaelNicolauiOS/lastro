@@ -1,160 +1,247 @@
 $ opa test policies -v
 
-policies/isolamento_pix_test.rego:65:
-data.lastro.controles.isol_pix_01_test.test_sem_recurso_pix_nao_aplicavel: PASS (3.826958ms)
-policies/isolamento_pix_test.rego:61:
-data.lastro.controles.isol_pix_01_test.test_sem_infra_e_sem_evidencia: PASS (494.042µs)
-
-policies/integridade_mobile_test.rego:25:
-data.lastro.controles.integ_mob_01_test.test_chave_exportavel_viola: PASS (4.999375ms)
-
-policies/pentest_test.rego:19:
-data.lastro.controles.pentest_01_test.test_pentest_recente_conforme: PASS (5.103583ms)
-
-policies/isolamento_pix_test.rego:25:
-data.lastro.controles.isol_pix_01_test.test_pix_em_vpc_dedicada_conforme: PASS (5.170041ms)
-policies/isolamento_pix_test.rego:33:
-data.lastro.controles.isol_pix_01_test.test_pix_em_vpc_compartilhada_viola: PASS (5.17525ms)
-policies/isolamento_pix_test.rego:52:
-data.lastro.controles.isol_pix_01_test.test_peering_da_vpc_pix_viola: PASS (5.219583ms)
-
-policies/pentest_test.rego:36:
-data.lastro.controles.pentest_01_test.test_pentest_nao_independente_viola: PASS (543.458µs)
-
-policies/isolamento_pix_test.rego:41:
-data.lastro.controles.isol_pix_01_test.test_recurso_nao_pix_dentro_da_vpc_pix_viola: PASS (5.447625ms)
-
-policies/integridade_mobile_test.rego:21:
-data.lastro.controles.integ_mob_01_test.test_app_conforme: PASS (5.537333ms)
-
-policies/pentest_test.rego:31:
-data.lastro.controles.pentest_01_test.test_pentest_exatamente_12_meses_conforme: PASS (399.542µs)
-
-policies/integridade_mobile_test.rego:35:
-data.lastro.controles.integ_mob_01_test.test_sem_assinatura_viola: PASS (800.333µs)
-policies/integridade_mobile_test.rego:57:
-data.lastro.controles.integ_mob_01_test.test_sem_app_declarado_nao_aplicavel: PASS (549.25µs)
-
-policies/pentest_test.rego:23:
-data.lastro.controles.pentest_01_test.test_pentest_com_13_meses_viola: PASS (1.568042ms)
-
-policies/integridade_mobile_test.rego:30:
-data.lastro.controles.integ_mob_01_test.test_chave_em_software_viola: PASS (1.443584ms)
-policies/integridade_mobile_test.rego:40:
-data.lastro.controles.integ_mob_01_test.test_pinning_sem_pin_reserva_viola: PASS (1.368333ms)
-
-policies/rede_test.rego:65:
-data.lastro.controles.rede_01_test.test_sem_infra_e_sem_evidencia: PASS (190µs)
-
-policies/integridade_mobile_test.rego:45:
-data.lastro.controles.integ_mob_01_test.test_sem_trace_id_e_sem_atestacao_viola: PASS (2.416083ms)
-policies/integridade_mobile_test.rego:53:
-data.lastro.controles.integ_mob_01_test.test_sem_manifesto_e_sem_evidencia: PASS (2.885333ms)
-
-policies/rede_test.rego:41:
-data.lastro.controles.rede_01_test.test_ambiente_pix_e_critico_por_definicao: PASS (2.231667ms)
-
-policies/pentest_test.rego:54:
-data.lastro.controles.pentest_01_test.test_sem_pentest_e_sem_evidencia: PASS (128.25µs)
-
-policies/rede_test.rego:57:
-data.lastro.controles.rede_01_test.test_recurso_nao_critico_publico_nao_viola: PASS (1.739459ms)
-policies/rede_test.rego:49:
-data.lastro.controles.rede_01_test.test_ingress_interno_conforme: PASS (2.01375ms)
-
-policies/pentest_test.rego:41:
-data.lastro.controles.pentest_01_test.test_pentest_sem_relatorio_viola: PASS (884.75µs)
-
-policies/rede_test.rego:22:
-data.lastro.controles.rede_01_test.test_ssh_aberto_para_internet_em_recurso_critico_viola: PASS (2.96775ms)
-policies/rede_test.rego:33:
-data.lastro.controles.rede_01_test.test_ipv6_aberto_viola: PASS (2.765542ms)
-
-policies/mfa_pix_test.rego:16:
-data.lastro.controles.mfa_pix_01_test.test_admin_pix_sem_mfa_viola: PASS (505.917µs)
-policies/mfa_pix_test.rego:48:
-data.lastro.controles.mfa_pix_01_test.test_sem_idp_e_sem_evidencia: PASS (112.959µs)
-policies/mfa_pix_test.rego:29:
-data.lastro.controles.mfa_pix_01_test.test_admin_com_webauthn_conforme: PASS (302.584µs)
-policies/mfa_pix_test.rego:34:
-data.lastro.controles.mfa_pix_01_test.test_usuario_comum_sem_mfa_nao_viola: PASS (365.334µs)
-policies/mfa_pix_test.rego:24:
-data.lastro.controles.mfa_pix_01_test.test_admin_str_com_otp_conforme: PASS (582.417µs)
-policies/mfa_pix_test.rego:42:
-data.lastro.controles.mfa_pix_01_test.test_admin_desativado_ignorado: PASS (392.25µs)
-policies/mfa_pix_test.rego:52:
-data.lastro.controles.mfa_pix_01_test.test_sem_admin_pix_str_nao_aplicavel: PASS (254.917µs)
-
-policies/pentest_test.rego:46:
-data.lastro.controles.pentest_01_test.test_vulnerabilidade_sem_plano_viola: PASS (2.068416ms)
-
-policies/certificados_test.rego:65:
-data.lastro.controles.cert_01_test.test_sem_certificados_e_sem_evidencia: PASS (100.75µs)
-policies/certificados_test.rego:29:
-data.lastro.controles.cert_01_test.test_certificado_revogado_viola: PASS (536.125µs)
-policies/certificados_test.rego:37:
-data.lastro.controles.cert_01_test.test_certificado_expirado_viola: PASS (1.048875ms)
-policies/certificados_test.rego:52:
-data.lastro.controles.cert_01_test.test_revogacao_nao_verificada_viola: PASS (1.211416ms)
-policies/certificados_test.rego:25:
-data.lastro.controles.cert_01_test.test_certificado_valido_conforme: PASS (1.427709ms)
-
-policies/inteligencia_test.rego:47:
-data.lastro.controles.intel_01_test.test_sem_evidencia: PASS (201.667µs)
-
-policies/certificados_test.rego:47:
-data.lastro.controles.cert_01_test.test_certificado_sem_dono_viola: PASS (1.635083ms)
-policies/certificados_test.rego:57:
-data.lastro.controles.cert_01_test.test_crl_desatualizada_viola: PASS (1.678834ms)
-policies/certificados_test.rego:42:
-data.lastro.controles.cert_01_test.test_certificado_ainda_nao_valido_viola: PASS (1.845708ms)
-
-policies/inteligencia_test.rego:30:
-data.lastro.controles.intel_01_test.test_escopo_sem_dark_web_viola: PASS (1.057167ms)
-policies/inteligencia_test.rego:21:
-data.lastro.controles.intel_01_test.test_inteligencia_conforme: PASS (1.946542ms)
-
-policies/acesso_externo_test.rego:17:
-data.lastro.controles.acesso_ext_01_test.test_vpn_sem_mfa_viola: PASS (682.208µs)
-policies/acesso_externo_test.rego:25:
-data.lastro.controles.acesso_ext_01_test.test_vpn_com_mfa_conforme: PASS (650.125µs)
-policies/acesso_externo_test.rego:35:
-data.lastro.controles.acesso_ext_01_test.test_cliente_externo_desativado_ignorado: PASS (1.143791ms)
-
-policies/inteligencia_test.rego:25:
-data.lastro.controles.intel_01_test.test_contrato_vencido_viola: PASS (2.905625ms)
-
 policies/acesso_externo_test.rego:41:
-data.lastro.controles.acesso_ext_01_test.test_sem_idp_e_sem_evidencia: PASS (1.015792ms)
-policies/acesso_externo_test.rego:30:
-data.lastro.controles.acesso_ext_01_test.test_cliente_interno_sem_mfa_nao_viola: PASS (1.437625ms)
+data.lastro.controles.acesso_ext_01_test.test_sem_idp_e_sem_evidencia: PASS (575.083µs)
+
+policies/mfa_pix_test.rego:52:
+data.lastro.controles.mfa_pix_01_test.test_sem_admin_pix_str_nao_aplicavel: PASS (863.125µs)
 
 policies/trilha_auditoria_test.rego:76:
-data.lastro.controles.log_01_test.test_sem_infra_e_sem_evidencia: PASS (137.125µs)
-policies/trilha_auditoria_test.rego:27:
-data.lastro.controles.log_01_test.test_tudo_conforme: PASS (1.612541ms)
+data.lastro.controles.log_01_test.test_sem_infra_e_sem_evidencia: PASS (1.9395ms)
+
+policies/pentest_test.rego:19:
+data.lastro.controles.pentest_01_test.test_pentest_recente_conforme: PASS (2.677167ms)
+
+policies/trilha_auditoria_test.rego:56:
+data.lastro.controles.log_01_test.test_log_que_nao_e_auditoria_ignorado: PASS (2.679792ms)
+
+policies/integridade_mobile_test.rego:25:
+data.lastro.controles.integ_mob_01_test.test_chave_exportavel_viola: PASS (2.503375ms)
+
+policies/pentest_test.rego:23:
+data.lastro.controles.pentest_01_test.test_pentest_com_13_meses_viola: PASS (2.337875ms)
+policies/pentest_test.rego:31:
+data.lastro.controles.pentest_01_test.test_pentest_exatamente_12_meses_conforme: PASS (2.076ms)
+policies/pentest_test.rego:36:
+data.lastro.controles.pentest_01_test.test_pentest_nao_independente_viola: PASS (1.07925ms)
+policies/pentest_test.rego:54:
+data.lastro.controles.pentest_01_test.test_sem_pentest_e_sem_evidencia: PASS (138.875µs)
+
+policies/trilha_auditoria_test.rego:37:
+data.lastro.controles.log_01_test.test_retencao_curta_viola: PASS (3.192625ms)
+
+policies/pentest_test.rego:41:
+data.lastro.controles.pentest_01_test.test_pentest_sem_relatorio_viola: PASS (449.834µs)
+
+policies/acesso_externo_test.rego:35:
+data.lastro.controles.acesso_ext_01_test.test_cliente_externo_desativado_ignorado: PASS (3.319625ms)
+
+policies/pentest_test.rego:46:
+data.lastro.controles.pentest_01_test.test_vulnerabilidade_sem_plano_viola: PASS (526.541µs)
+
+policies/integridade_mobile_test.rego:30:
+data.lastro.controles.integ_mob_01_test.test_chave_em_tee_conforme: PASS (381.459µs)
+policies/integridade_mobile_test.rego:40:
+data.lastro.controles.integ_mob_01_test.test_sem_assinatura_viola: PASS (405.916µs)
+policies/integridade_mobile_test.rego:58:
+data.lastro.controles.integ_mob_01_test.test_sem_manifesto_e_sem_evidencia: PASS (168.709µs)
+policies/integridade_mobile_test.rego:62:
+data.lastro.controles.integ_mob_01_test.test_sem_app_declarado_nao_aplicavel: PASS (149.291µs)
+
+policies/acesso_externo_test.rego:25:
+data.lastro.controles.acesso_ext_01_test.test_vpn_com_mfa_conforme: PASS (669.667µs)
+policies/acesso_externo_test.rego:30:
+data.lastro.controles.acesso_ext_01_test.test_cliente_interno_sem_mfa_nao_viola: PASS (761.25µs)
+policies/acesso_externo_test.rego:17:
+data.lastro.controles.acesso_ext_01_test.test_vpn_sem_mfa_viola: PASS (951µs)
+
+policies/integridade_mobile_test.rego:45:
+data.lastro.controles.integ_mob_01_test.test_pinning_sem_pin_reserva_viola: PASS (1.88025ms)
+
+policies/rede_test.rego:65:
+data.lastro.controles.rede_01_test.test_sem_infra_e_sem_evidencia: PASS (183.833µs)
+
+policies/integridade_mobile_test.rego:35:
+data.lastro.controles.integ_mob_01_test.test_chave_em_software_viola: PASS (2.059667ms)
+
+policies/rede_test.rego:49:
+data.lastro.controles.rede_01_test.test_ingress_interno_conforme: PASS (1.254208ms)
+policies/rede_test.rego:57:
+data.lastro.controles.rede_01_test.test_recurso_nao_critico_publico_nao_viola: PASS (1.187125ms)
+policies/rede_test.rego:41:
+data.lastro.controles.rede_01_test.test_ambiente_pix_e_critico_por_definicao: PASS (2.333875ms)
+
+policies/trilha_auditoria_test.rego:45:
+data.lastro.controles.log_01_test.test_retencao_respeita_parametro: PASS (1.595ms)
+
+policies/mfa_pix_test.rego:29:
+data.lastro.controles.mfa_pix_01_test.test_admin_com_webauthn_conforme: PASS (1.118416ms)
+policies/mfa_pix_test.rego:24:
+data.lastro.controles.mfa_pix_01_test.test_admin_str_com_otp_conforme: PASS (270.958µs)
+
+policies/integridade_mobile_test.rego:50:
+data.lastro.controles.integ_mob_01_test.test_sem_trace_id_e_sem_atestacao_viola: PASS (3.549333ms)
+
+policies/trilha_auditoria_test.rego:51:
+data.lastro.controles.log_01_test.test_log_sem_kms_viola: PASS (1.3555ms)
+
+policies/mfa_pix_test.rego:16:
+data.lastro.controles.mfa_pix_01_test.test_admin_pix_sem_mfa_viola: PASS (934.917µs)
+
+policies/rede_test.rego:33:
+data.lastro.controles.rede_01_test.test_ipv6_aberto_viola: PASS (3.276459ms)
+
+policies/trilha_auditoria_test.rego:62:
+data.lastro.controles.log_01_test.test_sem_trilha_viola: PASS (281.125µs)
+
+policies/mfa_pix_test.rego:48:
+data.lastro.controles.mfa_pix_01_test.test_sem_idp_e_sem_evidencia: PASS (114.167µs)
+
+policies/trilha_auditoria_test.rego:70:
+data.lastro.controles.log_01_test.test_trilha_desligada_ou_sem_validacao_viola: PASS (444.417µs)
+
+policies/mfa_pix_test.rego:42:
+data.lastro.controles.mfa_pix_01_test.test_admin_desativado_ignorado: PASS (387.458µs)
+
+policies/rede_test.rego:22:
+data.lastro.controles.rede_01_test.test_ssh_aberto_para_internet_em_recurso_critico_viola: PASS (3.6175ms)
+
+policies/mfa_pix_test.rego:34:
+data.lastro.controles.mfa_pix_01_test.test_usuario_comum_sem_mfa_nao_viola: PASS (373.959µs)
 
 policies/acesso_externo_test.rego:45:
-data.lastro.controles.acesso_ext_01_test.test_sem_cliente_externo_nao_aplicavel: PASS (1.119167ms)
+data.lastro.controles.acesso_ext_01_test.test_sem_cliente_externo_nao_aplicavel: PASS (179.625µs)
 
-policies/inteligencia_test.rego:38:
-data.lastro.controles.intel_01_test.test_alerta_aberto_fora_do_sla_viola: PASS (2.334542ms)
+policies/incidente_pix_test.rego:111:
+data.lastro.controles.incid_pix_01_test.test_instituicao_fora_do_pix_e_nao_aplicavel: PASS (208.417µs)
 
 policies/trilha_auditoria_test.rego:32:
-data.lastro.controles.log_01_test.test_retencao_zero_e_infinita_e_conforme: PASS (411.416µs)
-policies/trilha_auditoria_test.rego:62:
-data.lastro.controles.log_01_test.test_sem_trilha_viola: PASS (272.666µs)
-policies/trilha_auditoria_test.rego:56:
-data.lastro.controles.log_01_test.test_log_que_nao_e_auditoria_ignorado: PASS (500.208µs)
-policies/trilha_auditoria_test.rego:45:
-data.lastro.controles.log_01_test.test_retencao_respeita_parametro: PASS (599.625µs)
-policies/trilha_auditoria_test.rego:70:
-data.lastro.controles.log_01_test.test_trilha_desligada_ou_sem_validacao_viola: PASS (446.708µs)
-policies/trilha_auditoria_test.rego:51:
-data.lastro.controles.log_01_test.test_log_sem_kms_viola: PASS (730.958µs)
-policies/trilha_auditoria_test.rego:37:
-data.lastro.controles.log_01_test.test_retencao_curta_viola: PASS (878.291µs)
+data.lastro.controles.log_01_test.test_retencao_zero_e_infinita_e_conforme: PASS (351.125µs)
+
+policies/lib/lib_test.rego:13:
+data.lastro.lib_test.test_controle_vigente_no_primeiro_dia: PASS (156.375µs)
+policies/lib/lib_test.rego:9:
+data.lastro.lib_test.test_controle_ainda_nao_vigente: PASS (191.167µs)
+policies/lib/lib_test.rego:27:
+data.lastro.lib_test.test_motivo_de_nao_vigencia: PASS (102.708µs)
+
+policies/trilha_auditoria_test.rego:27:
+data.lastro.controles.log_01_test.test_tudo_conforme: PASS (503.333µs)
+
+policies/lib/lib_test.rego:21:
+data.lastro.lib_test.test_evento_antes_da_vigencia_nao_conta: PASS (235.542µs)
+policies/lib/lib_test.rego:17:
+data.lastro.lib_test.test_controle_sem_vigencia_sempre_vigente: PASS (755.167µs)
+
+policies/fraude_dict_test.rego:29:
+data.lastro.controles.fraude_dict_01_test.test_marcacao_com_aviso_completo_conforme: PASS (1.741417ms)
+policies/fraude_dict_test.rego:42:
+data.lastro.controles.fraude_dict_01_test.test_aviso_sem_canal_de_revisao_viola: PASS (1.948833ms)
+policies/fraude_dict_test.rego:34:
+data.lastro.controles.fraude_dict_01_test.test_marcacao_sem_aviso_viola: PASS (2.06075ms)
+policies/fraude_dict_test.rego:67:
+data.lastro.controles.fraude_dict_01_test.test_sem_parametro_de_prazo_nao_avalia_atraso: PASS (2.251667ms)
+policies/fraude_dict_test.rego:51:
+data.lastro.controles.fraude_dict_01_test.test_aviso_sem_data_e_sem_revisao_gera_uma_violacao_com_os_dois_itens: PASS (3.169458ms)
+policies/fraude_dict_test.rego:108:
+data.lastro.controles.fraude_dict_01_test.test_instituicao_fora_do_pix_e_nao_aplicavel: PASS (597.458µs)
+policies/fraude_dict_test.rego:61:
+data.lastro.controles.fraude_dict_01_test.test_aviso_atrasado_viola: PASS (3.152708ms)
+policies/fraude_dict_test.rego:97:
+data.lastro.controles.fraude_dict_01_test.test_marcacao_anterior_a_vigencia_nao_conta: PASS (1.191ms)
+policies/fraude_dict_test.rego:113:
+data.lastro.controles.fraude_dict_01_test.test_sem_export_do_dict_e_sem_evidencia: PASS (436.709µs)
+policies/fraude_dict_test.rego:102:
+data.lastro.controles.fraude_dict_01_test.test_antes_da_vigencia_e_nao_aplicavel: PASS (1.28525ms)
+policies/fraude_dict_test.rego:91:
+data.lastro.controles.fraude_dict_01_test.test_pedido_recente_ainda_no_prazo_conforme: PASS (2.280584ms)
+
+policies/incidente_pix_test.rego:53:
+data.lastro.controles.incid_pix_01_test.test_incidente_fora_do_pix_nao_exige_comunicacao: PASS (428.041µs)
+policies/incidente_pix_test.rego:39:
+data.lastro.controles.incid_pix_01_test.test_incidente_comunicado_a_todos_conforme: PASS (919.25µs)
+policies/incidente_pix_test.rego:58:
+data.lastro.controles.incid_pix_01_test.test_incidente_sem_dados_pessoais_nao_exige_comunicacao: PASS (531.5µs)
+
+policies/fraude_dict_test.rego:117:
+data.lastro.controles.fraude_dict_01_test.test_export_sem_marcacoes_e_conforme: PASS (1.092959ms)
+
+policies/incidente_pix_test.rego:44:
+data.lastro.controles.incid_pix_01_test.test_incidente_de_terceiro_e_baixo_risco_sem_comunicacao_viola: PASS (821.958µs)
+policies/incidente_pix_test.rego:93:
+data.lastro.controles.incid_pix_01_test.test_procedimento_nunca_testado_viola: PASS (301.333µs)
+policies/incidente_pix_test.rego:63:
+data.lastro.controles.incid_pix_01_test.test_comunicacao_parcial_viola: PASS (830.083µs)
+
+policies/fraude_dict_test.rego:85:
+data.lastro.controles.fraude_dict_01_test.test_pedido_respondido_tarde_viola: PASS (4.581084ms)
+
+policies/isolamento_pix_test.rego:25:
+data.lastro.controles.isol_pix_01_test.test_pix_em_vpc_dedicada_conforme: PASS (1.146959ms)
+
+policies/incidente_pix_test.rego:77:
+data.lastro.controles.incid_pix_01_test.test_incidente_anterior_a_vigencia_nao_conta: PASS (1.371458ms)
+policies/incidente_pix_test.rego:82:
+data.lastro.controles.incid_pix_01_test.test_procedimento_sem_teste_ha_mais_de_12_meses_viola: PASS (1.520959ms)
+
+policies/isolamento_pix_test.rego:61:
+data.lastro.controles.isol_pix_01_test.test_sem_infra_e_sem_evidencia: PASS (303.5µs)
+
+policies/incidente_pix_test.rego:71:
+data.lastro.controles.incid_pix_01_test.test_comunicacao_fora_do_prazo_configurado_viola: PASS (2.338167ms)
+
+policies/isolamento_pix_test.rego:41:
+data.lastro.controles.isol_pix_01_test.test_recurso_nao_pix_dentro_da_vpc_pix_viola: PASS (2.83175ms)
+policies/isolamento_pix_test.rego:52:
+data.lastro.controles.isol_pix_01_test.test_peering_da_vpc_pix_viola: PASS (2.556708ms)
+policies/isolamento_pix_test.rego:33:
+data.lastro.controles.isol_pix_01_test.test_pix_em_vpc_compartilhada_viola: PASS (3.315417ms)
+
+policies/fraude_dict_test.rego:76:
+data.lastro.controles.fraude_dict_01_test.test_pedido_de_revisao_sem_resposta_alem_do_prazo_viola: PASS (7.851833ms)
+
+policies/inteligencia_test.rego:21:
+data.lastro.controles.intel_01_test.test_inteligencia_conforme: PASS (2.39425ms)
+policies/inteligencia_test.rego:30:
+data.lastro.controles.intel_01_test.test_escopo_sem_dark_web_viola: PASS (2.150333ms)
+
+policies/incidente_pix_test.rego:101:
+data.lastro.controles.incid_pix_01_test.test_sem_procedimento_e_sem_evidencia: PASS (293.333µs)
+
+policies/isolamento_pix_test.rego:65:
+data.lastro.controles.isol_pix_01_test.test_sem_recurso_pix_nao_aplicavel: PASS (301.25µs)
+
+policies/integridade_mobile_test.rego:21:
+data.lastro.controles.integ_mob_01_test.test_app_conforme: PASS (296.625µs)
+
+policies/inteligencia_test.rego:25:
+data.lastro.controles.intel_01_test.test_contrato_vencido_viola: PASS (2.669792ms)
+policies/inteligencia_test.rego:38:
+data.lastro.controles.intel_01_test.test_alerta_aberto_fora_do_sla_viola: PASS (1.651834ms)
+
+policies/incidente_pix_test.rego:105:
+data.lastro.controles.incid_pix_01_test.test_antes_da_vigencia_e_nao_aplicavel: PASS (595.334µs)
+
+policies/inteligencia_test.rego:47:
+data.lastro.controles.intel_01_test.test_sem_evidencia: PASS (120.917µs)
+
+policies/certificados_test.rego:65:
+data.lastro.controles.cert_01_test.test_sem_certificados_e_sem_evidencia: PASS (116.5µs)
+policies/certificados_test.rego:29:
+data.lastro.controles.cert_01_test.test_certificado_revogado_viola: PASS (533.833µs)
+policies/certificados_test.rego:37:
+data.lastro.controles.cert_01_test.test_certificado_expirado_viola: PASS (490.584µs)
+policies/certificados_test.rego:25:
+data.lastro.controles.cert_01_test.test_certificado_valido_conforme: PASS (760.75µs)
+policies/certificados_test.rego:42:
+data.lastro.controles.cert_01_test.test_certificado_ainda_nao_valido_viola: PASS (532.083µs)
+policies/certificados_test.rego:47:
+data.lastro.controles.cert_01_test.test_certificado_sem_dono_viola: PASS (506.708µs)
+policies/certificados_test.rego:57:
+data.lastro.controles.cert_01_test.test_crl_desatualizada_viola: PASS (499.834µs)
+policies/certificados_test.rego:52:
+data.lastro.controles.cert_01_test.test_revogacao_nao_verificada_viola: PASS (998.791µs)
 --------------------------------------------------------------------------------
-PASS: 62/62
+PASS: 94/94
 
 [código de saída: 0]

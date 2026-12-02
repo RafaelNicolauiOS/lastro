@@ -2,6 +2,17 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento semântico.
 
+## [0.3.0] - 2026-12-02
+
+### Adicionado
+- Controles `INCID-PIX-01` (comunicação de incidente com dados na infraestrutura do Pix, art. 32, VIII) e `FRAUDE-DICT-01` (aviso ao usuário marcado por fraude no DICT e tratamento da revisão, arts. 78-HB e 78-HC), da Res. BCB 587/2026.
+- Campo `vigente_desde` no catálogo: antes da data, o controle sai como `nao_aplicavel` com o motivo.
+- Coletor `lastro collect dict` para os exports do DICT, com pseudonimização de CPF/CNPJ e chave Pix.
+- Laboratório com data de referência 31/3/2027, 4 novos erros plantados (gabarito com 20) e 2 novas mutações.
+
+### Corrigido
+- `scripts/gerar_evidencias.sh` não apaga mais as evidências da Parte C nem os alertas do Code Scanning.
+
 ## [0.2.0] - 2026-11-28
 
 ### Adicionado

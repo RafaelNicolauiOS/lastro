@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: FRAUDE-DICT-01
+titulo: Aviso ao usuário marcado por suspeita de fraude no DICT
+descricao: >-
+  Quem cria uma marcação de fundada suspeita de fraude no DICT deve avisar o usuário, informando no mínimo a
+  data da marcação, a possibilidade de revisão e o canal para pedir a revisão, e deve tratar os pedidos de
+  cancelamento da marcação. Só contam as marcações criadas a partir da vigência.
+tema: pix-str
+normas:
+- norma: BCB 587/2026
+  altera: BCB 1/2020 (Regulamento Pix)
+  artigo: Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º
+  verificado_em: '2026-12-02'
+versao_norma: '2026-09-18'
+vigente_desde: '2027-02-01'
+tipo: automatico
+situacao: implementado
+severidade: alta
+fontes:
+- dict
+politica: policies/fraude_dict.rego
+evidencia: >-
+  Exports do sistema que integra com o DICT: marcações criadas pela instituição, avisos enviados e pedidos de
+  revisão (CSV), com CPF/CNPJ e chave Pix pseudonimizados pelo coletor
+mutacao: lab/mutations/remove_aviso_marcacao.sh
+referencias:
+- 'Prazos de aviso e de resposta à revisão ainda não definidos pelo BCB: parâmetros dict_aviso_prazo_dias e dict_revisao_prazo_dias (ver docs/pendencias.md)'

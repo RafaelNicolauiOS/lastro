@@ -11,7 +11,7 @@ from typing import Any
 from lastro import __version__
 
 FORMAT_VERSION = "1"
-TIPOS = ("idp", "infra", "manual", "certificados", "mobile")
+TIPOS = ("idp", "infra", "manual", "certificados", "mobile", "fraude_dict")
 
 Json = dict[str, Any]
 

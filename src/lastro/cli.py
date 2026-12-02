@@ -13,7 +13,7 @@ import yaml
 
 from lastro import __version__, lab
 from lastro.catalog import filter_catalog, load_catalog, validate_catalog
-from lastro.collectors import certs, keycloak, manual, mobile_manifest, terraform
+from lastro.collectors import certs, dict_fraude, keycloak, manual, mobile_manifest, terraform
 from lastro.engine import STATUS_FALHA, EngineError
 from lastro.normalize import InputError, load_input_dir, write_json
 from lastro.paths import RootNotFoundError, find_root, relative_to_cwd
@@ -181,6 +181,20 @@ def collect_mobile(path: Annotated[Path, typer.Argument(help="Manifesto .json ou
     doc = mobile_manifest.collect(path, relative_to_cwd(path), schema)
     write_json(doc, output)
     typer.echo(f"{len(doc['dados']['apps'])} app(s) -> {output}")
+
+
+@collect_app.command("dict")
+def collect_dict(
+    path: Annotated[Path, typer.Argument(help="Diretório com marcacoes.csv, avisos.csv e pedidos_revisao.csv")],
+    output: Out,
+) -> None:
+    """Lê as marcações de fraude no DICT, com CPF/CNPJ e chave Pix pseudonimizados.
+
+    Defina LASTRO_SAL_PSEUDONIMIZACAO para hashes estáveis entre execuções.
+    """
+    doc = dict_fraude.collect(path, relative_to_cwd(path))
+    write_json(doc, output)
+    typer.echo(f"{len(doc['dados']['marcacoes'])} marcações ({doc['dados']['pseudonimizacao']}) -> {output}")
 
 
 # ------------------------------------------------------------------- scan / run

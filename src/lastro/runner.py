@@ -12,12 +12,12 @@ import yaml
 
 from lastro import __version__
 from lastro.catalog import Control, load_catalog
-from lastro.collectors import certs, keycloak, manual, mobile_manifest, terraform
+from lastro.collectors import certs, dict_fraude, keycloak, manual, mobile_manifest, terraform
 from lastro.engine import evaluate, summarize
 from lastro.normalize import Json, build_input
 from lastro.paths import relative_to_cwd
 
-COLETORES = ("keycloak", "terraform", "manual", "certificados", "mobile_manifest")
+COLETORES = ("keycloak", "terraform", "manual", "certificados", "mobile_manifest", "dict")
 
 
 class ConfigError(ValueError):
@@ -72,6 +72,9 @@ def collect_source(root: Path, base: Path, fonte: Json) -> Json:
     if coletor == "mobile_manifest":
         p = base / fonte["caminho"]
         return mobile_manifest.collect(p, relative_to_cwd(p), root / "schema" / "mobile-manifest.schema.json")
+    if coletor == "dict":
+        p = base / fonte["diretorio"]
+        return dict_fraude.collect(p, relative_to_cwd(p))
     raise ConfigError(f"coletor desconhecido: {coletor}")
 
 

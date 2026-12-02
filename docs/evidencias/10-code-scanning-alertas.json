@@ -1,8 +1,8 @@
 {
   "fonte": "GET /repos/RafaelNicolauiOS/lastro/code-scanning/alerts?state=open",
   "repositorio": "RafaelNicolauiOS/lastro",
-  "total_alertas": 16,
-  "esperado": "16 alertas = 16 erros plantados em lab/banco-falho/ERROS_ESPERADOS.md",
+  "total_alertas": 20,
+  "esperado": "20 alertas = 20 erros plantados em lab/banco-falho/ERROS_ESPERADOS.md",
   "alertas": [
     {
       "numero": 1,
@@ -16,15 +16,15 @@
       "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/1"
     },
     {
-      "numero": 2,
+      "numero": 17,
       "regra": "CERT-01",
       "severidade": "critical",
       "ferramenta": "Lastro",
       "categoria": "lastro/Banco Lab Falho (fictício)",
       "arquivo": "lab/banco-falho/certificados/em_uso/api-interna.pem",
       "linha": 1,
-      "mensagem": "[CERT-01] Certificado CN=api.interna.banco-lab.example,O=Banco Lab (FICTICIO),C=BR expirou em 2026-11-25T00:00:00Z",
-      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/2"
+      "mensagem": "[CERT-01] Certificado CN=api.interna.banco-lab.example,O=Banco Lab (FICTICIO),C=BR expirou em 2027-03-28T00:00:00Z",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/17"
     },
     {
       "numero": 3,
@@ -38,7 +38,7 @@
       "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/3"
     },
     {
-      "numero": 4,
+      "numero": 18,
       "regra": "CERT-01",
       "severidade": "critical",
       "ferramenta": "Lastro",
@@ -46,7 +46,51 @@
       "arquivo": "lab/banco-falho/certificados/em_uso/spi-assinatura.pem",
       "linha": 1,
       "mensagem": "[CERT-01] Certificado CN=spi.banco-lab.example,O=Banco Lab (FICTICIO),C=BR (serial b4b5501dc1dd4fbb) está revogado e continua em uso",
-      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/4"
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/18"
+    },
+    {
+      "numero": 23,
+      "regra": "FRAUDE-DICT-01",
+      "severidade": "high",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/dict/marcacoes.csv",
+      "linha": 3,
+      "mensagem": "[FRAUDE-DICT-01] Pedido de revisão da marcação M-2027-0001 recebido em 2027-02-15 segue sem resposta: 44 dias (prazo configurado: 7)",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/23"
+    },
+    {
+      "numero": 21,
+      "regra": "FRAUDE-DICT-01",
+      "severidade": "high",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/dict/marcacoes.csv",
+      "linha": 4,
+      "mensagem": "[FRAUDE-DICT-01] Marcação M-2027-0002 de 2027-03-01 sem aviso ao usuário (art. 78-HB, parágrafo único)",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/21"
+    },
+    {
+      "numero": 22,
+      "regra": "FRAUDE-DICT-01",
+      "severidade": "high",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/dict/marcacoes.csv",
+      "linha": 5,
+      "mensagem": "[FRAUDE-DICT-01] Aviso da marcação M-2027-0003 não informa: canal de revisão",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/22"
+    },
+    {
+      "numero": 24,
+      "regra": "INCID-PIX-01",
+      "severidade": "high",
+      "ferramenta": "Lastro",
+      "categoria": "lastro/Banco Lab Falho (fictício)",
+      "arquivo": "lab/banco-falho/manual.yaml",
+      "linha": 39,
+      "mensagem": "[INCID-PIX-01] Incidente INC-2027-002 com dados pessoais no Pix sem comunicação aos titulares (exigida mesmo se de terceiro ou sem risco relevante)",
+      "url": "https://github.com/RafaelNicolauiOS/lastro/security/code-scanning/24"
     },
     {
       "numero": 5,

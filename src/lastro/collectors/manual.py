@@ -17,6 +17,7 @@ BLOCOS_CONHECIDOS = {
     "continuidade",
     "varreduras",
     "instituicao",
+    "procedimento_incidente_pix",
 }
 
 
@@ -44,4 +45,9 @@ def collect(text: str, origem: str) -> Json:
     for key, block in dados.items():
         if isinstance(block, dict):
             block["local"] = local(origem, find_line(text, rf"^{re.escape(key)}\s*:"))
+        elif isinstance(block, list):
+            # Itens com id (ex.: incidentes) ganham a própria linha, para o SARIF apontar o item certo.
+            for item in block:
+                if isinstance(item, dict) and item.get("id"):
+                    item["local"] = local(origem, find_line(text, rf"^\s*-?\s*id:\s*{re.escape(str(item['id']))}\s*$"))
     return envelope("manual", "manual", origem, dados)

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../schema/control.schema.json
+id: INCID-PIX-01
+titulo: Comunicação ao cliente de incidente com dados pessoais na infraestrutura do Pix
+descricao: >-
+  Todo participante do Pix deve comunicar aos titulares pessoa física de suas contas a ocorrência de incidente
+  de segurança com dados pessoais em banco de dados ligado a componente ou à infraestrutura do Pix, mesmo que
+  não seja o responsável pelo incidente e ainda que o incidente não possa causar risco ou dano relevante.
+  O controle verifica o procedimento (testado nos últimos 12 meses) e cada incidente registrado.
+tema: pix-str
+normas:
+- norma: BCB 587/2026
+  altera: BCB 1/2020 (Regulamento Pix)
+  artigo: Regulamento do Pix, art. 32, VIII
+  verificado_em: '2026-12-02'
+versao_norma: '2026-09-18'
+vigente_desde: '2027-02-01'
+tipo: hibrido
+situacao: implementado
+severidade: alta
+fontes:
+- manual
+politica: policies/incidente_pix.rego
+evidencia: >-
+  Procedimento de comunicação de incidentes do Pix (documento, aprovação, último teste) e registro de
+  incidentes com classificação (envolve infraestrutura do Pix, dados pessoais) e dados da comunicação
+evidencia_modelo: >-
+  Bloco 'procedimento_incidente_pix' (documento, aprovado_em, ultimo_teste, modelo_aviso) e itens de
+  'incidentes' com data_ciencia, envolve_infra_pix, dados_pessoais, titulares_afetados e
+  comunicacao{enviada_em, canal, titulares_notificados}
+validade_meses: 12
+mutacao: lab/mutations/incidente_pix_sem_comunicacao.sh
+referencias:
+- 'Prazo de comunicação a ser definido pelo BCB em documento específico: parâmetro incid_pix_prazo_dias (ver docs/pendencias.md)'

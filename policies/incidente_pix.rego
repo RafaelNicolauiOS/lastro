@@ -57,7 +57,7 @@ violacoes contains v if {
 	v := lib.violacao(
 		sprintf("incidente:%s", [i.id]),
 		sprintf(
-			"Incidente %s com dados pessoais na infraestrutura do Pix não foi comunicado aos titulares (exigido mesmo se o incidente for de terceiro ou sem risco relevante)",
+			"Incidente %s com dados pessoais no Pix sem comunicação aos titulares (exigida mesmo se de terceiro ou sem risco relevante)",
 			[i.id],
 		),
 		i,
@@ -78,9 +78,10 @@ violacoes contains v if {
 }
 
 # Prazo ainda não definido pelo BCB ("documento específico"): só avaliado se configurado.
+prazo := input.meta.parametros.incid_pix_prazo_dias
+
 violacoes contains v if {
 	some i in relevantes
-	prazo := input.meta.parametros.incid_pix_prazo_dias
 	dias := lib.dias_entre(lib.dia_ns(i.data_ciencia), lib.dia_ns(i.comunicacao.enviada_em))
 	dias > prazo
 	v := lib.violacao(

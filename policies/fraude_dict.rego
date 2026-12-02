@@ -103,4 +103,4 @@ dias_pedido(inicio, fim) := lib.dias_entre(lib.dia_ns(inicio), lib.dia_ns(fim)) 
 
 estado(null) := "segue sem resposta"
 
-estado(fim) := sprintf("foi respondido em %s", [fim]) if fim != null
+estado(fim) := $"foi respondido em {fim}" if fim != null

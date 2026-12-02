@@ -507,7 +507,7 @@
           "ruleIndex": 3,
           "level": "error",
           "message": {
-            "text": "[INCID-PIX-01] Incidente INC-2027-002 com dados pessoais na infraestrutura do Pix não foi comunicado aos titulares (exigido mesmo se o incidente for de terceiro ou sem risco relevante)"
+            "text": "[INCID-PIX-01] Incidente INC-2027-002 com dados pessoais no Pix sem comunicação aos titulares (exigida mesmo se de terceiro ou sem risco relevante)"
           },
           "locations": [
             {

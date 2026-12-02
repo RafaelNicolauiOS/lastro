@@ -2,7 +2,7 @@
 
 **Banco Lab S.A. (fictício)** · data-base 2027-03-31
 
-> ⚠️ **Rascunho gerado automaticamente pelo Lastro 0.1.0 em 2026-12-02T17:55:30+00:00.**
+> ⚠️ **Rascunho gerado automaticamente pelo Lastro 0.1.0 em 2026-12-02T18:21:05+00:00.**
 > Ele organiza as evidências coletadas nas seções exigidas pelo art. 8º, § 1º, incisos III, IV e V,
 > da Resolução CMN 4.893/2021 e da Resolução BCB 85/2021 (redação das CMN 5.274/2025 e BCB 538/2025).
 > **Não substitui** a análise, a redação e a aprovação da instituição. Trechos `[PREENCHER]` exigem revisão humana.
@@ -52,7 +52,7 @@
 | `FRAUDE-DICT-01` | BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º | Marcação M-2027-0002 de 2027-03-01 sem aviso ao usuário (art. 78-HB, parágrafo único) | [PREENCHER: responsável e prazo] |
 | `FRAUDE-DICT-01` | BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º | Aviso da marcação M-2027-0003 não informa: canal de revisão | [PREENCHER: responsável e prazo] |
 | `FRAUDE-DICT-01` | BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 78-HB, parágrafo único, e art. 78-HC, § 1º | Pedido de revisão da marcação M-2027-0001 recebido em 2027-02-15 segue sem resposta: 44 dias (prazo configurado: 7) | [PREENCHER: responsável e prazo] |
-| `INCID-PIX-01` | BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 32, VIII | Incidente INC-2027-002 com dados pessoais na infraestrutura do Pix não foi comunicado aos titulares (exigido mesmo se o incidente for de terceiro ou sem risco relevante) | [PREENCHER: responsável e prazo] |
+| `INCID-PIX-01` | BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 32, VIII | Incidente INC-2027-002 com dados pessoais no Pix sem comunicação aos titulares (exigida mesmo se de terceiro ou sem risco relevante) | [PREENCHER: responsável e prazo] |
 | `INTEG-MOB-01` | CMN 4.893/2021 (CMN 5.274/2025): art. 3º-A, I, e; BCB 85/2021 (BCB 538/2025): art. 3º-A, I, e | App banco-lab-android sem certificate pinning com pin reserva (mínimo 2 pins) | [PREENCHER: responsável e prazo] |
 | `INTEL-01` | CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 2º, XIV; BCB 85/2021 (BCB 538/2025): art. 3º, § 2º, XIV | Alerta A-2026-014 recebido em 2026-09-10 segue 'aberto' além do prazo de 30 dias | [PREENCHER: responsável e prazo] |
 | `INTEL-01` | CMN 4.893/2021 (CMN 5.274/2025): art. 3º, § 2º, XIV; BCB 85/2021 (BCB 538/2025): art. 3º, § 2º, XIV | Monitoramento não cobre: grupos_privados | [PREENCHER: responsável e prazo] |

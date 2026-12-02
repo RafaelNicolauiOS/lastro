@@ -1,6 +1,6 @@
 # Relatório de lacunas: Banco Lab Falho (fictício)
 
-> Gerado pelo **Lastro 0.1.0** em 2026-12-02T17:55:30+00:00 · data de referência **2027-03-31**.
+> Gerado pelo **Lastro 0.1.0** em 2026-12-02T18:21:05+00:00 · data de referência **2027-03-31**.
 > Ferramenta técnica de apoio. Não é certificação, auditoria nem parecer jurídico (ver DISCLAIMER.md).
 
 ## Resumo
@@ -62,7 +62,7 @@ Violações encontradas: **20**.
 - **Base normativa:** BCB 1/2020 (Regulamento Pix) (BCB 587/2026): Regulamento do Pix, art. 32, VIII
 - **Evidência usada:** manual:lab/banco-falho/manual.yaml
 
-1. `incidente:INC-2027-002`: Incidente INC-2027-002 com dados pessoais na infraestrutura do Pix não foi comunicado aos titulares (exigido mesmo se o incidente for de terceiro ou sem risco relevante) (lab/banco-falho/manual.yaml:39)
+1. `incidente:INC-2027-002`: Incidente INC-2027-002 com dados pessoais no Pix sem comunicação aos titulares (exigida mesmo se de terceiro ou sem risco relevante) (lab/banco-falho/manual.yaml:39)
 ### INTEG-MOB-01: Integridade fim a fim da transação iniciada no app móvel
 
 - **Status:** Não conforme · **Severidade:** alta
@@ -142,9 +142,9 @@ Estes controles do catálogo ainda não têm política automatizada. A institui�
 
 ## Fontes coletadas
 
-- `idp` via **keycloak**: `lab/banco-falho/keycloak/realm-export.json` (coletado em 2026-12-02T17:55:30+00:00)
-- `infra` via **terraform**: `lab/banco-falho/terraform` (coletado em 2026-12-02T17:55:30+00:00)
-- `manual` via **manual**: `lab/banco-falho/manual.yaml` (coletado em 2026-12-02T17:55:30+00:00)
-- `certificados` via **ca-lab**: `lab/banco-falho/certificados` (coletado em 2026-12-02T17:55:30+00:00)
-- `mobile` via **mobile_manifest**: `lab/banco-falho/mobile` (coletado em 2026-12-02T17:55:30+00:00)
-- `fraude_dict` via **dict**: `lab/banco-falho/dict` (coletado em 2026-12-02T17:55:30+00:00)
+- `idp` via **keycloak**: `lab/banco-falho/keycloak/realm-export.json` (coletado em 2026-12-02T18:21:04+00:00)
+- `infra` via **terraform**: `lab/banco-falho/terraform` (coletado em 2026-12-02T18:21:05+00:00)
+- `manual` via **manual**: `lab/banco-falho/manual.yaml` (coletado em 2026-12-02T18:21:05+00:00)
+- `certificados` via **ca-lab**: `lab/banco-falho/certificados` (coletado em 2026-12-02T18:21:05+00:00)
+- `mobile` via **mobile_manifest**: `lab/banco-falho/mobile` (coletado em 2026-12-02T18:21:05+00:00)
+- `fraude_dict` via **dict**: `lab/banco-falho/dict` (coletado em 2026-12-02T18:21:05+00:00)

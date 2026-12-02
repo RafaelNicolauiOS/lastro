@@ -1,6 +1,6 @@
 # Relatório de lacunas: Banco Lab Conforme (fictício)
 
-> Gerado pelo **Lastro 0.1.0** em 2026-12-02T17:55:30+00:00 · data de referência **2027-03-31**.
+> Gerado pelo **Lastro 0.1.0** em 2026-12-02T18:21:04+00:00 · data de referência **2027-03-31**.
 > Ferramenta técnica de apoio. Não é certificação, auditoria nem parecer jurídico (ver DISCLAIMER.md).
 
 ## Resumo
@@ -57,9 +57,9 @@ Estes controles do catálogo ainda não têm política automatizada. A institui�
 
 ## Fontes coletadas
 
-- `idp` via **keycloak**: `lab/banco-conforme/keycloak/realm-export.json` (coletado em 2026-12-02T17:55:29+00:00)
-- `infra` via **terraform**: `lab/banco-conforme/terraform` (coletado em 2026-12-02T17:55:29+00:00)
-- `manual` via **manual**: `lab/banco-conforme/manual.yaml` (coletado em 2026-12-02T17:55:29+00:00)
-- `certificados` via **ca-lab**: `lab/banco-conforme/certificados` (coletado em 2026-12-02T17:55:29+00:00)
-- `mobile` via **mobile_manifest**: `lab/banco-conforme/mobile` (coletado em 2026-12-02T17:55:29+00:00)
-- `fraude_dict` via **dict**: `lab/banco-conforme/dict` (coletado em 2026-12-02T17:55:29+00:00)
+- `idp` via **keycloak**: `lab/banco-conforme/keycloak/realm-export.json` (coletado em 2026-12-02T18:21:04+00:00)
+- `infra` via **terraform**: `lab/banco-conforme/terraform` (coletado em 2026-12-02T18:21:04+00:00)
+- `manual` via **manual**: `lab/banco-conforme/manual.yaml` (coletado em 2026-12-02T18:21:04+00:00)
+- `certificados` via **ca-lab**: `lab/banco-conforme/certificados` (coletado em 2026-12-02T18:21:04+00:00)
+- `mobile` via **mobile_manifest**: `lab/banco-conforme/mobile` (coletado em 2026-12-02T18:21:04+00:00)
+- `fraude_dict` via **dict**: `lab/banco-conforme/dict` (coletado em 2026-12-02T18:21:04+00:00)

@@ -78,8 +78,15 @@ def _evidencia_usada(control: Control, input_doc: Json) -> list[str]:
     return sorted(f"{f['fonte']}:{f['origem']}" for f in input_doc.get("fontes", []) if f["tipo"] in tipos)
 
 
+def with_vigencias(input_doc: Json, catalog: list[Control]) -> Json:
+    """Copia do documento com input.meta.vigencias = {pacote: vigente_desde} dos controles."""
+    vig = {package_name(c["id"]): str(c["vigente_desde"]) for c in catalog if c.get("vigente_desde")}
+    return {**input_doc, "meta": {**input_doc.get("meta", {}), "vigencias": vig}}
+
+
 def evaluate(root: Path, catalog: list[Control], input_doc: Json) -> list[Json]:
     """Resultado por controle implementado, no formato da seção 10 do briefing."""
+    input_doc = with_vigencias(input_doc, catalog)
     pkgs = run_opa(root / "policies", input_doc)
     results = []
     for control in catalog:
@@ -103,6 +110,8 @@ def evaluate(root: Path, catalog: list[Control], input_doc: Json) -> list[Json]:
                 "evidencia_usada": _evidencia_usada(control, input_doc),
                 "evidencia_esperada": control["evidencia"],
                 "arquivo_controle": control.get("_arquivo"),
+                "vigente_desde": control.get("vigente_desde"),
+                "motivo": pkg.get("motivo"),
             }
         )
     return results

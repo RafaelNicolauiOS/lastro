@@ -23,6 +23,7 @@ FONTE_PARA_TIPO = {
     "ca-lab": "certificados",
     "inventario": "certificados",
     "mobile_manifest": "mobile",
+    "dict": "fraude_dict",
 }
 
 
@@ -102,6 +103,8 @@ def _check_artifacts(root: Path, rel: str, data: Control) -> list[CatalogError]:
             pkg = f"package lastro.controles.{package_name(data['id'])}"
             if pkg not in pol.read_text():
                 errors.append(CatalogError(rel, f"{politica} deve declarar '{pkg}'"))
+            if data.get("vigente_desde") and "lib.nao_vigente(" not in pol.read_text():
+                errors.append(CatalogError(rel, f"vigente_desde exige lib.nao_vigente(...) em {politica}"))
         if not test.is_file():
             errors.append(CatalogError(rel, f"teste {test.relative_to(root)} não existe"))
     mutacao = data.get("mutacao")

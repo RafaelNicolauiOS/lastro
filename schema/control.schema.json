@@ -25,8 +25,8 @@
         "additionalProperties": false,
         "required": ["norma", "altera", "artigo"],
         "properties": {
-          "norma": { "type": "string", "enum": ["CMN 5.274/2025", "BCB 538/2025"] },
-          "altera": { "type": "string", "enum": ["CMN 4.893/2021", "BCB 85/2021"] },
+          "norma": { "type": "string", "enum": ["CMN 5.274/2025", "BCB 538/2025", "BCB 587/2026"] },
+          "altera": { "type": "string", "enum": ["CMN 4.893/2021", "BCB 85/2021", "BCB 1/2020 (Regulamento Pix)"] },
           "artigo": { "type": "string", "minLength": 3 },
           "verificado_em": {
             "type": "string",
@@ -35,6 +35,11 @@
           }
         }
       }
+    },
+    "vigente_desde": {
+      "type": "string",
+      "format": "date",
+      "description": "Data a partir da qual a exigência vale; antes dela o controle sai como nao_aplicavel"
     },
     "versao_norma": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
     "tipo": { "type": "string", "enum": ["automatico", "manual", "hibrido", "relatorio", "acompanhamento"] },

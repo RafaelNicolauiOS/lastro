@@ -27,8 +27,11 @@ def test_mvp_implementado_com_politica_teste_e_mutacao(root: Path) -> None:
 def test_todo_controle_cita_as_duas_normas_menos_art_24(root: Path) -> None:
     for c in load_catalog(root):
         normas = {n["norma"] for n in c["normas"]}
-        esperado = {"CMN 5.274/2025"} if c["id"] == "REG-FUTURA-01" else {"CMN 5.274/2025", "BCB 538/2025"}
-        assert normas == esperado, c["id"]
+        if normas == {"BCB 587/2026"}:  # regras do Pix: regulamento anexo à Res. BCB 1/2020
+            assert c.get("vigente_desde") == "2027-02-01", c["id"]
+        else:
+            esperado = {"CMN 5.274/2025"} if c["id"] == "REG-FUTURA-01" else {"CMN 5.274/2025", "BCB 538/2025"}
+            assert normas == esperado, c["id"]
         assert all(n.get("verificado_em") for n in c["normas"]), c["id"]
         assert all(n["artigo"] != "VERIFICAR" for n in c["normas"]), c["id"]
 
@@ -44,6 +47,8 @@ def test_filtros(root: Path) -> None:
         "MFA-PIX-01",
         "ISOL-PIX-01",
         "INTEG-MOB-01",
+        "INCID-PIX-01",
+        "FRAUDE-DICT-01",
     }
     assert all(c["tipo"] == "manual" for c in filter_catalog(cat, tipo="manual"))
 
@@ -90,3 +95,13 @@ def test_detecta_politica_sem_pacote_ou_teste(tmp_path: Path, root: Path) -> Non
     msgs = "\n".join(str(e) for e in validate_catalog(r))
     assert "rede_test.rego não existe" in msgs
     assert "deve declarar 'package lastro.controles.mfa_pix_01'" in msgs
+
+
+def test_controle_com_vigencia_futura_precisa_tratar_na_politica(tmp_path: Path, root: Path) -> None:
+    r = _copia(tmp_path, root)
+    f = r / "controls" / "rede" / "REDE-01.yaml"
+    data = yaml.safe_load(f.read_text())
+    data["vigente_desde"] = "2027-02-01"
+    f.write_text(yaml.safe_dump(data, allow_unicode=True))
+    msgs = "\n".join(str(e) for e in validate_catalog(r))
+    assert "vigente_desde exige lib.nao_vigente" in msgs

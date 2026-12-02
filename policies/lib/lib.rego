@@ -26,3 +26,13 @@ violacao(recurso, mensagem, item) := {
 	"mensagem": mensagem,
 	"local": object.get(item, "local", {}),
 }
+
+# Vigência dos controles (campo vigente_desde do catálogo, injetado pelo motor em input.meta.vigencias).
+nao_vigente(id) if data_ref_ns < dia_ns(input.meta.vigencias[id])
+
+motivo_nao_vigente(id) := sprintf("ainda não exigível: vigência a partir de %s", [input.meta.vigencias[id]])
+
+# Um evento só é exigível se ocorreu a partir da vigência do controle.
+desde_vigencia(id, _) if not input.meta.vigencias[id]
+
+desde_vigencia(id, d) if dia_ns(d) >= dia_ns(input.meta.vigencias[id])

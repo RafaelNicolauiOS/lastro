@@ -49,9 +49,9 @@ def test_find_line() -> None:
 
 @requires_opa
 def test_sem_nenhuma_fonte_tudo_sem_evidencia(root: Path) -> None:
-    res = engine.evaluate(root, load_catalog(root), build_input([], "2026-11-28"))
+    res = engine.evaluate(root, load_catalog(root), build_input([], "2027-03-31"))
     assert {r["status"] for r in res} == {"sem_evidencia"}
-    assert len(res) == 9
+    assert len(res) == 11
 
 
 @requires_opa
@@ -80,3 +80,18 @@ def test_pacote_faltando(root: Path, tmp_path: Path) -> None:
     (tmp_path / "policies" / "x.rego").write_text("package lastro.controles.outro\n\nviolacoes := []\n")
     with pytest.raises(engine.EngineError, match=r"pacote lastro\.controles\.\w+ não foi encontrado"):
         engine.evaluate(tmp_path, load_catalog(root), build_input([], "2026-11-28"))
+
+
+def test_vigencias_do_catalogo_sao_injetadas(root: Path) -> None:
+    cat = [{"id": "X-01", "vigente_desde": "2027-02-01"}, {"id": "Y-01"}]
+    doc = build_input([], "2026-12-02")
+    assert engine.with_vigencias(doc, cat)["meta"]["vigencias"] == {"x_01": "2027-02-01"}
+    assert "vigencias" not in doc["meta"], "não pode alterar o documento original"
+
+
+@requires_opa
+def test_controle_antes_da_vigencia_e_nao_aplicavel_com_motivo(root: Path) -> None:
+    res = engine.evaluate(root, load_catalog(root), build_input([], "2026-12-02"))
+    fraude = {r["id"]: r for r in res}["FRAUDE-DICT-01"]
+    assert fraude["status"] == "nao_aplicavel"
+    assert fraude["motivo"] == "ainda não exigível: vigência a partir de 2027-02-01"

@@ -1,0 +1,5 @@
+id,data_marcacao,documento,chave_pix
+M-2027-0000,2027-01-20,CPF-FICTICIO-0100,cliente100@banco-lab.example
+M-2027-0001,2027-02-10,CPF-FICTICIO-0101,cliente101@banco-lab.example
+M-2027-0002,2027-03-01,CNPJ-FICTICIO-0202,
+M-2027-0003,2027-03-15,CPF-FICTICIO-0303,cliente303@banco-lab.example

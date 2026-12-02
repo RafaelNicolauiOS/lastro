@@ -1,14 +1,19 @@
 # Configuração do Lastro para o Banco Lab Conforme (fictício).
 # A data de referência é fixa para o resultado do laboratório ser determinístico.
 nome: "Banco Lab Conforme (fictício)"
-data_referencia: "2026-11-28"
+data_referencia: "2027-03-31"
 parametros:
   log_retencao_minima_dias: 365
   pentest_validade_meses: 12
   intel_sla_alerta_dias: 30
+  # Prazos que o BCB ainda vai definir (Res. BCB 587/2026): valores de laboratório, não normativos.
+  incid_pix_prazo_dias: 5
+  dict_aviso_prazo_dias: 2
+  dict_revisao_prazo_dias: 7
 fontes:
   - { coletor: keycloak, export: keycloak/realm-export.json }
   - { coletor: terraform, caminho: terraform }
   - { coletor: manual, arquivo: manual.yaml }
   - { coletor: certificados, diretorio: certificados }
   - { coletor: mobile_manifest, caminho: mobile }
+  - { coletor: dict, diretorio: dict }

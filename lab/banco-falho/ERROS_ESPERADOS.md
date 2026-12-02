@@ -1,10 +1,10 @@
 # Erros plantados no Banco Lab Falho
 
-Gabarito da POC. O `banco-falho` é uma cópia do `banco-conforme` com os 16 erros abaixo.
+Gabarito da POC. O `banco-falho` é uma cópia do `banco-conforme` com os 20 erros abaixo.
 O Lastro precisa encontrar **exatamente** esses erros: 0 falso negativo, 0 falso positivo.
 A versão legível por máquina está em [`esperado.yaml`](esperado.yaml), conferida por `tests/test_lab_poc.py`.
 
-Data de referência do laboratório: **2026-11-28**.
+Data de referência do laboratório: **2027-03-31** (depois da vigência da Res. BCB 587/2026, em 1º/2/2027).
 
 | # | Controle | Recurso | Erro plantado | Onde |
 |---|---|---|---|---|
@@ -22,8 +22,12 @@ Data de referência do laboratório: **2026-11-28**.
 | 12 | PENTEST-01 | `pentest` | Último pentest em 2025-08-15 (mais de 12 meses) | `manual.yaml` |
 | 13 | PENTEST-01 | `pentest:PT-2026-03` | Vulnerabilidade crítica sem plano de ação | `manual.yaml` |
 | 14 | INTEL-01 | `inteligencia:escopo` | Monitoramento não cobre grupos privados | `manual.yaml` |
-| 15 | INTEL-01 | `alerta:A-2026-014` | Alerta aberto há 79 dias (prazo: 30) | `manual.yaml` |
+| 15 | INTEL-01 | `alerta:A-2026-014` | Alerta aberto há 202 dias (prazo: 30) | `manual.yaml` |
 | 16 | INTEG-MOB-01 | `app:banco-lab-android` | Pinning com um só pin (sem pin reserva) | `mobile/banco-lab-android.json` |
+| 17 | INCID-PIX-01 | `incidente:INC-2027-002` | Incidente de **terceiro**, de baixo risco, com dados na infraestrutura do Pix e sem comunicação aos titulares | `manual.yaml` |
+| 18 | FRAUDE-DICT-01 | `marcacao:M-2027-0002` | Marcação de fraude no DICT sem aviso ao usuário | `dict/avisos.csv` |
+| 19 | FRAUDE-DICT-01 | `marcacao:M-2027-0003` | Aviso sem o canal para pedir revisão | `dict/avisos.csv` |
+| 20 | FRAUDE-DICT-01 | `revisao:M-2027-0001` | Pedido de revisão sem resposta há 44 dias (prazo de laboratório: 7) | `dict/pedidos_revisao.csv` |
 
 ## Armadilhas de falso positivo (existem nos dois bancos e **não** podem gerar alerta)
 
@@ -33,4 +37,7 @@ Data de referência do laboratório: **2026-11-28**.
 - `aws_lb.site`: porta 443 aberta para a internet, mas `criticidade=baixa`.
 - `aws_cloudwatch_log_group.debug_app`: retenção de 3 dias, mas não é log de auditoria.
 - `auditoria_acessos`: retenção `0` (nunca expira) é conforme.
-- Alerta `A-2026-021` em tratamento há 13 dias, dentro do prazo.
+- Alerta `A-2027-007` em tratamento há 11 dias, dentro do prazo.
+- `INC-2027-005`: incidente com dados pessoais **fora** da infraestrutura do Pix, sem comunicação.
+- `M-2027-0000`: marcação de 20/1/2027, **antes** da vigência, sem aviso.
+- Pedido de revisão de `M-2027-0003` recebido há 3 dias, ainda no prazo.

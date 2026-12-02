@@ -52,7 +52,7 @@ def conforme(root: Path, lab_pronto: Path) -> ScanResult:
 def test_markdown_lista_lacunas_e_checklist(falho: ScanResult) -> None:
     md = render("md", falho)
     assert "# Relatório de lacunas: Banco Lab Falho" in md
-    assert "| ❌ Não conforme | 9 |" in md
+    assert "| ❌ Não conforme | 11 |" in md
     assert "`usuario:joao.str`" in md
     assert "lab/banco-falho/terraform/main.tf:99" in md
     assert "`CTRL-MIN-01`" in md and "Checklist de verificação manual" in md
@@ -66,7 +66,7 @@ def test_markdown_sem_lacunas(conforme: ScanResult) -> None:
 def test_html_escapa_e_tem_resumo(falho: ScanResult) -> None:
     html = render("html", falho)
     assert html.startswith("<!doctype html>")
-    assert '<b class="nao_conforme">9</b>' in html
+    assert '<b class="nao_conforme">11</b>' in html
     assert "<script" not in html
 
 
@@ -83,8 +83,8 @@ def test_sarif_valido_com_localizacao(falho: ScanResult, conforme: ScanResult) -
     doc = json.loads(render("sarif", falho))
     jsonschema.validate(doc, SARIF_MIN_SCHEMA)
     run_ = doc["runs"][0]
-    assert len(run_["results"]) == 16
-    assert len(run_["tool"]["driver"]["rules"]) == 9
+    assert len(run_["results"]) == 20
+    assert len(run_["tool"]["driver"]["rules"]) == 11
     regra = next(r for r in run_["tool"]["driver"]["rules"] if r["id"] == "REDE-01")
     assert regra["properties"]["security-severity"] == "9.5"
     res = next(r for r in run_["results"] if r["properties"]["recurso"] == "aws_instance.spi_gateway")

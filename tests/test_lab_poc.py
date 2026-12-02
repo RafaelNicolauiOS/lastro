@@ -18,7 +18,7 @@ def test_banco_conforme_zero_falso_positivo(root: Path, lab_pronto: Path) -> Non
     res = run(root, load_config(lab_pronto / "banco-conforme/lastro.yaml"))
     assert {r["id"]: r["status"] for r in res.resultados} == {r["id"]: "conforme" for r in res.resultados}
     assert res.resumo["violacoes"] == 0
-    assert res.resumo["total"] == 9
+    assert res.resumo["total"] == 11
 
 
 def test_banco_falho_bate_exatamente_com_o_gabarito(root: Path, lab_pronto: Path) -> None:

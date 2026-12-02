@@ -25,7 +25,7 @@ inteligencia_cibernetica:
   escopo: [internet, deep_web, dark_web, grupos_privados]
   alertas:
     - { id: A-2026-010, recebido_em: 2026-08-02, status: tratado, tratado_em: 2026-08-03 }
-    - { id: A-2026-021, recebido_em: 2026-11-15, status: em_tratamento }
+    - { id: A-2027-007, recebido_em: 2027-03-20, status: em_tratamento }
 
 incidentes:
   - id: INC-2026-004
@@ -33,6 +33,35 @@ incidentes:
     descricao: Tentativa de credential stuffing contra o internet banking, bloqueada pelo WAF
     impacto: Sem indisponibilidade nem vazamento
     situacao: encerrado
+  - id: INC-2027-002
+    data: 2027-03-01
+    data_ciencia: 2027-03-02
+    descricao: Vazamento em base de um provedor de tecnologia do Pix (terceiro) com nome e chave Pix de clientes
+    impacto: Baixo risco; sem dados de autenticação
+    situacao: encerrado
+    envolve_infra_pix: true
+    dados_pessoais: true
+    responsavel: terceiro
+    risco_relevante: false
+    titulares_afetados: 1200
+    comunicacao: { enviada_em: 2027-03-04, canal: app e e-mail, titulares_notificados: 1200 }
+  - id: INC-2027-005
+    data: 2027-03-10
+    data_ciencia: 2027-03-10
+    descricao: Phishing contra e-mail corporativo, sem relação com o Pix
+    impacto: Credenciais de 2 colaboradores trocadas
+    situacao: encerrado
+    envolve_infra_pix: false
+    dados_pessoais: true
+    titulares_afetados: 2
+
+procedimento_incidente_pix:
+  documento:
+    arquivo: evidencias/procedimento-incidente-pix.pdf
+    sha256: 4c1f0a9e2b7d3c5a6e8f9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e
+  aprovado_em: 2026-12-10
+  ultimo_teste: 2027-01-15
+  modelo_aviso: evidencias/modelo-aviso-incidente-pix.md
 
 continuidade:
   testes:

@@ -10,6 +10,8 @@ status:
   PENTEST-01: nao_conforme
   INTEL-01: nao_conforme
   INTEG-MOB-01: nao_conforme
+  INCID-PIX-01: nao_conforme
+  FRAUDE-DICT-01: nao_conforme
 violacoes:
   - [MFA-PIX-01, "usuario:joao.str"]
   - [ACESSO-EXT-01, "client:acesso-remoto"]
@@ -27,3 +29,7 @@ violacoes:
   - [INTEL-01, "inteligencia:escopo"]
   - [INTEL-01, "alerta:A-2026-014"]
   - [INTEG-MOB-01, "app:banco-lab-android"]
+  - [INCID-PIX-01, "incidente:INC-2027-002"]
+  - [FRAUDE-DICT-01, "marcacao:M-2027-0002"]
+  - [FRAUDE-DICT-01, "marcacao:M-2027-0003"]
+  - [FRAUDE-DICT-01, "revisao:M-2027-0001"]

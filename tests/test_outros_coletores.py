@@ -16,6 +16,15 @@ def test_manual_converte_datas_e_localiza_blocos(root: Path) -> None:
     assert d["inteligencia_cibernetica"]["contrato"]["fim"] == "2027-12-31"
 
 
+def test_manual_localiza_cada_incidente(root: Path) -> None:
+    p = root / "lab/banco-falho/manual.yaml"
+    d = manual.collect(p.read_text(), "manual.yaml")["dados"]
+    inc = {i["id"]: i for i in d["incidentes"]}
+    linha = inc["INC-2027-002"]["local"]["linha"]
+    assert p.read_text().splitlines()[linha - 1].strip() == "- id: INC-2027-002"
+    assert d["procedimento_incidente_pix"]["ultimo_teste"] == "2027-01-15"
+
+
 def test_manual_rejeita_bloco_desconhecido() -> None:
     with pytest.raises(ValueError, match="blocos desconhecidos: pentes"):
         manual.collect("pentes: {}\n", "m.yaml")
@@ -30,9 +39,9 @@ def test_certificados_do_banco_falho(root: Path, lab_pronto: Path) -> None:
     assert by["str-mensageria.pem"]["revogado"] is False
     assert all(c["revogacao_verificada"] for c in by.values())
     assert by["legado.pem"]["dono"] is None
-    assert by["api-interna.pem"]["nao_depois"] == "2026-11-25T00:00:00Z"
+    assert by["api-interna.pem"]["nao_depois"] == "2027-03-28T00:00:00Z"
     assert d["crls"][0]["assinatura_valida"] is True
-    assert d["crls"][0]["proxima_atualizacao"] == "2026-12-28T00:00:00Z"
+    assert d["crls"][0]["proxima_atualizacao"] == "2027-04-30T00:00:00Z"
 
 
 def test_lcr_de_outra_ac_nao_vale(tmp_path: Path, lab_pronto: Path) -> None:

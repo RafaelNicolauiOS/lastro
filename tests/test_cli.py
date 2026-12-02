@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import yaml
 from typer.testing import CliRunner
 
 from lastro.cli import app
@@ -21,7 +22,7 @@ def test_catalog_list_e_validate() -> None:
     assert r.exit_code == 0
     assert "MFA-PIX-01" in r.output and "ISOL-PIX-01" in r.output and "REDE-01" not in r.output
     r = runner.invoke(app, ["catalog", "validate"])
-    assert r.exit_code == 0 and "Catálogo válido: 25 controles" in r.output
+    assert r.exit_code == 0 and "Catálogo válido: 27 controles" in r.output
 
 
 @requires_opa
@@ -34,11 +35,15 @@ def test_fluxo_collect_scan_igual_ao_briefing(tmp_path: Path, lab_pronto: Path) 
         ["collect", "manual", f"{b}/manual.yaml", "-o", str(inp / "manual.json")],
         ["collect", "certificados", f"{b}/certificados", "-o", str(inp / "certs.json")],
         ["collect", "mobile", f"{b}/mobile", "-o", str(inp / "mobile.json")],
+        ["collect", "dict", f"{b}/dict", "-o", str(inp / "dict.json")],
     ]
     for c in cmds:
         r = runner.invoke(app, c)
         assert r.exit_code == 0, r.output
     out = tmp_path / "out"
+    # Mesmos parâmetros do lastro.yaml do laboratório (inclui os prazos da Res. BCB 587).
+    params = tmp_path / "parametros.yaml"
+    params.write_text(yaml.safe_dump(yaml.safe_load(Path(f"{b}/lastro.yaml").read_text())["parametros"]))
     r = runner.invoke(
         app,
         [
@@ -50,7 +55,9 @@ def test_fluxo_collect_scan_igual_ao_briefing(tmp_path: Path, lab_pronto: Path) 
             "-f",
             "json",
             "--data-referencia",
-            "2026-11-28",
+            "2027-03-31",
+            "--parametros",
+            str(params),
             "-o",
             str(out),
             "--falhar-em",
@@ -59,7 +66,7 @@ def test_fluxo_collect_scan_igual_ao_briefing(tmp_path: Path, lab_pronto: Path) 
     )
     assert r.exit_code == 1, r.output  # há lacunas e --falhar-em pede código 1
     doc = json.loads((out / "resultado.json").read_text())
-    assert doc["resumo"]["violacoes"] == 16
+    assert doc["resumo"]["violacoes"] == 20
     assert (out / "lastro.sarif").is_file() and (out / "relatorio.md").is_file()
 
 
@@ -80,11 +87,11 @@ def test_run_e_lab(tmp_path: Path, lab_pronto: Path) -> None:
         ],
     )
     assert r.exit_code == 0, r.output
-    assert "9 conforme" in r.output
+    assert "11 conforme" in r.output
     r = runner.invoke(app, ["lab", "mutate", "REDE-01", "--destino", str(tmp_path / "m")])
     assert r.exit_code == 0 and "OK: controles reprovados = ['REDE-01']" in r.output
     r = runner.invoke(app, ["lab", "scan", "banco-falho", "-o", str(tmp_path / "f")])
-    assert r.exit_code == 0 and "9 não conforme" in r.output
+    assert r.exit_code == 0 and "11 não conforme" in r.output
 
 
 def test_erros_de_uso(tmp_path: Path) -> None:
